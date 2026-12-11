@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dec 2026 – Q1 2027 LLM API Shutdown &amp; Silent Reroute Matrix (OpenAI, Google, Anthropic, xAI)</title>
+  <meta name="description" content="Complete Dec 2026 – Q1 2027 LLM API deprecation, hard 404 shutdown, and silent backend reroute matrix: Dec 11 OpenAI gpt-5/o3/o3-pro to gpt-6.2-sol, Dec 15 Google gemini-4-argon to gemini-4-carbon, Claude 4.5 EOL, and Jan 14 gpt-4o/gpt-4.1 retirement.">
+  <link rel="canonical" href="https://amdmsz.github.io/llm-deprecations-2026/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dec 2026 – Q1 2027 LLM API Shutdown &amp; Silent Reroute Matrix">
+  <meta property="og:description" content="Machine-readable JSON dataset, breaking parameter diffs, and 1-line repository scanner for OpenAI Dec 11 gpt-5/o3 shutdown, Google Dec 15 gemini-4-argon silent reroute, and Q1 2027 gpt-4o/claude-opus-4-5 retirements.">
+  <meta property="og:url" content="https://amdmsz.github.io/llm-deprecations-2026/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Dec 2026 – Q1 2027 LLM API Shutdown & Silent Reroute Matrix",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-11",
+        "url": "https://amdmsz.github.io/llm-deprecations-2026/",
+        "proficiencyLevel": "Expert",
+        "description": "Engineering migration reference for Dec 2026 – Feb 2027 OpenAI, Google Gemini, Anthropic Claude, and xAI Grok API retirements and silent backend reroutes."
+      },
+      {
+        "@type": "Dataset",
+        "name": "2026–2027 LLM API Deprecation & Silent Reroute Schedule (JSON)",
+        "url": "https://amdmsz.github.io/llm-deprecations-2026/",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "dateModified": "2026-12-11",
+        "description": "Structured JSON mapping of retired and silently rerouted LLM model IDs, effective dates, replacement slugs, and breaking API parameter changes across OpenAI, Anthropic, Google, and xAI.",
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://amdmsz.github.io/llm-deprecations-2026/deprecations-2026.json"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span>amdmsz.github.io</span>
+        <span class="brand-badge">LLM API Engineering</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/llm-deprecations-2026/" aria-current="page">Deprecations 2026–2027</a>
+        <a href="/llm-gateway-verification/">5-Probe Verification</a>
+        <a href="/claude-code-dual-protocol/">Dual-Protocol &amp; Cache Math</a>
+        <a href="https://github.com/amdmsz">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-danger">Verified 2026-12-11</span>
+      <span>CC BY 4.0 Machine-Readable Feed: <a href="/llm-deprecations-2026/deprecations-2026.json">deprecations-2026.json</a></span>
+    </div>
+    <h1>Dec 2026 – Q1 2027 LLM API Shutdown &amp; Silent Reroute Matrix</h1>
+    <p class="lead">
+      Production LLM outages in late 2026 split into two distinct failure classes: <strong>hard <code>HTTP 404</code> retirements</strong> (such as today's December 11, 2026 OpenAI <code>gpt-5</code> / <code>o3</code> / <code>o3-pro</code> shutdown) and <strong>silent <code>HTTP 200</code> backend reroutes</strong> (such as Google's December 15, 2026 <code>gemini-4-argon</code> &rarr; <code>gemini-4-carbon</code> auto-reroute) that shift tail latency and token budgets without raising an error.
+    </p>
+
+    <section class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>Key Takeaways (Action Required in Dec 2026 – Jan 2027)</span>
+        <span class="pill pill-warn">T-4d to Dec 15 Google Reroute</span>
+      </div>
+      <ul>
+        <li><strong>2026-12-11 (Active Today) — OpenAI <code>gpt-5</code> &amp; <code>o3</code> Series Hard 404:</strong> <code>gpt-5</code>, <code>gpt-5-mini</code>, <code>gpt-5-nano</code>, <code>gpt-5-pro</code>, <code>o3</code>, and <code>o3-pro</code> return <code>404 model_not_found</code>. Migrate to <code>gpt-6.2-sol</code> (or <code>gpt-6.1-terra</code> / <code>gpt-6.1-sol</code> and <code>gpt-6-luna</code>), replace <code>max_tokens</code> with <code>max_completion_tokens</code> (<code>/v1/chat/completions</code>) or <code>max_output_tokens</code> (<code>/v1/responses</code>), and remove <code>temperature != 1</code>.</li>
+        <li><strong>2026-12-15 (T-4 Days) — Google <code>gemini-4-argon</code> Silent Auto-Reroute:</strong> Removed from Google AI Studio on December 15; unpinned API calls automatically route to <code>gemini-4-carbon</code> (<code>$4/$20</code> per 1M tokens Google official list rate, deeper thinking latency). Pin <code>gemini-4-neon</code> (<code>$3/$15</code> per 1M tokens Google official list rate) explicitly for lower interactive <code>TTFT</code>.</li>
+        <li><strong>Already Active Since Late Nov / Dec 1, 2026:</strong> Anthropic <code>claude-sonnet-4-5</code> returns <code>404 not_found_error</code> (migrate to <code>claude-sonnet-5-5</code>); OpenAI <code>gpt-image-1.5</code> / <code>gpt-image-1-mini</code> return <code>404</code> (migrate to <code>gpt-image-2.6</code> or <code>gpt-image-2.5</code>); Google <code>gemini-2.5-pro</code> and <code>gemini-2.5-flash</code> silently route to 3.x Flash models.</li>
+        <li><strong>Q1 2027 Horizon:</strong> OpenAI retires <code>tts-1</code> / <code>tts-1-hd</code> / <code>gpt-4o-mini-tts</code> on <strong>2027-01-06</strong>, <code>gpt-4o</code> / <code>gpt-4o-mini</code> / <code>gpt-4.1</code> / <code>gpt-4.1-mini</code> on <strong>2027-01-14</strong>, Anthropic retires <code>claude-opus-4-5</code> on <strong>2027-01-22</strong>, and OpenAI retires first-party <code>gpt-image-2</code> on <strong>2027-02-10</strong>.</li>
+      </ul>
+    </section>
+
+    <h2 id="scanner">1. One-Line Local Codebase &amp; Config Deprecation Audit</h2>
+    <p>
+      Scan Python, TypeScript/JavaScript, Go, Rust, <code>.env</code>, <code>settings.json</code>, and <code>litellm_config.yaml</code> files locally using Python 3.8+ standard library (no files or secrets leave your machine), or paste configs into the client-side browser scanner at <a href="https://docs.byesu.com/en/tools/deprecation-checker">https://docs.byesu.com/en/tools/deprecation-checker</a>:
+    </p>
+<pre><code># Local terminal audit (prints file:line matches, effective dates, and breaking parameter traps)
+curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .
+
+# CI fail-on-hit mode (exits non-zero if any retired model ID or breaking parameter combination is found)
+curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - --strict .</code></pre>
+    <p>Or enforce the check automatically on pull requests via our zero-install GitHub Action (<a href="https://github.com/amdmsz/byesu-mcp"><code>amdmsz/byesu-mcp</code></a>):</p>
+<pre><code>- uses: amdmsz/byesu-mcp@v0.5.0
+  with:
+    path: "."
+    strict: "true"</code></pre>
+
+    <h2 id="matrix">2. Complete Nov 2026 – Feb 2027 Shutdown &amp; Silent Reroute Matrix</h2>
+    <p>
+      Synchronized with <a href="/llm-deprecations-2026/deprecations-2026.json"><code>/llm-deprecations-2026/deprecations-2026.json</code></a> (CC BY 4.0). Any dollar figures cited in vendor notes below refer strictly to <strong>official first-party vendor list prices</strong> published by OpenAI or Google:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Effective Date</th>
+            <th>Vendor</th>
+            <th>Deprecated / Rerouted Model IDs</th>
+            <th>Failure Mode</th>
+            <th>Replacement Model ID</th>
+            <th>Breaking Payload, Quota &amp; Parameter Changes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>2026-11-19</code></td>
+            <td>xAI</td>
+            <td><code>grok-build-0.1</code>,<br><code>grok-imagine-image-quality</code></td>
+            <td><span class="pill pill-warn">silent_reroute</span></td>
+            <td><code>grok-4.7</code></td>
+            <td><code>grok-build-0.1</code> reached EOL (move coding agents to 500K-context <code>grok-4.7</code>); <code>grok-imagine-image-quality</code> auto-routes to <code>grok-imagine-image-2.0</code> with <code>quality="low"</code>.</td>
+          </tr>
+          <tr>
+            <td><code>2026-11-30</code></td>
+            <td>Anthropic</td>
+            <td><code>claude-sonnet-4-5</code>,<br><code>claude-sonnet-4-5-20250929</code></td>
+            <td><span class="pill pill-danger">retired_404</span></td>
+            <td><code>claude-sonnet-5-5</code></td>
+            <td>Returns <code>404 not_found_error</code>. Under Anthropic API <code>2026-10-21</code> rules, do not send <code>temperature</code> and <code>top_p</code> simultaneously, and omit unsupported assistant message prefill.</td>
+          </tr>
+          <tr>
+            <td><code>2026-12-01</code></td>
+            <td>Google</td>
+            <td><code>gemini-2.5-pro</code>,<br><code>gemini-2.5-pro-preview</code></td>
+            <td><span class="pill pill-warn">silent_reroute</span></td>
+            <td><code>gemini-3.8-flash</code> (auto) or explicit <code>gemini-4-neon</code></td>
+            <td>Returns <code>HTTP 200</code> while routing to <code>gemini-3.8-flash</code> (note: Google's promotional official list rate of <code>$0.75/$3.75</code> per 1M tokens rises to <code>$1.50/$7.50</code> official list on <code>2027-01-01</code>). Pin <code>gemini-4-neon</code> or <code>gemini-4-carbon</code> for frontier reasoning.</td>
+          </tr>
+          <tr>
+            <td><code>2026-12-01</code></td>
+            <td>Google</td>
+            <td><code>gemini-2.5-flash</code></td>
+            <td><span class="pill pill-warn">silent_reroute</span></td>
+            <td><code>gemini-3.5-flash-lite</code> / <code>gemini-3.8-flash</code></td>
+            <td>Silently rerouted on Google's backend since Dec 1, 2026; pin an explicit 3.8 or 4.x model slug to prevent structured output drift.</td>
+          </tr>
+          <tr>
+            <td><code>2026-12-01</code></td>
+            <td>OpenAI</td>
+            <td><code>gpt-image-1.5</code>, <code>gpt-image-1.5-2025-12-16</code>, <code>gpt-image-1-mini</code>, <code>chatgpt-image-latest</code></td>
+            <td><span class="pill pill-danger">retired_404</span></td>
+            <td><code>gpt-image-2.6-sunburst</code> / <code>gpt-image-2.5</code></td>
+            <td>Returns <code>404 model_not_found</code> on <code>/v1/images/generations</code>; migrate to <code>gpt-image-2.6</code> or <code>gpt-image-2.5</code> and ensure API token includes media/image group permissions where applicable.</td>
+          </tr>
+          <tr>
+            <td><strong><code>2026-12-11</code></strong></td>
+            <td><strong>OpenAI</strong></td>
+            <td><code>gpt-5</code>, <code>gpt-5-2025-08-07</code></td>
+            <td><span class="pill pill-danger">hard_shutdown_404</span></td>
+            <td><strong><code>gpt-6.2-sol</code></strong></td>
+            <td>Replace <code>max_tokens</code> with <code>max_completion_tokens</code> (<code>/v1/chat/completions</code>) or <code>max_output_tokens</code> (<code>/v1/responses</code>); remove <code>temperature != 1</code>, <code>top_p</code>, and <code>reasoning.effort="none"|"minimal"</code>. Prompts <code>&gt;272,000</code> tokens trigger OpenAI's full-request 2x input (<code>$4/1M</code> official list) and 1.5x output (<code>$15/1M</code> official list) tier.</td>
+          </tr>
+          <tr>
+            <td><strong><code>2026-12-11</code></strong></td>
+            <td><strong>OpenAI</strong></td>
+            <td><code>o3</code>, <code>o3-2025-04-16</code></td>
+            <td><span class="pill pill-danger">hard_shutdown_404</span></td>
+            <td><strong><code>gpt-6.2-sol</code></strong></td>
+            <td>Allocate <code>&gt;=16,384</code> <code>max_completion_tokens</code> / <code>max_output_tokens</code> so internal reasoning tokens do not starve visible output; compact agent history to <code>&lt;=260K</code> tokens to stay below the <code>272K</code> full-request pricing step.</td>
+          </tr>
+          <tr>
+            <td><strong><code>2026-12-11</code></strong></td>
+            <td><strong>OpenAI</strong></td>
+            <td><code>gpt-5-pro</code>, <code>gpt-5-pro-2025-10-06</code>, <code>o3-pro</code>, <code>o3-pro-2025-06-10</code></td>
+            <td><span class="pill pill-danger">hard_shutdown_404</span></td>
+            <td><strong><code>gpt-6.2-sol</code></strong> (<code>reasoning.mode="pro"</code>)</td>
+            <td>Requires the native <code>/v1/responses</code> endpoint with <code>reasoning: {"mode": "pro"}</code>; configure HTTP client read timeouts <code>&gt;=180s</code> or consume Server-Sent Events streaming.</td>
+          </tr>
+          <tr>
+            <td><strong><code>2026-12-11</code></strong></td>
+            <td><strong>OpenAI</strong></td>
+            <td><code>gpt-5-mini</code>, <code>gpt-5-mini-2025-08-07</code></td>
+            <td><span class="pill pill-danger">hard_shutdown_404</span></td>
+            <td><code>gpt-6.1-terra</code> (catalog) / <code>gpt-6.1-sol</code></td>
+            <td>Replace legacy <code>max_tokens</code> with <code>max_completion_tokens</code> or <code>max_output_tokens</code>.</td>
+          </tr>
+          <tr>
+            <td><strong><code>2026-12-11</code></strong></td>
+            <td><strong>OpenAI</strong></td>
+            <td><code>gpt-5-nano</code>, <code>gpt-5-nano-2025-08-07</code></td>
+            <td><span class="pill pill-danger">hard_shutdown_404</span></td>
+            <td><strong><code>gpt-6-luna</code></strong></td>
+            <td>High-throughput extraction and classification target (OpenAI official list rate <code>$0.10/$0.50</code> per 1M tokens).</td>
+          </tr>
+          <tr>
+            <td><strong><code>2026-12-15</code></strong></td>
+            <td><strong>Google</strong></td>
+            <td><strong><code>gemini-4-argon</code></strong></td>
+            <td><span class="pill pill-warn">silent_reroute</span></td>
+            <td><strong><code>gemini-4-carbon</code></strong> (auto) or explicit <strong><code>gemini-4-neon</code></strong></td>
+            <td>Removed from Google AI Studio on Dec 15; unpinned requests auto-route to <code>gemini-4-carbon</code> (<code>$4/$20</code> per 1M Google official list, <code>TTFT p50 ~14.2s</code>) vs explicit <code>gemini-4-neon</code> (<code>$3/$15</code> per 1M Google official list, <code>TTFT p50 ~6.55s</code>). Scale <code>max_output_tokens &gt;= 32,768</code> and migrate <code>thinking_budget</code> to <code>thinking_level</code>.</td>
+          </tr>
+          <tr>
+            <td><code>2027-01-06</code></td>
+            <td>OpenAI</td>
+            <td><code>tts-1</code>, <code>tts-1-hd</code>, <code>gpt-4o-mini-tts</code></td>
+            <td><span class="pill pill-danger">hard_shutdown_404</span></td>
+            <td><code>gpt-realtime-2.1-mini</code></td>
+            <td>Legacy speech synthesis endpoints retire on January 6, 2027.</td>
+          </tr>
+          <tr>
+            <td><code>2027-01-14</code></td>
+            <td>OpenAI</td>
+            <td><code>gpt-4o</code>, <code>gpt-4o-mini</code>, <code>gpt-4.1</code>, <code>gpt-4.1-mini</code> (and dated snapshots)</td>
+            <td><span class="pill pill-danger">hard_shutdown_404</span></td>
+            <td><code>gpt-6-luna</code> / <code>gpt-6.1-sol</code></td>
+            <td>Context window expands from <code>128K</code> to <code>1.05M</code>; regression-test structured JSON outputs and system prompt adherence prior to January 14, 2027.</td>
+          </tr>
+          <tr>
+            <td><code>2027-01-22</code></td>
+            <td>Anthropic</td>
+            <td><code>claude-opus-4-5</code>,<br><code>claude-opus-4-5-20251101</code></td>
+            <td><span class="pill pill-danger">hard_shutdown_404</span></td>
+            <td><code>claude-opus-5-5</code></td>
+            <td>Migrate remaining 4.5 Opus workloads to <code>claude-opus-5-5</code> ahead of January 22, 2027 hard retirement.</td>
+          </tr>
+          <tr>
+            <td><code>2027-02-10</code></td>
+            <td>OpenAI</td>
+            <td><code>gpt-image-2</code></td>
+            <td><span class="pill pill-danger">hard_shutdown_404</span></td>
+            <td><code>gpt-image-2.6-sunburst</code> / <code>gpt-image-2.5</code></td>
+            <td>OpenAI retires first-party <code>gpt-image-2</code> on February 10, 2027; transition image pipelines to <code>gpt-image-2.5</code> or <code>gpt-image-2.6</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="payload-diffs">3. Breaking Request Payload Diffs (Copy-Paste Reference)</h2>
+
+    <h3>A. OpenAI <code>gpt-5</code> / <code>o3</code> / <code>o3-pro</code> &rarr; <code>gpt-6.2-sol</code> on <code>/v1/responses</code></h3>
+    <div class="callout-danger">
+      <strong>Common Post-Migration 400 Error:</strong> Passing legacy <code>max_tokens</code>, <code>temperature: 0.2</code>, or <code>reasoning.effort: "minimal"</code> to <code>gpt-6.2-sol</code> triggers an immediate HTTP 400 schema rejection. Keep input tokens <code>&lt;=260,000</code> to avoid the <code>272,000</code>-token full-request tier jump.
+    </div>
+<pre><code># Legacy payload (FAILS with 404 model_not_found as of 2026-12-11):
+# {"model": "o3-pro", "messages": [...], "max_tokens": 4096, "temperature": 0.2}
+
+# Migrated /v1/responses payload for gpt-6.2-sol:
+curl https://byesu.com/v1/responses \
+  -H "Authorization: Bearer $LLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-6.2-sol",
+    "reasoning": {"mode": "pro"},
+    "max_output_tokens": 16384,
+    "input": "Audit this distributed lock implementation for split-brain race conditions."
+  }'</code></pre>
+
+    <h3>B. Google <code>gemini-4-argon</code> &rarr; Explicit <code>gemini-4-neon</code> vs <code>gemini-4-carbon</code> Before Dec 15</h3>
+    <div class="callout-warn">
+      <strong>Silent Latency &amp; Token Spend Shift (2026-12-15):</strong> Leaving <code>model="gemini-4-argon"</code> hardcoded will not throw an HTTP 404 on December 15 — instead, requests silently route to <code>gemini-4-carbon</code>, more than doubling median TTFT (<code>~6.55s</code> on <code>gemini-4-neon</code> vs <code>~14.21s</code> on <code>gemini-4-carbon</code>) and expanding internal thinking tokens. Pin your target explicitly:
+    </div>
+<pre><code># Interactive / low-latency agent routing -&gt; pin gemini-4-neon explicitly
+# Deep offline theorem / architecture synthesis -&gt; pin gemini-4-carbon with max_completion_tokens &gt;= 32768
+curl https://byesu.com/v1/chat/completions \
+  -H "Authorization: Bearer $LLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gemini-4-neon",
+    "max_completion_tokens": 32768,
+    "messages": [{"role": "user", "content": "Summarize breaking AST changes between v2 and v3."}]
+  }'</code></pre>
+
+    <h2 id="resources">4. Related Verification &amp; Migration Tools</h2>
+    <ul>
+      <li><strong>Machine-Readable JSON Feed (CC BY 4.0):</strong> <a href="https://amdmsz.github.io/llm-deprecations-2026/deprecations-2026.json"><code>https://amdmsz.github.io/llm-deprecations-2026/deprecations-2026.json</code></a></li>
+      <li><strong>Interactive Browser Deprecation Scanner (Zero Login / Zero Key Upload):</strong> <a href="https://docs.byesu.com/en/tools/deprecation-checker">https://docs.byesu.com/en/tools/deprecation-checker</a></li>
+      <li><strong>OpenAI Dec 11 Shutdown Step-by-Step Runbook:</strong> <a href="https://docs.byesu.com/en/guide/openai-gpt-5-o3-shutdown-2026-12-11">https://docs.byesu.com/en/guide/openai-gpt-5-o3-shutdown-2026-12-11</a></li>
+      <li><strong>Official Vendor Deprecation Bulletins:</strong> <a href="https://developers.openai.com/api/docs/deprecations">OpenAI Deprecations</a> &middot; <a href="https://ai.google.dev/gemini-api/docs/deprecations">Google Gemini Deprecations</a> &middot; <a href="https://docs.anthropic.com/en/docs/about-claude/model-deprecations">Anthropic Model Deprecations</a> &middot; <a href="https://docs.x.ai/docs/models">xAI Models</a></li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Open-source tools &amp; benchmarks maintained by infrastructure engineers building the byesu AI API gateway (<a href="https://byesu.com">https://byesu.com</a> &middot; <a href="https://docs.byesu.com">https://docs.byesu.com</a>).</p>
+      <p><a href="/">&larr; Suite Overview</a> &middot; <a href="/llm-gateway-verification/">5-Probe Gateway Verification</a> &middot; <a href="/claude-code-dual-protocol/">Dual-Protocol &amp; Cache Math</a></p>
+    </div>
+  </footer>
+</body>
+</html>

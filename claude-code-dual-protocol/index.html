@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Claude Code Dual-Protocol Architecture &amp; Async Batch 0.5x vs Real-Time 0.1x Prompt Caching Matrix</title>
+  <meta name="description" content="Engineering reference for running Claude Code (ANTHROPIC_BASE_URL without /v1), Codex CLI (/v1/responses), and Cursor (/v1/chat/completions) concurrently without 404/401 collisions, plus the Async Batch 0.5x vs Real-Time 0.1x Prompt Caching Break-Even Matrix.">
+  <link rel="canonical" href="https://amdmsz.github.io/claude-code-dual-protocol/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Claude Code Dual-Protocol Setup &amp; Async Batch 0.5x vs 0.1x Prompt Caching Matrix">
+  <meta property="og:description" content="Eliminate /v1/v1/messages 404s, dual-header 401s, and proxy SSE leaks across Claude Code, Codex CLI, and Cursor, and compute exact multiplier break-evens between 0.5x Async Batch and 0.1x Prompt Caching.">
+  <meta property="og:url" content="https://amdmsz.github.io/claude-code-dual-protocol/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Claude Code Dual-Protocol Engineering Reference & Async Batch 0.5x vs Real-Time 0.1x Prompt Caching Break-Even Matrix",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "url": "https://amdmsz.github.io/claude-code-dual-protocol/",
+    "proficiencyLevel": "Expert",
+    "description": "Workstation architecture for running Anthropic /v1/messages, OpenAI /v1/responses, and /v1/chat/completions coding agents concurrently, with relative-multiplier break-even modeling for 0.5x Async Batch versus 0.1x stateful Prompt Caching."
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span>amdmsz.github.io</span>
+        <span class="brand-badge">LLM API Engineering</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/llm-deprecations-2026/">Deprecations 2026–2027</a>
+        <a href="/llm-gateway-verification/">5-Probe Verification</a>
+        <a href="/claude-code-dual-protocol/" aria-current="page">Dual-Protocol &amp; Cache Math</a>
+        <a href="https://github.com/amdmsz">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">Verified 2026-12-11</span>
+      <span>Multi-Agent Workstation Config · Relative Multiplier Economics</span>
+    </div>
+    <h1>Claude Code Dual-Protocol Reference &amp; Batch <code>0.5x</code> vs Cache <code>0.1x</code> Break-Even Matrix</h1>
+    <p class="lead">
+      Modern engineering workstations routinely run <strong>Claude Code</strong> (Anthropic wire protocol), <strong>OpenAI Codex CLI</strong> (Responses wire protocol), and <strong>Cursor / Cline</strong> (Chat Completions wire protocol) side by side. Subtle base-URL suffix differences, dual authentication headers, and cache-TTL idle gaps account for the majority of avoidable <code>404</code>, <code>401</code>, and token-spend regressions.
+    </p>
+
+    <section class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>Key Takeaways</span>
+        <span class="pill">3 Wire Protocols · 1 Workstation</span>
+      </div>
+      <ul>
+        <li><strong>Base-URL Suffix Rule:</strong> Anthropic SDKs (Claude Code) append <code>/v1/messages</code> and <code>/v1/messages/count_tokens</code> automatically, so <code>ANTHROPIC_BASE_URL</code> <strong>must omit trailing <code>/v1</code></strong> (e.g., <code>https://byesu.com</code>). OpenAI SDKs (Codex CLI, Cursor) append <code>/responses</code> or <code>/chat/completions</code>, so <code>OPENAI_BASE_URL</code> <strong>must include <code>/v1</code></strong> (e.g., <code>https://byesu.com/v1</code>).</li>
+        <li><strong>Isolate Credentials Per Tool Config:</strong> Store Claude Code variables in <code>~/.claude/settings.json</code> (<code>env</code> block) and Codex CLI settings in <code>~/.codex/config.toml</code> instead of global <code>~/.zshrc</code> exports to prevent dual-header <code>401</code> collisions.</li>
+        <li><strong>Prompt Caching Is Not Universally Cheaper Than Batch:</strong> Real-time <code>0.1x</code> prompt caching outperforms Async Batch (<code>0.5x</code>) once a shared 80%+ prefix is reused <strong><code>&gt;= 5</code> times within its cache TTL</strong> (dropping effective input cost to <code>0.46x</code> at 5 turns and <code>0.23x</code> at 25 turns on a 90% repo prefix). Conversely, single-shot jobs or turns spaced wider than the <code>5m</code>/<code>30m</code> TTL incur a <code>1.25x</code> write penalty — making Async Batch <code>0.5x</code> or uncached <code>1.0x</code> cheaper.</li>
+      </ul>
+    </section>
+
+    <h2 id="protocol-table">1. Three-Client Dual-Protocol Coexistence Matrix</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Coding Client</th>
+            <th>Base URL Variable / Key</th>
+            <th>Required Base URL Format</th>
+            <th>Appended Wire Endpoints</th>
+            <th>Primary Failure If Misconfigured</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Claude Code CLI</strong><br>(<a href="https://docs.byesu.com/en/clients/claude-cli">setup guide</a>)</td>
+            <td><code>ANTHROPIC_BASE_URL</code><br><code>ANTHROPIC_AUTH_TOKEN</code></td>
+            <td><code>https://byesu.com</code><br><strong>(NO trailing <code>/v1</code>)</strong></td>
+            <td><code>/v1/messages</code><br><code>/v1/messages/count_tokens</code></td>
+            <td>Adding <code>/v1</code> produces <code>POST /v1/v1/messages</code> &rarr; <code>HTTP 404</code>; setting both <code>ANTHROPIC_API_KEY</code> and <code>ANTHROPIC_AUTH_TOKEN</code> triggers dual-header <code>HTTP 401</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>OpenAI Codex CLI</strong></td>
+            <td><code>base_url</code> in <code>config.toml</code><br><code>wire_api = "responses"</code></td>
+            <td><code>https://byesu.com/v1</code><br><strong>(WITH trailing <code>/v1</code>)</strong></td>
+            <td><code>/responses</code><br>(resolves to <code>/v1/responses</code>)</td>
+            <td>Omitting <code>/v1</code> sends requests to root <code>/responses</code> &rarr; <code>HTTP 404</code>; legacy <code>chat</code> wire mode disables <code>reasoning.mode="pro"</code> on <code>gpt-6.2-sol</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Cursor / Cline / Continue / SDKs</strong></td>
+            <td><code>OPENAI_BASE_URL</code><br><code>OPENAI_API_KEY</code></td>
+            <td><code>https://byesu.com/v1</code><br><strong>(WITH trailing <code>/v1</code>)</strong></td>
+            <td><code>/chat/completions</code><br><code>/models</code></td>
+            <td>Global <code>HTTP_PROXY</code> / <code>HTTPS_PROXY</code> without <code>NO_PROXY</code> buffers SSE streams or causes TLS handshake timeouts during long reasoning turns.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="configs">2. Collision-Free Configuration Templates</h2>
+
+    <h3>A. Claude Code (<code>~/.claude/settings.json</code>) — Native <code>/v1/messages</code> + <code>thinking.signature</code></h3>
+<pre><code>{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://byesu.com",
+    "ANTHROPIC_AUTH_TOKEN": "sk-YOUR_TOKEN",
+    "ANTHROPIC_MODEL": "claude-opus-5-5",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-5-5",
+    "NO_PROXY": "byesu.com,docs.byesu.com,localhost,127.0.0.1"
+  }
+}</code></pre>
+
+    <h3>B. OpenAI Codex CLI (<code>~/.codex/config.toml</code>) — Native <code>/v1/responses</code></h3>
+<pre><code>model = "gpt-6.2-sol"
+model_provider = "byesu"
+
+[model_providers.byesu]
+name = "Byesu API"
+base_url = "https://byesu.com/v1"
+env_key = "BYESU_API_KEY"
+wire_api = "responses"</code></pre>
+
+    <h3 id="doctor">C. One-Line Local Workstation Environment Doctor (<code>doctor-env.py</code>)</h3>
+    <p>
+      Run this zero-dependency Python 3 stdlib check to audit <code>~/.claude/settings.json</code>, <code>~/.codex/config.toml</code>, shell variables, <code>NO_PROXY</code> bypass rules, retired model IDs, and dual-header conflicts offline (automatically masks tokens as <code>sk-***</code>):
+    </p>
+<pre><code>curl -fsSL https://docs.byesu.com/setup/doctor-env.py | python3</code></pre>
+
+    <h2 id="batch-vs-cache">3. Async Batch (<code>0.5x</code>) vs Real-Time Prompt Caching (<code>0.1x</code>) Break-Even Matrix</h2>
+    <p>
+      Engineers frequently ask whether to route large context workloads through an <strong>Asynchronous Batch queue</strong> (flat <code>0.5x</code> multiplier on both input and output tokens, up to 24-hour completion window) or <strong>Real-Time Synchronous streaming with Prompt Caching</strong> (<code>1.25x</code> 5-minute cache write premium on Turn 1, <code>0.1x</code> cache read multiplier on Turns <code>2..N</code> within TTL, <code>1.0x</code> on uncached dynamic input, and standard <code>1.0x</code> output schedule — i.e., <code>5x</code> relative to <code>1x</code> base input).
+    </p>
+    <p>
+      For a sequence of <code>N</code> requests within the cache TTL where fraction <code>p</code> of input tokens belongs to a shared static prefix (system instructions, tool schemas, repository map, or reference corpus) and fraction <code>(1 - p)</code> is unique per turn, the effective input multiplier per request is:
+    </p>
+<pre><code>M_realtime_input(N, p) = (1 - p) * 1.0x  +  p * (1.25x + (N - 1) * 0.10x) / N
+M_batch_input(N, p)    = 0.50x   (flat across all N, 24h async SLA; output also discounted 0.50x)</code></pre>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Workload Pattern</th>
+            <th>Shared Prefix Share (<code>p</code>)</th>
+            <th>Requests Within Cache TTL (<code>N</code>)</th>
+            <th>Real-Time Cached Input Multiplier</th>
+            <th>Async Batch Input Multiplier</th>
+            <th>Lower-Cost &amp; Architectural Winner</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Single-shot ETL / Cold Turn</strong><br>(or idle gap <code>&gt; 5m</code> / <code>&gt; 30m</code> TTL)</td>
+            <td><code>80%</code></td>
+            <td><code>N = 1</code><br>(0 cache hits)</td>
+            <td><strong><code>1.20x</code></strong><br><span class="pill pill-danger">+20% write penalty</span></td>
+            <td><strong><code>0.50x</code></strong></td>
+            <td><strong>Async Batch (<code>0.50x</code>)</strong> if 24h latency is acceptable, or <strong>disable explicit <code>cache_control</code> (<code>1.00x</code>)</strong> for real-time single-shot calls.</td>
+          </tr>
+          <tr>
+            <td><strong>2-Turn Verification Pair</strong></td>
+            <td><code>80%</code></td>
+            <td><code>N = 2</code><br>(1 write, 1 read)</td>
+            <td><code>0.74x</code></td>
+            <td><strong><code>0.50x</code></strong></td>
+            <td><strong>Async Batch (<code>0.50x</code>)</strong> for offline jobs; Real-Time Caching saves <code>26%</code> vs uncached <code>1.00x</code> when interactive latency is required.</td>
+          </tr>
+          <tr>
+            <td><strong>4-Turn Short Debug Loop</strong></td>
+            <td><code>80%</code></td>
+            <td><code>N = 4</code><br>(1 write, 3 reads)</td>
+            <td><code>0.51x</code></td>
+            <td><code>0.50x</code></td>
+            <td><strong>Input Break-Even Zone</strong> (<code>~0.50x</code> input on both; Async Batch still discounts output tokens by <code>0.5x</code> if output volume is large).</td>
+          </tr>
+          <tr>
+            <td><strong>5-Turn Tool-Use Agent</strong></td>
+            <td><code>80%</code></td>
+            <td><code>N = 5</code><br>(1 write, 4 reads)</td>
+            <td><strong><code>0.46x</code></strong></td>
+            <td><code>0.50x</code></td>
+            <td><strong>Real-Time <code>0.1x</code> Caching</strong> beats Batch on input multiplier while providing immediate streaming tool execution.</td>
+          </tr>
+          <tr>
+            <td><strong>10-Turn Feature Iteration</strong></td>
+            <td><code>80%</code></td>
+            <td><code>N = 10</code><br>(1 write, 9 reads)</td>
+            <td><strong><code>0.37x</code></strong></td>
+            <td><code>0.50x</code></td>
+            <td><strong>Real-Time <code>0.1x</code> Caching</strong> (<code>26%</code> lower input cost than Batch <code>0.50x</code>, <code>63%</code> lower than uncached <code>1.00x</code>).</td>
+          </tr>
+          <tr>
+            <td><strong>25-Turn Claude Code / Codex Repo Session</strong></td>
+            <td><code>90%</code></td>
+            <td><code>N = 25</code><br>(1 write, 24 reads)</td>
+            <td><strong><code>0.23x</code></strong><br><span class="pill pill-ok">&lt; half of Batch input</span></td>
+            <td><code>0.50x</code></td>
+            <td><strong>Real-Time <code>0.1x</code> Caching</strong> dominates both cost and developer velocity (plus sequential agent turns cannot wait on 24h batch queues).</td>
+          </tr>
+          <tr>
+            <td><strong>Long-Output Translation / Synthetic Data Generation</strong></td>
+            <td><code>20%</code><br>(short prompt, huge output)</td>
+            <td>Any <code>N</code></td>
+            <td><code>0.82x – 1.05x</code> input;<br><code>1.0x</code> std output rate</td>
+            <td><strong><code>0.50x</code> input &amp;<br><code>0.50x</code> std output rate</strong></td>
+            <td><strong>Async Batch (<code>0.50x</code>)</strong> wins cleanly because output tokens dominate total spend and prompt caching only discounts cached input reads.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-warn">
+      <strong>Guard Against Cache TTL Thrashing:</strong> Placing volatile timestamps, per-request UUIDs, or unordered dictionary keys near the top of your system prompt breaks prefix matching and forces repeated <code>1.25x</code> cache writes with zero <code>0.1x</code> reads. Paste raw <code>usage</code> JSON logs into the client-side <a href="https://docs.byesu.com/en/tools/prompt-cache-analyzer">Prompt Cache Hit-Rate &amp; Cost-Leak Analyzer</a> to detect TTL thrashing automatically.
+    </div>
+
+    <h2 id="references">4. Further Engineering Guides &amp; Diagnostics</h2>
+    <ul>
+      <li><strong>Claude Code CLI Complete Setup &amp; Troubleshooting Guide:</strong> <a href="https://docs.byesu.com/en/clients/claude-cli">https://docs.byesu.com/en/clients/claude-cli</a></li>
+      <li><strong>Client-Side Prompt Cache Hit-Rate &amp; Leak Analyzer:</strong> <a href="https://docs.byesu.com/en/tools/prompt-cache-analyzer">https://docs.byesu.com/en/tools/prompt-cache-analyzer</a></li>
+      <li><strong>Claude 5-Minute vs GPT-6.2 30-Minute Cache TTL Break-Even Analysis:</strong> <a href="https://docs.byesu.com/en/articles/claude-5m-vs-gpt-30m-prompt-cache-ttl">https://docs.byesu.com/en/articles/claude-5m-vs-gpt-30m-prompt-cache-ttl</a></li>
+      <li><strong>MCP Diagnostic Tool (<code>diagnose_agent_env</code> &amp; <code>analyze_cache_trace</code>):</strong> <a href="https://github.com/amdmsz/byesu-mcp">https://github.com/amdmsz/byesu-mcp</a></li>
+    </ul>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Open-source tools &amp; benchmarks maintained by infrastructure engineers building the byesu AI API gateway (<a href="https://byesu.com">https://byesu.com</a> &middot; <a href="https://docs.byesu.com">https://docs.byesu.com</a>).</p>
+      <p><a href="/">&larr; Suite Overview</a> &middot; <a href="/llm-deprecations-2026/">Deprecations 2026–2027</a> &middot; <a href="/llm-gateway-verification/">5-Probe Gateway Verification</a></p>
+    </div>
+  </footer>
+</body>
+</html>

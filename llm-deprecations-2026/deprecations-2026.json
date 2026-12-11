@@ -1,0 +1,197 @@
+{
+  "schema_version": "2026-12-07",
+  "license": "CC BY 4.0",
+  "source": "https://docs.byesu.com/en/tools/deprecation-checker",
+  "verified_at": "2026-12-07",
+  "entries": [
+    {
+      "vendor": "OpenAI",
+      "legacy_ids": ["gpt-5", "gpt-5-2025-08-07"],
+      "action": "hard_shutdown_404",
+      "effective_date": "2026-12-11",
+      "official_replacement": "gpt-6.2-sol",
+      "byesu_model": "gpt-6.2-sol",
+      "breaking_changes": [
+        "Replace max_tokens with max_completion_tokens (/v1/chat/completions) or max_output_tokens (/v1/responses)",
+        "Remove temperature!=1, top_p, and reasoning.effort='none'|'minimal'",
+        "Input >272,000 tokens triggers full-request 2x input ($4/1M) and 1.5x output ($15/1M) official tier"
+      ],
+      "official_source": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "vendor": "OpenAI",
+      "legacy_ids": ["o3", "o3-2025-04-16"],
+      "action": "hard_shutdown_404",
+      "effective_date": "2026-12-11",
+      "official_replacement": "gpt-6.2-sol",
+      "byesu_model": "gpt-6.2-sol",
+      "breaking_changes": [
+        "Allocate >=16,384 max_completion_tokens / max_output_tokens so reasoning tokens do not starve visible output",
+        "Keep agent history compaction <=260K tokens to avoid the 272K full-request pricing step"
+      ],
+      "official_source": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "vendor": "OpenAI",
+      "legacy_ids": ["gpt-5-pro", "gpt-5-pro-2025-10-06", "o3-pro", "o3-pro-2025-06-10"],
+      "action": "hard_shutdown_404",
+      "effective_date": "2026-12-11",
+      "official_replacement": "gpt-6.2-sol",
+      "byesu_model": "gpt-6.2-sol",
+      "breaking_changes": [
+        "Requires /v1/responses endpoint with reasoning.mode='pro'",
+        "Set HTTP read timeout >=180s or use SSE streaming"
+      ],
+      "official_source": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "vendor": "OpenAI",
+      "legacy_ids": ["gpt-5-mini", "gpt-5-mini-2025-08-07"],
+      "action": "hard_shutdown_404",
+      "effective_date": "2026-12-11",
+      "official_replacement": "gpt-6.1-terra",
+      "byesu_model": "gpt-6.1-sol",
+      "breaking_changes": [
+        "Use max_completion_tokens or max_output_tokens instead of max_tokens"
+      ],
+      "official_source": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "vendor": "OpenAI",
+      "legacy_ids": ["gpt-5-nano", "gpt-5-nano-2025-08-07"],
+      "action": "hard_shutdown_404",
+      "effective_date": "2026-12-11",
+      "official_replacement": "gpt-6-luna",
+      "byesu_model": "gpt-6-luna",
+      "breaking_changes": [
+        "Supports low-latency classification and extraction; official list rate $0.10/$0.50 per 1M tokens"
+      ],
+      "official_source": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "vendor": "Anthropic",
+      "legacy_ids": ["claude-sonnet-4-5", "claude-sonnet-4-5-20250929"],
+      "action": "retired_404",
+      "effective_date": "2026-11-30",
+      "official_replacement": "claude-sonnet-5-5",
+      "byesu_model": "claude-sonnet-5-5",
+      "breaking_changes": [
+        "Already returning 404 not_found_error since 2026-11-30",
+        "Check API version 2026-10-21 rules: omit simultaneous temperature + top_p and assistant prefill where unsupported"
+      ],
+      "official_source": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations"
+    },
+    {
+      "vendor": "Google",
+      "legacy_ids": ["gemini-4-argon"],
+      "action": "silent_reroute",
+      "effective_date": "2026-12-15",
+      "official_replacement": "gemini-4-carbon",
+      "byesu_model": "gemini-4-carbon",
+      "breaking_changes": [
+        "Removed from Google AI Studio on 2026-12-15; API requests auto-route to gemini-4-carbon ($4/$20 Google list, higher thinking token spend) or migrate explicitly to gemini-4-neon ($3/$15 Google list) for lower latency",
+        "Scale max_output_tokens (>=32,768) and HTTP read timeouts; prefer thinking_level over legacy thinking_budget"
+      ],
+      "official_source": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "vendor": "Google",
+      "legacy_ids": ["gemini-2.5-pro", "gemini-2.5-pro-preview"],
+      "action": "silent_reroute",
+      "effective_date": "2026-12-01",
+      "official_replacement": "gemini-3.8-flash",
+      "byesu_model": "gemini-4-neon",
+      "breaking_changes": [
+        "Returns HTTP 200 without error while silently routing to gemini-3.8-flash (or migrate explicitly to gemini-4-neon / gemini-4-carbon for frontier reasoning)",
+        "Note: gemini-3.8-flash promotional official rate ($0.75/$3.75) rises to $1.50/$7.50 on 2027-01-01"
+      ],
+      "official_source": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "vendor": "Google",
+      "legacy_ids": ["gemini-2.5-flash"],
+      "action": "silent_reroute",
+      "effective_date": "2026-12-01",
+      "official_replacement": "gemini-3.5-flash-lite",
+      "byesu_model": "gemini-3.8-flash",
+      "breaking_changes": [
+        "Silently rerouted on Google's backend since 2026-12-01; pin explicit model ID to avoid formatting drift"
+      ],
+      "official_source": "https://ai.google.dev/gemini-api/docs/deprecations"
+    },
+    {
+      "vendor": "OpenAI",
+      "legacy_ids": ["gpt-image-1.5", "gpt-image-1.5-2025-12-16", "gpt-image-1-mini", "chatgpt-image-latest"],
+      "action": "retired_404",
+      "effective_date": "2026-12-01",
+      "official_replacement": "gpt-image-2.6-sunburst",
+      "byesu_model": "gpt-image-2.6",
+      "breaking_changes": [
+        "Returns 404 model_not_found since 2026-12-01; migrate image generation calls to gpt-image-2.6 or gpt-image-2.5",
+        "Ensure API key or group includes media/image model access on /v1/images/generations"
+      ],
+      "official_source": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "vendor": "xAI",
+      "legacy_ids": ["grok-imagine-image-quality", "grok-build-0.1"],
+      "action": "silent_reroute",
+      "effective_date": "2026-11-19",
+      "official_replacement": "grok-4.7",
+      "byesu_model": "grok-4.7",
+      "breaking_changes": [
+        "grok-build-0.1 reached EOL on 2026-11-19 (migrate coding workflows to grok-4.7 500K context)",
+        "grok-imagine-image-quality auto-routes to grok-imagine-image-2.0 with quality='low'"
+      ],
+      "official_source": "https://docs.x.ai/docs/models"
+    },
+    {
+      "vendor": "OpenAI",
+      "legacy_ids": ["tts-1", "tts-1-hd", "gpt-4o-mini-tts"],
+      "action": "hard_shutdown_404",
+      "effective_date": "2027-01-06",
+      "official_replacement": "gpt-realtime-2.1-mini",
+      "byesu_model": null,
+      "breaking_changes": [
+        "Legacy speech synthesis endpoints retire on 2027-01-06"
+      ],
+      "official_source": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "vendor": "OpenAI",
+      "legacy_ids": ["gpt-4o", "gpt-4o-2024-08-06", "gpt-4o-2024-11-20", "gpt-4o-mini", "gpt-4o-mini-2024-07-18", "gpt-4.1", "gpt-4.1-2025-04-14", "gpt-4.1-mini", "gpt-4.1-mini-2025-04-14"],
+      "action": "hard_shutdown_404",
+      "effective_date": "2027-01-14",
+      "official_replacement": "gpt-6-luna",
+      "byesu_model": "gpt-6-luna",
+      "breaking_changes": [
+        "Context expands from 128K to 1.05M; verify structured output and prompt formatting before 2027-01-14"
+      ],
+      "official_source": "https://developers.openai.com/api/docs/deprecations"
+    },
+    {
+      "vendor": "Anthropic",
+      "legacy_ids": ["claude-opus-4-5", "claude-opus-4-5-20251101"],
+      "action": "hard_shutdown_404",
+      "effective_date": "2027-01-22",
+      "official_replacement": "claude-opus-5-5",
+      "byesu_model": "claude-opus-5-5",
+      "breaking_changes": [
+        "Migrate to claude-opus-5-5 prior to 2027-01-22 retirement"
+      ],
+      "official_source": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations"
+    },
+    {
+      "vendor": "OpenAI",
+      "legacy_ids": ["gpt-image-2"],
+      "action": "hard_shutdown_404",
+      "effective_date": "2027-02-10",
+      "official_replacement": "gpt-image-2.6-sunburst",
+      "byesu_model": "gpt-image-2.5",
+      "breaking_changes": [
+        "OpenAI retires first-party gpt-image-2 on 2027-02-10; plan transition to newer image series"
+      ],
+      "official_source": "https://developers.openai.com/api/docs/deprecations"
+    }
+  ]
+}
