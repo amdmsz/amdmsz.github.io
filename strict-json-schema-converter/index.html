@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenAI &amp; Claude Strict JSON Schema Converter &amp; 400 invalid_json_schema Fixer Online (2026)</title>
+  <meta name="description" content="Convert Draft-07, Pydantic v2, or Zod JSON Schemas into OpenAI /v1/responses, /v1/chat/completions, and Anthropic /v1/messages strict: true AST format. Fixes HTTP 400 invalid_json_schema (additionalProperties: false, complete required arrays, nullable unions, anyOf, bare $ref) client-side.">
+  <link rel="canonical" href="https://amdmsz.github.io/strict-json-schema-converter/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OpenAI &amp; Claude Strict JSON Schema Converter &amp; 400 invalid_json_schema Fixer Online (2026)">
+  <meta property="og:description" content="Zero-upload browser converter and AST reference for fixing HTTP 400 invalid_json_schema errors across OpenAI /v1/responses, /v1/chat/completions, and Claude tool schemas.">
+  <meta property="og:url" content="https://amdmsz.github.io/strict-json-schema-converter/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "OpenAI & Claude Strict JSON Schema Converter & 400 Fixer",
+        "url": "https://amdmsz.github.io/strict-json-schema-converter/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Any (Client-Side Browser HTML5)",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Client-side recursive JSON Schema AST fixer repairing missing additionalProperties: false, partial required arrays, optional nullable unions, root arrays, oneOf combinators, and $ref sibling keywords."
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "OpenAI & Claude Strict JSON Schema Converter & 400 invalid_json_schema Fixer Online (2026)",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "url": "https://amdmsz.github.io/strict-json-schema-converter/",
+        "proficiencyLevel": "Expert"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does OpenAI return HTTP 400 invalid_json_schema when strict: true is enabled?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "When strict: true is enabled on /v1/responses or /v1/chat/completions, the upstream API compiles your JSON Schema into a context-free decoding grammar. Any object node lacking additionalProperties: false, any property omitted from required, top-level array roots, oneOf combinators, or sibling keywords next to $ref fail grammar compilation with HTTP 400 invalid_json_schema."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you represent optional fields in an OpenAI strict: true JSON Schema?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Include every property key inside the object's required array, and express optionality by changing the field's type to a nullable union such as [\"string\", \"null\"] (or anyOf with {\"type\": \"null\"} for $ref objects)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the payload difference between /v1/responses and /v1/chat/completions for strict JSON Schema?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On /v1/chat/completions, name, strict, and schema are nested under response_format.json_schema. On native /v1/responses, name, strict, and schema sit directly under text.format alongside type: \"json_schema\"."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span>amdmsz.github.io</span>
+        <span class="brand-badge">LLM API Engineering</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/benchmarks-46-models/">55-Model Benchmarks</a>
+        <a href="/llm-gateway-verification/">5-Probe Verification</a>
+        <a href="/strict-json-schema-converter/" aria-current="page">Strict Schema Fixer</a>
+        <a href="/gemini-4-argon-carbon-december-15-reroute/">Gemini 4 Reroute</a>
+        <a href="/openrouter-alternatives-prompt-caching/">OpenRouter Matrix</a>
+        <a href="/pay-llm-api-crypto-usdt-no-foreign-card/">USDT / Alipay TCO</a>
+        <a href="/llm-deprecations-2026/">Deprecations</a>
+        <a href="/claude-code-dual-protocol/">Dual-Protocol</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">Verified 2026-12-12</span>
+      <span>Client-Side Vanilla JS · Zero Network Calls · OpenAI &amp; Anthropic AST Rules</span>
+    </div>
+    <h1>OpenAI &amp; Claude Strict JSON Schema Converter &amp; <code>400 invalid_json_schema</code> Fixer Online (2026)</h1>
+    <p class="lead">
+      Standard JSON Schemas exported by Pydantic v2 (<code>model_json_schema()</code>), Zod, or OpenAPI 3.1 fail pre-inference with <code>HTTP 400 invalid_json_schema</code> when passed to <code>strict: true</code> constrained decoders. Convert any Draft-07 / 2020-12 schema locally in your browser below, inspect all 6 AST compiler invariants, or enforce schema checks in CI via <a href="https://github.com/amdmsz/byesu-mcp"><code>amdmsz/byesu-mcp v0.6.1</code></a>.
+    </p>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>Key Takeaways (Verified 2026-12-12)</span>
+        <span class="pill">6 AST Rules · 4 Wire Wrappers</span>
+      </div>
+      <ul>
+        <li><strong>6 Mandatory Strict AST Rules:</strong> Constrained CFG compilers require <strong>(1)</strong> <code>"additionalProperties": false</code> at every object depth, <strong>(2)</strong> <strong>every</strong> property key listed in <code>"required"</code>, <strong>(3)</strong> optional fields typed as nullable unions (<code>["string", "null"]</code>), <strong>(4)</strong> an <code>"object"</code> root node (no bare <code>"array"</code> root), <strong>(5)</strong> <code>"anyOf"</code> instead of <code>"oneOf"</code>, and <strong>(6)</strong> bare <code>"$ref"</code> objects with <code>0</code> sibling metadata keys.</li>
+        <li><strong>Grammar Complexity Limits:</strong> Keep schemas under <strong><code>100</code> total properties</strong>, <strong><code>5</code> levels of nesting</strong>, and <strong><code>5,000</code> enum characters</strong> across up to <strong><code>500</code> enum values</strong> to prevent <code>10–25 s</code> cold-compile TTFT spikes or <code>HTTP 400</code> grammar size rejections.</li>
+        <li><strong>3 Wire-Format Envelopes:</strong> Native OpenAI <code>/v1/responses</code> flattens <code>name</code>, <code>strict</code>, and <code>schema</code> inside <code>text.format</code>, whereas <code>/v1/chat/completions</code> nests them under <code>response_format.json_schema</code>, and Anthropic <code>/v1/messages</code> attaches schemas to <code>tools[].input_schema</code>.</li>
+        <li><strong>2 Automated CI &amp; Runtime Audits:</strong> Validate static schema files on pull requests with <code>uses: amdmsz/byesu-mcp@v0.6.1</code> (<code>schema-glob: "*schema*.json"</code>) and verify live gateway grammar enforcement via <code>llm-latency v0.5.0 --verify-schema</code>.</li>
+      </ul>
+    </blockquote>
+
+    <h2 id="converter">1. Interactive Offline Strict JSON Schema Converter</h2>
+    <p>
+      Paste any JSON Schema (or full <code>response_format</code> / tool object) below. Transformation runs entirely in local browser memory — zero data leaves your tab. Companion multi-diagnostic validator: <a href="https://docs.byesu.com/en/tools/json-schema-validator">docs.byesu.com/en/tools/json-schema-validator</a>.
+    </p>
+
+    <section class="converter-panel" aria-label="Strict JSON Schema Converter">
+      <div class="toolbar">
+        <label for="wrapper-mode"><strong>Target Wire Format:</strong></label>
+        <select id="wrapper-mode" class="select-input">
+          <option value="raw">Raw Strict JSON Schema</option>
+          <option value="responses">OpenAI /v1/responses (text.format)</option>
+          <option value="chat">OpenAI /v1/chat/completions (response_format)</option>
+          <option value="claude">Anthropic /v1/messages (tools[].input_schema)</option>
+        </select>
+        <button type="button" class="btn btn-primary" id="btn-convert">Convert to Strict AST</button>
+        <button type="button" class="btn" id="btn-copy">Copy Output</button>
+        <button type="button" class="btn" id="btn-sample-optional">Sample: Optional Keys</button>
+        <button type="button" class="btn" id="btn-sample-array">Sample: Root Array + $defs</button>
+        <button type="button" class="btn" id="btn-sample-oneof">Sample: oneOf + $ref Sibling</button>
+      </div>
+
+      <div class="converter-grid">
+        <div>
+          <label class="pane-label" for="schema-input">Input Draft-07 / Pydantic / Zod JSON Schema</label>
+          <textarea id="schema-input" class="schema-textarea" spellcheck="false">{
+  "title": "DeploymentAudit",
+  "type": "object",
+  "properties": {
+    "service": { "type": "string", "minLength": 2 },
+    "http_port": { "type": "integer", "default": 8443 },
+    "coupon_code": { "type": "string" },
+    "routing": {
+      "type": "object",
+      "properties": {
+        "tls_enabled": { "type": "boolean" },
+        "fallback_region": { "type": "string" }
+      },
+      "required": ["tls_enabled"]
+    }
+  },
+  "required": ["service", "http_port", "routing"]
+}</textarea>
+        </div>
+        <div>
+          <label class="pane-label" for="schema-output">Patched <code>strict: true</code> Output</label>
+          <textarea id="schema-output" class="schema-textarea" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div id="converter-status" class="status-bar" aria-live="polite">Ready.</div>
+    </section>
+
+    <h2 id="rule-matrix">2. Complete <code>HTTP 400 invalid_json_schema</code> Rule Comparison Matrix</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>AST Rule</th>
+            <th>Exact Upstream <code>HTTP 400</code> Error</th>
+            <th>Rejected Standard JSON Schema</th>
+            <th>Compliant <code>strict: true</code> Transformation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Closed Objects</strong></td>
+            <td><code>'additionalProperties' is required to be supplied and to be false</code></td>
+            <td><code>{"type": "object", "properties": {"id": {"type": "integer"}}}</code></td>
+            <td>Add <code>"additionalProperties": false</code> on root, every nested object, and every <code>$defs</code> entry.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Complete <code>required</code></strong></td>
+            <td><code>'required' is required to be supplied and to be an array including every key in properties</code></td>
+            <td><code>"properties": {"id": ..., "tag": ...}, "required": ["id"]</code></td>
+            <td>Set <code>"required": ["id", "tag"]</code> and rewrite <code>tag</code> to <code>"type": ["string", "null"]</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Object Root Only</strong></td>
+            <td><code>Invalid schema ... root type must be 'object'</code></td>
+            <td><code>{"type": "array", "items": {"type": "string"}}</code></td>
+            <td>Wrap in <code>{"type": "object", "properties": {"items": ...}, "required": ["items"], "additionalProperties": false}</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>4. <code>anyOf</code> Union Combinator</strong></td>
+            <td><code>'oneOf' is not permitted in strict schema</code></td>
+            <td><code>{"oneOf": [{"$ref": "#/$defs/Card"}, {"$ref": "#/$defs/Wire"}]}</code></td>
+            <td>Replace <code>"oneOf"</code> with <code>"anyOf"</code> and include a distinct <code>"enum"</code> discriminator field per variant.</td>
+          </tr>
+          <tr>
+            <td><strong>5. Bare <code>$ref</code> Pointer</strong></td>
+            <td><code>$ref cannot have keywords {'description', 'default'}</code></td>
+            <td><code>{"$ref": "#/$defs/Node", "description": "Primary"}</code></td>
+            <td>Emit <code>{"$ref": "#/$defs/Node"}</code> (or <code>{"anyOf": [{"$ref": "#/$defs/Node"}, {"type": "null"}]}</code> when optional).</td>
+          </tr>
+          <tr>
+            <td><strong>6. Value Bounds &amp; Defaults</strong></td>
+            <td><code>'minLength' / 'patternProperties' is not supported</code></td>
+            <td><code>{"type": "string", "minLength": 3, "default": "n/a"}</code></td>
+            <td>Strip unsupported runtime keywords from the grammar AST and validate value ranges in application code after <code>json.loads()</code>.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="python-curl">3. Zero-Dependency Python 3 Recursive Patcher &amp; <code>/v1/responses</code> <code>curl</code></h2>
+    <p>
+      Note the flattened <code>text.format</code> envelope on native OpenAI <code>/v1/responses</code> (<code>gpt-6.2-sol</code>, <code>gpt-6.1-sol</code>):
+    </p>
+<pre><code>curl -sS "${OPENAI_BASE_URL:-https://byesu.com/v1}/responses" \
+  -H "Authorization: Bearer $LLM_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-6.1-sol",
+    "input": "Service edge-gateway runs on port 8443 with TLS enabled, no coupon code, no fallback region.",
+    "max_output_tokens": 256,
+    "text": {
+      "format": {
+        "type": "json_schema",
+        "name": "deployment_audit",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "service": {"type": "string"},
+            "http_port": {"type": "integer"},
+            "coupon_code": {"type": ["string", "null"]},
+            "routing": {
+              "type": "object",
+              "properties": {
+                "tls_enabled": {"type": "boolean"},
+                "fallback_region": {"type": ["string", "null"]}
+              },
+              "required": ["tls_enabled", "fallback_region"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["service", "http_port", "coupon_code", "routing"],
+          "additionalProperties": false
+        }
+      }
+    }
+  }'</code></pre>
+
+    <p>Verify that your API gateway genuinely compiles <code>strict: true</code> grammars (rather than silently replacing them with system-prompt hints that leak Markdown fences) and gate schemas in GitHub Actions CI:</p>
+<pre><code># 1) Live upstream strict-grammar enforcement probe (llm-latency v0.5.0, pure Python 3 stdlib)
+LLM_API_KEY="$LLM_API_KEY" uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api responses --base-url https://byesu.com/v1 --model gpt-6.1-sol -n 0 --verify-schema --markdown
+
+# 2) Offline repository JSON Schema CI gate (byesu-mcp v0.6.1, zero API key required)
+uvx --from git+https://github.com/amdmsz/byesu-mcp@v0.6.1 byesu-mcp --ci-scan . --strict --schema-glob "*schema*.json"</code></pre>
+
+    <h2 id="faq">4. Frequently Asked Questions</h2>
+    <h3>Why does Pydantic v2 <code>model_json_schema()</code> fail on OpenAI <code>/v1/responses</code>?</h3>
+    <p>
+      Pydantic's default JSON Schema generator omits <code>additionalProperties: false</code>, omits fields with default values from <code>required</code>, and emits sibling <code>default</code> or <code>description</code> keys alongside <code>$ref</code> pointers. Passing Pydantic's raw dict through the recursive transformer above (or OpenAI's SDK <code>pydantic_function_tool</code> helper) resolves all three incompatibilities.
+    </p>
+    <h3>Does Anthropic Claude <code>/v1/messages</code> support constrained JSON Schema output?</h3>
+    <p>
+      Yes. On native Anthropic <code>/v1/messages</code>, define a single tool with your patched <code>input_schema</code> (<code>additionalProperties: false</code> and complete <code>required</code> arrays) and force invocation via <code>"tool_choice": {"type": "tool", "name": "deployment_audit"}</code>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Open-source tools &amp; benchmarks maintained by infrastructure engineers building the byesu AI API gateway (<a href="https://byesu.com">https://byesu.com</a> &middot; <a href="https://docs.byesu.com/en/tools/json-schema-validator">docs.byesu.com/en/tools/json-schema-validator</a>).</p>
+      <p><a href="/">&larr; Hub Overview</a> &middot; <a href="/llm-gateway-verification/">5-Probe Verification</a> &middot; <a href="/benchmarks-46-models/">55-Model Benchmarks</a> &middot; <a href="https://github.com/amdmsz/byesu-mcp">amdmsz/byesu-mcp (v0.6.1)</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    var STRIP_KEYS = ["minLength", "maxLength", "minimum", "maximum", "exclusiveMinimum", "exclusiveMaximum", "multipleOf", "minItems", "maxItems", "uniqueItems", "patternProperties", "default"];
+    var SAMPLES = {
+      optional: {
+        title: "DeploymentAudit",
+        type: "object",
+        properties: {
+          service: { type: "string", minLength: 2 },
+          http_port: { type: "integer", default: 8443 },
+          coupon_code: { type: "string" },
+          routing: {
+            type: "object",
+            properties: {
+              tls_enabled: { type: "boolean" },
+              fallback_region: { type: "string" }
+            },
+            required: ["tls_enabled"]
+          }
+        },
+        required: ["service", "http_port", "routing"]
+      },
+      array: {
+        type: "array",
+        items: { "$ref": "#/$defs/Finding" },
+        "$defs": {
+          Finding: {
+            type: "object",
+            properties: {
+              file: { type: "string" },
+              line: { type: "integer" },
+              replacement: { type: "string" }
+            },
+            required: ["file", "line"]
+          }
+        }
+      },
+      oneof: {
+        type: "object",
+        properties: {
+          target: { "$ref": "#/$defs/Endpoint", description: "Upstream route", default: null },
+          action: {
+            oneOf: [
+              { type: "object", properties: { kind: { type: "string", enum: ["reroute"] }, model: { type: "string" } }, required: ["kind", "model"] },
+              { type: "object", properties: { kind: { type: "string", enum: ["reject"] }, status_code: { type: "integer" } }, required: ["kind"] }
+            ]
+          }
+        },
+        required: ["target", "action"],
+        "$defs": {
+          Endpoint: {
+            type: "object",
+            properties: { url: { type: "string" }, region: { type: "string" } },
+            required: ["url"]
+          }
+        }
+      }
+    };
+
+    function makeNullable(node, stats) {
+      if (!node || typeof node !== "object") return node;
+      if (node.$ref) {
+        stats.nullable++;
+        return { anyOf: [{ "$ref": node.$ref }, { type: "null" }] };
+      }
+      if (Array.isArray(node.anyOf)) {
+        var hasNull = node.anyOf.some(function (b) { return b && b.type === "null"; });
+        if (!hasNull) {
+          node.anyOf = node.anyOf.concat([{ type: "null" }]);
+          stats.nullable++;
+        }
+        return node;
+      }
+      if (typeof node.type === "string" && node.type !== "null") {
+        node.type = [node.type, "null"];
+        stats.nullable++;
+      } else if (Array.isArray(node.type) && node.type.indexOf("null") === -1) {
+        node.type = node.type.concat(["null"]);
+        stats.nullable++;
+      }
+      return node;
+    }
+
+    function transformSchema(rawInput) {
+      var stats = { closedObjects: 0, requiredPatched: 0, nullable: 0, oneOfFixed: 0, refCleaned: 0, strippedKeywords: 0, wrappedRootArray: 0, totalProps: 0, maxDepth: 0 };
+      var root = JSON.parse(JSON.stringify(rawInput));
+      if (root && root.response_format && root.response_format.json_schema && root.response_format.json_schema.schema) {
+        root = root.response_format.json_schema.schema;
+      } else if (root && root.json_schema && root.json_schema.schema) {
+        root = root.json_schema.schema;
+      } else if (root && root.format && root.format.schema) {
+        root = root.format.schema;
+      } else if (root && root.input_schema) {
+        root = root.input_schema;
+      }
+
+      if (root && root.type === "array") {
+        root = { type: "object", properties: { items: root }, required: ["items"], additionalProperties: false };
+        stats.wrappedRootArray++;
+      }
+
+      function walk(node, depth) {
+        if (!node || typeof node !== "object" || Array.isArray(node)) return node;
+        if (depth > stats.maxDepth) stats.maxDepth = depth;
+
+        if (typeof node.$ref === "string") {
+          var keys = Object.keys(node);
+          if (keys.length > 1) {
+            stats.refCleaned++;
+            return { "$ref": node.$ref };
+          }
+          return node;
+        }
+
+        STRIP_KEYS.forEach(function (kw) {
+          if (Object.prototype.hasOwnProperty.call(node, kw)) {
+            delete node[kw];
+            stats.strippedKeywords++;
+          }
+        });
+
+        if (Array.isArray(node.oneOf)) {
+          node.anyOf = node.oneOf.map(function (b) { return walk(b, depth + 1); });
+          delete node.oneOf;
+          stats.oneOfFixed++;
+        } else if (Array.isArray(node.anyOf)) {
+          node.anyOf = node.anyOf.map(function (b) { return walk(b, depth + 1); });
+        }
+
+        ["$defs", "definitions"].forEach(function (dk) {
+          if (node[dk] && typeof node[dk] === "object") {
+            Object.keys(node[dk]).forEach(function (k) {
+              node[dk][k] = walk(node[dk][k], depth + 1);
+            });
+          }
+        });
+
+        if (node.items && typeof node.items === "object") {
+          node.items = walk(node.items, depth + 1);
+        }
+
+        var isObj = node.type === "object" || (Array.isArray(node.type) && node.type.indexOf("object") !== -1) || (node.properties && typeof node.properties === "object");
+        if (isObj) {
+          if (!node.type) node.type = "object";
+          var props = node.properties && typeof node.properties === "object" ? node.properties : {};
+          var origReq = Array.isArray(node.required) ? node.required : [];
+          var propKeys = Object.keys(props);
+          stats.totalProps += propKeys.length;
+          propKeys.forEach(function (pk) {
+            var child = walk(props[pk], depth + 1);
+            if (origReq.indexOf(pk) === -1) {
+              child = makeNullable(child, stats);
+            }
+            props[pk] = child;
+          });
+          node.properties = props;
+          if (JSON.stringify(origReq) !== JSON.stringify(propKeys)) {
+            stats.requiredPatched++;
+          }
+          node.required = propKeys;
+          if (node.additionalProperties !== false) {
+            stats.closedObjects++;
+          }
+          node.additionalProperties = false;
+        }
+        return node;
+      }
+
+      var strictSchema = walk(root, 1);
+      return { schema: strictSchema, stats: stats };
+    }
+
+    function wrapOutput(schema, mode) {
+      var rawTitle = (schema && typeof schema.title === "string") ? schema.title : "extracted_record";
+      var cleanName = rawTitle.replace(/[^a-zA-Z0-9_-]/g, "_").toLowerCase() || "extracted_record";
+      if (mode === "responses") {
+        return {
+          text: {
+            format: {
+              type: "json_schema",
+              name: cleanName,
+              strict: true,
+              schema: schema
+            }
+          }
+        };
+      }
+      if (mode === "chat") {
+        return {
+          response_format: {
+            type: "json_schema",
+            json_schema: {
+              name: cleanName,
+              strict: true,
+              schema: schema
+            }
+          }
+        };
+      }
+      if (mode === "claude") {
+        return {
+          name: cleanName,
+          description: "Structured extraction schema enforcing closed objects and complete required keys.",
+          input_schema: schema
+        };
+      }
+      return schema;
+    }
+
+    var inEl = document.getElementById("schema-input");
+    var outEl = document.getElementById("schema-output");
+    var modeEl = document.getElementById("wrapper-mode");
+    var statusEl = document.getElementById("converter-status");
+
+    function runConvert() {
+      try {
+        var parsed = JSON.parse(inEl.value);
+        var res = transformSchema(parsed);
+        var wrapped = wrapOutput(res.schema, modeEl.value);
+        outEl.value = JSON.stringify(wrapped, null, 2);
+        var s = res.stats;
+        var fixes = s.closedObjects + s.requiredPatched + s.nullable + s.oneOfFixed + s.refCleaned + s.strippedKeywords + s.wrappedRootArray;
+        var warn = (s.totalProps > 100 || s.maxDepth > 5) ? " [WARN: exceeds 100-prop or 5-depth grammar guideline]" : "";
+        statusEl.textContent = "PASS: Applied " + fixes + " AST repair(s) — closed_objects=" + s.closedObjects + ", required_arrays=" + s.requiredPatched + ", nullable_unions=" + s.nullable + ", oneOf_to_anyOf=" + s.oneOfFixed + ", bare_refs=" + s.refCleaned + ", stripped_bounds=" + s.strippedKeywords + " | properties=" + s.totalProps + ", depth=" + s.maxDepth + warn;
+      } catch (err) {
+        outEl.value = "";
+        statusEl.textContent = "JSON Parse Error: " + err.message;
+      }
+    }
+
+    document.getElementById("btn-convert").addEventListener("click", runConvert);
+    modeEl.addEventListener("change", runConvert);
+    document.getElementById("btn-sample-optional").addEventListener("click", function () {
+      inEl.value = JSON.stringify(SAMPLES.optional, null, 2);
+      runConvert();
+    });
+    document.getElementById("btn-sample-array").addEventListener("click", function () {
+      inEl.value = JSON.stringify(SAMPLES.array, null, 2);
+      runConvert();
+    });
+    document.getElementById("btn-sample-oneof").addEventListener("click", function () {
+      inEl.value = JSON.stringify(SAMPLES.oneof, null, 2);
+      runConvert();
+    });
+    document.getElementById("btn-copy").addEventListener("click", function () {
+      if (!outEl.value) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(outEl.value).then(function () {
+          statusEl.textContent = "Copied patched strict JSON Schema to clipboard.";
+        });
+      } else {
+        outEl.select();
+        document.execCommand("copy");
+        statusEl.textContent = "Copied patched strict JSON Schema to clipboard.";
+      }
+    });
+
+    runConvert();
+  })();
+  </script>
+</body>
+</html>

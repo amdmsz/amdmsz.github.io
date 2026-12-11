@@ -19,7 +19,7 @@
         "@type": "TechArticle",
         "headline": "Dec 2026 – Q1 2027 LLM API Shutdown & Silent Reroute Matrix",
         "datePublished": "2026-12-07",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-12",
         "url": "https://amdmsz.github.io/llm-deprecations-2026/",
         "proficiencyLevel": "Expert",
         "description": "Engineering migration reference for Dec 2026 – Feb 2027 OpenAI, Google Gemini, Anthropic Claude, and xAI Grok API retirements and silent backend reroutes."
@@ -29,7 +29,7 @@
         "name": "2026–2027 LLM API Deprecation & Silent Reroute Schedule (JSON)",
         "url": "https://amdmsz.github.io/llm-deprecations-2026/",
         "license": "https://creativecommons.org/licenses/by/4.0/",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-12",
         "description": "Structured JSON mapping of retired and silently rerouted LLM model IDs, effective dates, replacement slugs, and breaking API parameter changes across OpenAI, Anthropic, Google, and xAI.",
         "distribution": [
           {
@@ -52,17 +52,21 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/">Overview</a>
-        <a href="/llm-deprecations-2026/" aria-current="page">Deprecations 2026–2027</a>
+        <a href="/benchmarks-46-models/">55-Model Benchmarks</a>
         <a href="/llm-gateway-verification/">5-Probe Verification</a>
-        <a href="/claude-code-dual-protocol/">Dual-Protocol &amp; Cache Math</a>
-        <a href="https://github.com/amdmsz">GitHub</a>
+        <a href="/strict-json-schema-converter/">Strict Schema Fixer</a>
+        <a href="/gemini-4-argon-carbon-december-15-reroute/">Gemini 4 Reroute</a>
+        <a href="/openrouter-alternatives-prompt-caching/">OpenRouter Matrix</a>
+        <a href="/pay-llm-api-crypto-usdt-no-foreign-card/">USDT / Alipay TCO</a>
+        <a href="/llm-deprecations-2026/" aria-current="page">Deprecations</a>
+        <a href="/claude-code-dual-protocol/">Dual-Protocol</a>
       </nav>
     </div>
   </header>
 
   <main>
     <div class="eyebrow">
-      <span class="pill pill-danger">Verified 2026-12-11</span>
+      <span class="pill pill-danger">Verified 2026-12-12</span>
       <span>CC BY 4.0 Machine-Readable Feed: <a href="/llm-deprecations-2026/deprecations-2026.json">deprecations-2026.json</a></span>
     </div>
     <h1>Dec 2026 – Q1 2027 LLM API Shutdown &amp; Silent Reroute Matrix</h1>
@@ -93,7 +97,7 @@ curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .
 # CI fail-on-hit mode (exits non-zero if any retired model ID or breaking parameter combination is found)
 curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - --strict .</code></pre>
     <p>Or enforce the check automatically on pull requests via our zero-install GitHub Action (<a href="https://github.com/amdmsz/byesu-mcp"><code>amdmsz/byesu-mcp</code></a>):</p>
-<pre><code>- uses: amdmsz/byesu-mcp@v0.5.0
+<pre><code>- uses: amdmsz/byesu-mcp@v0.6.1
   with:
     path: "."
     strict: "true"</code></pre>

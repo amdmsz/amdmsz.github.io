@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gemini 4 Argon December 15, 2026 Automatic Reroute to Gemini 4 Carbon: Latency, Thinking &amp; Billing Migration Guide</title>
+  <meta name="description" content="Engineering migration guide for Google's December 15, 2026 automatic reroute of gemini-4-argon to gemini-4-carbon: TTFT p50/p95 telemetry (11.64s vs 14.21s vs 6.55s on gemini-4-neon), reasoning token billing math, max_output_tokens >= 32768 limits, and CI scanning.">
+  <link rel="canonical" href="https://amdmsz.github.io/gemini-4-argon-carbon-december-15-reroute/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Gemini 4 Argon December 15, 2026 Automatic Reroute to Gemini 4 Carbon: Migration Guide">
+  <meta property="og:description" content="Why Google's silent HTTP 200 reroute from gemini-4-argon to gemini-4-carbon increases thinking token spend and 70.37s p95 tail latency — and when to pin gemini-4-neon (6.55s TTFT p50).">
+  <meta property="og:url" content="https://amdmsz.github.io/gemini-4-argon-carbon-december-15-reroute/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Gemini 4 Argon December 15, 2026 Automatic Reroute to Gemini 4 Carbon: Latency, Thinking & Billing Migration Guide",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "url": "https://amdmsz.github.io/gemini-4-argon-carbon-december-15-reroute/",
+        "proficiencyLevel": "Expert",
+        "description": "Production migration runbook for Google Gemini 4 Argon's December 15, 2026 silent auto-reroute to Gemini 4 Carbon versus explicit pinning to Gemini 4 Neon."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does gemini-4-argon return HTTP 404 on December 15, 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Unlike OpenAI's December 11, 2026 hard HTTP 404 shutdown of gpt-5 and o3, Google removes gemini-4-argon from AI Studio on December 15, 2026 and silently auto-routes API calls to gemini-4-carbon with HTTP 200."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should interactive workloads migrate from gemini-4-argon to gemini-4-carbon or gemini-4-neon?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Interactive UIs, chat assistants, and tool-calling agents should pin gemini-4-neon explicitly (6.55 s TTFT p50, 25.88 s p95, 114.5 tok/s, Google official list $3/$15 per 1M tokens). Reserve gemini-4-carbon (14.21 s TTFT p50, 70.37 s p95, Google official list $4/$20 per 1M tokens) for deep multi-step architecture and security reasoning with max_output_tokens >= 32,768."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do existing max_output_tokens=4096 calls truncate after the Gemini 4 Carbon reroute?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In Gemini 4 models, max_output_tokens caps the sum of internal reasoning tokens plus visible answer tokens. Because gemini-4-carbon executes deeper verification loops than gemini-4-argon, a 4,096-token cap is frequently exhausted by internal thinking before visible JSON or code finishes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span>amdmsz.github.io</span>
+        <span class="brand-badge">LLM API Engineering</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/benchmarks-46-models/">55-Model Benchmarks</a>
+        <a href="/llm-gateway-verification/">5-Probe Verification</a>
+        <a href="/strict-json-schema-converter/">Strict Schema Fixer</a>
+        <a href="/gemini-4-argon-carbon-december-15-reroute/" aria-current="page">Gemini 4 Reroute</a>
+        <a href="/openrouter-alternatives-prompt-caching/">OpenRouter Matrix</a>
+        <a href="/pay-llm-api-crypto-usdt-no-foreign-card/">USDT / Alipay TCO</a>
+        <a href="/llm-deprecations-2026/">Deprecations</a>
+        <a href="/claude-code-dual-protocol/">Dual-Protocol</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-warn">Verified 2026-12-12 · Reroute Effective 2026-12-15</span>
+      <span>CC BY 4.0 Production Telemetry · CI Scanner Included</span>
+    </div>
+    <h1>Gemini 4 Argon December 15, 2026 Automatic Reroute to Gemini 4 Carbon: Latency, Thinking &amp; Billing Migration Guide</h1>
+    <p class="lead">
+      Four days after OpenAI's December 11, 2026 hard <code>HTTP 404</code> retirement of <code>gpt-5</code> and <code>o3-pro</code>, Google executes a fundamentally different transition on <strong>December 15, 2026</strong>: removing <code>gemini-4-argon</code> from Google AI Studio and <strong>silently auto-routing API requests to <code>gemini-4-carbon</code> with <code>HTTP 200</code></strong>. Without explicit model pinning, production services experience sudden shifts in internal thinking token volume, <code>MAX_TOKENS</code> truncation, and <code>70.37 s</code> <code>TTFT p95</code> timeouts.
+    </p>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>Key Takeaways (Verified 2026-12-12)</span>
+        <span class="pill pill-danger">Effective 2026-12-15</span>
+      </div>
+      <ul>
+        <li><strong>Silent <code>HTTP 200</code> Backend Switch:</strong> On <strong>2026-12-15</strong>, unpinned <code>gemini-4-argon</code> API requests continue returning <code>HTTP 200</code> while executing on <code>gemini-4-carbon</code> (`1,048,576` input context / `65,536` max output). Zero <code>404</code> alerts fire in standard APM dashboards.</li>
+        <li><strong>Measured Production Latency Shift (CC BY 4.0, <code>>= 500</code> calls/model):</strong> In the <code>2026-11-30 &rarr; 2026-12-06</code> telemetry window (<a href="/benchmarks-46-models/">55-model table</a>), <code>gemini-4-argon</code> posted <strong><code>11.64 s</code> TTFT p50 / <code>68.81 s</code> p95</strong> (`78.8 tok/s`), <code>gemini-4-carbon</code> posted <strong><code>14.21 s</code> TTFT p50 / <code>70.37 s</code> p95</strong> (`72.5 tok/s`, `89.59%` success), while <strong><code>gemini-4-neon</code> delivered <code>6.55 s</code> TTFT p50 / <code>25.88 s</code> p95</strong> (`114.5 tok/s`, `96.02%` success — **`2.17x` faster median TTFT** than Carbon).</li>
+        <li><strong>Thinking Token Multiplier Amplification:</strong> Although Google's official vendor list rate for both Argon (post-Dec 1) and Carbon is <strong><code>$4.00 / $20.00</code> per 1M tokens</strong> (versus <strong><code>$3.00 / $15.00</code></strong> Google official list rate on <code>gemini-4-neon</code>), internal reasoning tokens bill on the <code>5x</code> output side — expanding thinking from `1,200` to `3,600` tokens on an `800`-token answer inflates output token charges by <strong><code>2.2x</code> per call</strong>.</li>
+        <li><strong>Mandatory Output Cap &amp; Timeout Adjustments:</strong> Raise <code>max_output_tokens</code> / <code>max_completion_tokens</code> to <strong><code>&gt;= 32,768</code></strong> and HTTP read timeouts to <strong><code>150–180 s</code></strong> on intentional <code>gemini-4-carbon</code> routes; pin <strong><code>gemini-4-neon</code></strong> on interactive agents and gate repos via <code>uses: amdmsz/byesu-mcp@v0.6.1</code>.</li>
+      </ul>
+    </blockquote>
+
+    <h2 id="matrix">1. Gemini 4 Family Specification, Latency &amp; Official Vendor List Matrix (December 2026)</h2>
+    <p>
+      Latency metrics below come from the weekly CC BY 4.0 production feed (<a href="https://byesu.com/benchmarks">byesu.com/benchmarks</a>, <code>2026-11-30 &rarr; 2026-12-06</code>). Dollar rates cited below are strictly <strong>Google's official AI Studio / Gemini API standard-tier list prices</strong> for vendor reference (on multi-model gateways such as <code>byesu.com</code>, text models bill pay-as-you-go via relative token multipliers <code>1x</code> input / <code>5x</code> output at a fraction of official vendor list prices):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model ID</th>
+            <th>Status After 2026-12-15</th>
+            <th>Google Official List Rate (Input / Output per 1M)</th>
+            <th>Measured TTFT p50 / p95</th>
+            <th>Measured Speed &amp; Success</th>
+            <th>Recommended Production Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>gemini-4-argon</code></td>
+            <td><span class="pill pill-warn">Auto-Reroutes to Carbon</span></td>
+            <td><code>$4.00 / $20.00</code> (Google list)</td>
+            <td><code>11.64 s</code> / <code>68.81 s</code> (<code>5.9x</code>)</td>
+            <td><code>78.8 tok/s</code> &middot; <code>54.50%</code></td>
+            <td><strong>Remove from configs before Dec 15</strong>; replace explicitly with Neon or Carbon.</td>
+          </tr>
+          <tr>
+            <td><strong><code>gemini-4-neon</code></strong></td>
+            <td><span class="pill pill-ok">Active Primary Target</span></td>
+            <td><code>$3.00 / $15.00</code> (Google list)</td>
+            <td><strong><code>6.55 s</code> / <code>25.88 s</code></strong> (<code>4.0x</code>)</td>
+            <td><strong><code>114.5 tok/s</code> &middot; <code>96.02%</code></strong></td>
+            <td><strong>Default interactive replacement:</strong> chat UIs, tool-calling loops, structured JSON extraction.</td>
+          </tr>
+          <tr>
+            <td><strong><code>gemini-4-carbon</code></strong></td>
+            <td><span class="pill pill-ok">Active Deep Reasoner</span></td>
+            <td><code>$4.00 / $20.00</code> (Google list)</td>
+            <td><code>14.21 s</code> / <code>70.37 s</code> (<code>5.0x</code>)</td>
+            <td><code>72.5 tok/s</code> &middot; <code>89.59%</code></td>
+            <td><strong>Explicit deep-reasoning route:</strong> root-cause debugging, security audits (set cap <code>&gt;= 32,768</code>, timeout <code>&gt;= 180 s</code>).</td>
+          </tr>
+          <tr>
+            <td><code>gemini-4-hydrogen</code></td>
+            <td><span class="pill pill-ok">Active Fast Tier</span></td>
+            <td>Google Flash-tier official schedule</td>
+            <td><code>3.73 s</code> / <code>15.73 s</code> (<code>4.2x</code>)</td>
+            <td><code>93.0 tok/s</code> &middot; <code>87.69%</code></td>
+            <td>High-concurrency summarization and multimodal triage where sub-<code>4 s</code> median TTFT is required.</td>
+          </tr>
+          <tr>
+            <td><code>gemini-3.8-flash</code></td>
+            <td><span class="pill pill-ok">Active Legacy Flash</span></td>
+            <td><code>$0.75 / $3.75</code> Google promo list (<code>$1.50 / $7.50</code> on <code>2027-01-01</code>)</td>
+            <td><code>7.04 s</code> / <code>48.20 s</code> (<code>6.8x</code>)</td>
+            <td><code>135.4 tok/s</code> &middot; <code>50.39%</code></td>
+            <td>Note Google's scheduled January 1, 2027 official list price step; prefer <code>gemini-4-neon</code> for stability.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="three-traps">2. Three Production Failure Traps Triggered by Silent Rerouting</h2>
+
+    <h3>Trap 1: Reasoning-Token Bill Inflation Under Identical Per-Token List Rates</h3>
+    <p>
+      Because Google aligned <code>gemini-4-argon</code> and <code>gemini-4-carbon</code> official list rates on December 1, teams inspecting rate cards assume the December 15 reroute is cost-neutral. In practice, <code>gemini-4-carbon</code> runs significantly longer internal verification chains, and every hidden reasoning token (<code>completion_tokens_details.reasoning_tokens</code>) is billed at the <strong>output multiplier (<code>5x</code> relative to input)</strong>.
+    </p>
+
+    <h3>Trap 2: Visible Output Starvation (<code>finish_reason: "length"</code> / <code>MAX_TOKENS</code>)</h3>
+    <p>
+      In Gemini 4, <code>max_output_tokens</code> (or <code>max_completion_tokens</code> on OpenAI-compatible <code>/v1/chat/completions</code>) caps <code>reasoning_tokens + visible_tokens</code> combined. Hardcoding <code>max_completion_tokens: 4096</code> works when a model thinks for <code>1,100</code> tokens, but truncates mid-JSON when <code>gemini-4-carbon</code> spends <code>3,850</code> tokens thinking. Raise caps to <strong><code>32,768</code></strong> (up to the <code>65,536</code> synchronous ceiling) and control depth via explicit thinking levels (<code>-low</code> / <code>-medium</code> / <code>-high</code>).
+    </p>
+
+    <h3>Trap 3: <code>30 s</code> and <code>60 s</code> Reverse-Proxy Read Timeouts</h3>
+    <p>
+      With <code>gemini-4-carbon</code> <code>TTFT p95</code> measured at <strong><code>70.37 s</code></strong>, non-streaming calls or Nginx / Cloudflare / ALB proxies configured with a <code>60 s</code> idle read timeout will drop roughly 1 in 15 deep-reasoning requests. Always enable SSE streaming (<code>stream: true</code>) and configure <code>150–180 s</code> socket read timeouts on Carbon routes.
+    </p>
+
+    <h2 id="audit-code">3. Measure Reasoning vs Visible Token Split &amp; Scan Repositories in CI</h2>
+    <p>Compare <code>gemini-4-neon</code> and <code>gemini-4-carbon</code> reasoning token consumption on your own prompts before December 15 (pure Python 3 standard library):</p>
+<pre><code>#!/usr/bin/env python3
+"""Compare reasoning_tokens vs visible output tokens across gemini-4-neon and gemini-4-carbon."""
+import json, os, time, urllib.request
+
+BASE = os.environ.get("OPENAI_BASE_URL", "https://byesu.com/v1").rstrip("/")
+KEY = os.environ["LLM_API_KEY"]
+
+for model_id in ("gemini-4-neon", "gemini-4-carbon"):
+    t0 = time.perf_counter()
+    req = urllib.request.Request(
+        f"{BASE}/chat/completions",
+        data=json.dumps({
+            "model": model_id,
+            "max_completion_tokens": 32768,
+            "messages": [{"role": "user", "content": "Identify 3 goroutine leak patterns in Go worker pools and show minimal fixes."}],
+        }).encode("utf-8"),
+        headers={"Authorization": f"Bearer {KEY}", "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=180) as resp:
+        data = json.loads(resp.read().decode("utf-8"))
+    elapsed = time.perf_counter() - t0
+    u = data.get("usage") or {}
+    r_tok = (u.get("completion_tokens_details") or {}).get("reasoning_tokens", 0)
+    c_tok = u.get("completion_tokens", 0)
+    print(f"[{model_id}] total={elapsed:.2f}s | prompt={u.get('prompt_tokens')} | reasoning={r_tok} | visible={c_tok - r_tok} | finish={data['choices'][0].get('finish_reason')}")</code></pre>
+
+    <p>Scan your entire repository (<code>.py</code>, <code>.ts</code>, <code>.env*</code>, <code>litellm.yaml</code>, Dify/n8n JSON) for hidden <code>gemini-4-argon</code> and retired Dec 11 OpenAI model IDs in 1 line, or enforce it in GitHub Actions:</p>
+<pre><code># 1) Immediate local terminal audit (exits 1 with --strict if gemini-4-argon or gpt-5/o3 is found)
+curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - . --strict
+
+# 2) GitHub Actions workflow step (.github/workflows/llm-deprecation-gate.yml)
+# - uses: amdmsz/byesu-mcp@v0.6.1
+#   with:
+#     path: "."
+#     strict: "true"</code></pre>
+
+    <h2 id="failover">4. Production LiteLLM TTFT Circuit-Breaker Failover Configuration</h2>
+    <p>
+      Decouple application code from vendor model lifecycles by routing interactive traffic to explicit <code>gemini-4-neon</code> with a TTFT circuit-breaker fallback to native Anthropic <code>claude-sonnet-5-5</code> (<code>1.82 s</code> TTFT p50 / <code>5.55 s</code> p95):
+    </p>
+<pre><code>model_list:
+  - model_name: interactive-primary
+    litellm_params:
+      model: openai/gemini-4-neon
+      api_base: https://byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      max_completion_tokens: 32768
+      stream_timeout: 15.0
+      timeout: 120
+
+  - model_name: interactive-fallback
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_base: https://byesu.com
+      api_key: os.environ/BYESU_API_KEY
+      stream_timeout: 8.0
+      timeout: 120
+
+  - model_name: deep-architecture-audit
+    litellm_params:
+      model: openai/gemini-4-carbon
+      api_base: https://byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      max_completion_tokens: 32768
+      stream_timeout: 35.0
+      timeout: 180
+
+litellm_settings:
+  drop_params: true
+  num_retries: 1
+  fallbacks:
+    - interactive-primary: ["interactive-fallback"]</code></pre>
+
+    <h2 id="faq">5. Frequently Asked Questions</h2>
+    <h3>Does <code>gemini-4-argon</code> or <code>gemini-4-carbon</code> support explicit context cache object creation?</h3>
+    <p>
+      Per Google's December 2026 Gemini API documentation, <code>gemini-4-argon</code> and <code>gemini-4-carbon</code> use implicit prefix caching rather than explicit cached-content object creation. If your coding agent relies on deterministic explicit cache breakpoints with <code>0.1x</code> cached read verification, pair Gemini 4 with native Anthropic <code>/v1/messages</code> (<code>claude-sonnet-5-5</code> / <code>claude-opus-5-5</code>) or OpenAI <code>/v1/responses</code> (<code>gpt-6.2-sol</code>).
+    </p>
+    <h3>Where can I inspect the full multi-vendor deprecation feed as JSON?</h3>
+    <p>
+      Download the CC BY 4.0 schedule at <a href="/llm-deprecations-2026/deprecations-2026.json"><code>/llm-deprecations-2026/deprecations-2026.json</code></a> or test <code>.env</code> files interactively in browser memory at <a href="https://docs.byesu.com/en/tools/deprecation-checker">docs.byesu.com/en/tools/deprecation-checker</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Open-source tools &amp; benchmarks maintained by infrastructure engineers building the byesu AI API gateway (<a href="https://byesu.com">https://byesu.com</a> &middot; <a href="https://docs.byesu.com/en/compare/gemini-4-argon-vs-carbon">Argon vs Carbon Docs</a>).</p>
+      <p><a href="/">&larr; Hub Overview</a> &middot; <a href="/llm-deprecations-2026/">Full 2026–2027 Deprecation Matrix</a> &middot; <a href="/benchmarks-46-models/">55-Model Benchmarks</a> &middot; <a href="https://github.com/amdmsz/byesu-mcp">amdmsz/byesu-mcp (v0.6.1)</a></p>
+    </div>
+  </footer>
+</body>
+</html>

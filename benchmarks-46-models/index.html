@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 Real-Traffic LLM API Latency Benchmarks: TTFT p50 vs p95, Tail Ratio &amp; Output Speed Across 50 Models (CC BY 4.0)</title>
+  <meta name="description" content="Pre-rendered December 2026 real-traffic LLM API latency dataset (CC BY 4.0) across 50 text/coding models and 5 4K image models (>=500 calls/model): TTFT p50 vs p95, tail ratio (p95/p50), end-to-end latency, success rate, and output tok/s.">
+  <link rel="canonical" href="https://amdmsz.github.io/benchmarks-46-models/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="2026 Real-Traffic LLM API Latency Benchmarks: TTFT p50 vs p95 Across 50+ Models (CC BY 4.0)">
+  <meta property="og:description" content="Static HTML5 reference table of real production TTFT p50/p95, p95/p50 tail spread, and tok/s across Claude 5.5, GPT-6.2, Gemini 4, Grok 4.7, DeepSeek V4, GLM-5.3, and Kimi K3.">
+  <meta property="og:url" content="https://amdmsz.github.io/benchmarks-46-models/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Dataset",
+        "name": "2026 Real-Traffic LLM API Latency Benchmarks: TTFT p50 vs p95, Tail Ratio & Output Speed Across 55 Models",
+        "url": "https://amdmsz.github.io/benchmarks-46-models/",
+        "sameAs": "https://byesu.com/benchmarks",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "datePublished": "2026-12-07",
+        "dateModified": "2026-12-12",
+        "temporalCoverage": "2026-11-30/2026-12-06",
+        "creator": {
+          "@type": "Organization",
+          "name": "byesu Engineering",
+          "url": "https://byesu.com/benchmarks"
+        },
+        "description": "Weekly production streaming TTFT p50/p95, end-to-end latency p50/p95, tail ratio, success rate, and output tok/s across 50 frontier text/reasoning models and 5 4K image models (>=500 production calls per model).",
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://byesu.com/benchmarks/latest.json"
+          },
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": "https://byesu.com/benchmarks/llm-api-latency.csv"
+          }
+        ]
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "2026 Real-Traffic LLM API Latency Benchmarks: TTFT p50 vs p95, Tail Ratio & Output Speed Across 50 Models (CC BY 4.0)",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "url": "https://amdmsz.github.io/benchmarks-46-models/",
+        "proficiencyLevel": "Expert"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does TTFT p95 tail ratio matter more than median TTFT p50 for multi-step AI agents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "In a 12-step sequential agent loop (such as Claude Code, LangGraph, or OpenHands) with a 30-second HTTP socket timeout, a 5% per-step timeout breach probability compounds to 1 - 0.95^12 = 46.0% end-to-end pipeline failure. Choosing models with bounded p95/p50 tail ratios (2.7x to 3.2x on Claude 5.5 vs 5.0x to 12.9x on deep-thinking variants) prevents cascading timeouts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I benchmark my own VPC latency against this 55-model CC BY 4.0 baseline?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run the zero-dependency Python 3 stdlib CLI amdmsz/llm-latency v0.5.0 with --compare-baseline and --markdown to diff your measured local TTFT p50, TTFT p95, and tok/s directly against https://byesu.com/benchmarks/latest.json."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span>amdmsz.github.io</span>
+        <span class="brand-badge">LLM API Engineering</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/benchmarks-46-models/" aria-current="page">55-Model Benchmarks</a>
+        <a href="/llm-gateway-verification/">5-Probe Verification</a>
+        <a href="/strict-json-schema-converter/">Strict Schema Fixer</a>
+        <a href="/gemini-4-argon-carbon-december-15-reroute/">Gemini 4 Reroute</a>
+        <a href="/openrouter-alternatives-prompt-caching/">OpenRouter Matrix</a>
+        <a href="/pay-llm-api-crypto-usdt-no-foreign-card/">USDT / Alipay TCO</a>
+        <a href="/llm-deprecations-2026/">Deprecations</a>
+        <a href="/claude-code-dual-protocol/">Dual-Protocol</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">Verified 2026-12-12</span>
+      <span>Window: 2026-11-30 → 2026-12-06 &middot; 50 Text + 5 Image Models &middot; CC BY 4.0</span>
+    </div>
+    <h1>2026 Real-Traffic LLM API Latency Benchmarks: TTFT p50 vs p95, Tail Ratio &amp; Output Speed Across 50 Models (CC BY 4.0)</h1>
+    <p class="lead">
+      Pre-rendered static HTML5 snapshot of the live <strong>CC BY 4.0</strong> production telemetry feed (<a href="https://byesu.com/benchmarks">byesu.com/benchmarks</a> &middot; raw JSON: <a href="https://byesu.com/benchmarks/latest.json"><code>latest.json</code></a> &middot; historical CSV: <a href="https://byesu.com/benchmarks/llm-api-latency.csv"><code>llm-api-latency.csv</code></a>), aggregating organic production API traffic (minimum <strong><code>500</code> requests per model</strong>) across <strong>50 text/coding models</strong> and <strong>5 4K image models</strong>.
+    </p>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>Key Takeaways (Verified 2026-12-12 &middot; Production Window 2026-11-30 → 2026-12-06)</span>
+        <span class="pill pill-ok">CC BY 4.0 Open Data</span>
+      </div>
+      <ul>
+        <li><strong>Tightest Tail Convergence (Anthropic Claude 5.5 / 5.2):</strong> <code>claude-opus-5-5</code> achieves <strong><code>1.86 s</code> TTFT p50 / <code>5.17 s</code> p95</strong> (<strong><code>2.8x</code></strong> tail ratio, <code>133.5 tok/s</code>, <code>99.90</code>% success), <code>claude-sonnet-5-5</code> posts <strong><code>1.82 s</code> p50 / <code>5.55 s</code> p95</strong> (<code>3.0x</code>, <code>124.1 tok/s</code>), and <code>claude-fable-5-2</code> posts <strong><code>1.88 s</code> p50 / <code>5.07 s</code> p95</strong> (<code>2.7x</code>, <code>131.3 tok/s</code>).</li>
+        <li><strong>OpenAI GPT-6.2 &amp; GPT-6.1 Reasoning Tail Profile:</strong> Following the Dec 11 <code>gpt-5</code>/<code>o3</code> cutoff, primary replacement <code>gpt-6.2-sol</code> records <strong><code>4.30 s</code> TTFT p50 / <code>19.59 s</code> p95</strong> (<code>4.6x</code> tail, <code>99.39</code>% success, <code>100.0 s</code> end-to-end latency p95 — set client timeouts <code>&gt;= 120 s</code>), while <code>gpt-6.1-sol</code> records <strong><code>3.30 s</code> p50 / <code>15.36 s</code> p95</strong> (<code>4.7x</code>).</li>
+        <li><strong>Google Gemini 4 Pre-Dec-15 Reroute Spread:</strong> Ahead of the Dec 15 <code>gemini-4-argon &rarr; gemini-4-carbon</code> auto-reroute, <code>gemini-4-neon</code> delivers <strong><code>6.55 s</code> TTFT p50 / <code>25.88 s</code> p95</strong> (<code>114.5 tok/s</code>) versus <code>gemini-4-carbon</code> at <strong><code>14.21 s</code> p50 / <code>70.37 s</code> p95</strong> (<code>72.5 tok/s</code>).</li>
+        <li><strong>Highest Streaming Throughput:</strong> <code>deepseek-v4.1-flash</code> leads raw token generation at <strong><code>204.8 tok/s</code></strong> (<code>2.50 s</code> TTFT p50 / <code>8.86 s</code> p95), followed by <code>gemini-4-neon-xhigh</code> (<strong><code>154.6 tok/s</code></strong>), <code>claude-fable-5</code> (<strong><code>136.2 tok/s</code></strong>), and <code>kimi-k3</code> (<strong><code>133.7 tok/s</code></strong>, <code>2.51 s</code> TTFT p50).</li>
+      </ul>
+    </blockquote>
+
+    <h2 id="text-benchmarks">1. Production Streaming Latency Table Across 50 Text &amp; Coding Models</h2>
+    <p>
+      Note: For models with hidden or unstreamed reasoning phases, <code>TTFT</code> measures client-observed wait until the first visible or streamed output delta. Models without sufficient streaming TTFT samples in the window display <code>—</code> for TTFT percentiles while reporting verified success rate and throughput.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model ID</th>
+            <th>Provider</th>
+            <th>Success Rate (%)</th>
+            <th>TTFT p50</th>
+            <th>TTFT p95</th>
+            <th>Tail Ratio (p95/p50)</th>
+            <th>Total Latency p50 / p95</th>
+            <th>Output Speed (tok/s)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>gpt-5.6-luna</code></td><td>OpenAI</td><td>99.56</td><td>6.39s</td><td>37.44s</td><td><strong>5.9x</strong></td><td>16.0s / 68.0s</td><td>23.0</td></tr>
+          <tr><td><code>gpt-5.6-sol</code></td><td>OpenAI</td><td>92.04</td><td>2.77s</td><td>18.17s</td><td><strong>6.6x</strong></td><td>5.0s / 59.1s</td><td>97.2</td></tr>
+          <tr><td><code>gpt-5.6-terra</code></td><td>OpenAI</td><td>96.26</td><td>2.70s</td><td>10.56s</td><td><strong>3.9x</strong></td><td>10.0s / 65.0s</td><td>79.3</td></tr>
+          <tr><td><code>gpt-6-astra</code></td><td>OpenAI</td><td>99.66</td><td>3.80s</td><td>16.76s</td><td><strong>4.4x</strong></td><td>7.0s / 48.5s</td><td>42.9</td></tr>
+          <tr><td><code>gpt-6-luna</code></td><td>OpenAI</td><td>99.67</td><td>5.90s</td><td>36.24s</td><td><strong>6.1x</strong></td><td>12.0s / 61.0s</td><td>49.9</td></tr>
+          <tr><td><code>gpt-6-sol</code></td><td>OpenAI</td><td>99.35</td><td>3.32s</td><td>11.36s</td><td><strong>3.4x</strong></td><td>5.0s / 30.0s</td><td>58.3</td></tr>
+          <tr><td><code>gpt-6.1-sol</code></td><td>OpenAI</td><td>99.63</td><td>3.30s</td><td>15.36s</td><td><strong>4.7x</strong></td><td>8.0s / 63.0s</td><td>45.5</td></tr>
+          <tr><td><code>gpt-6.2-astra</code></td><td>OpenAI</td><td>99.51</td><td>3.75s</td><td>17.09s</td><td><strong>4.6x</strong></td><td>9.0s / 49.0s</td><td>52.3</td></tr>
+          <tr><td><code>gpt-6.2-sol</code></td><td>OpenAI</td><td>99.39</td><td>4.30s</td><td>19.59s</td><td><strong>4.6x</strong></td><td>12.0s / 100.0s</td><td>25.4</td></tr>
+          <tr><td><code>claude-fable-5</code></td><td>Anthropic</td><td>100.00</td><td>1.77s</td><td>2.92s</td><td><strong>1.6x</strong></td><td>3.0s / 31.6s</td><td>136.2</td></tr>
+          <tr><td><code>claude-fable-5-1</code></td><td>Anthropic</td><td>99.75</td><td>1.61s</td><td>2.83s</td><td><strong>1.8x</strong></td><td>2.0s / 19.0s</td><td>102.6</td></tr>
+          <tr><td><code>claude-fable-5-2</code></td><td>Anthropic</td><td>99.63</td><td>1.88s</td><td>5.07s</td><td><strong>2.7x</strong></td><td>7.0s / 144.0s</td><td>131.3</td></tr>
+          <tr><td><code>claude-haiku-4-5</code></td><td>Anthropic</td><td>99.25</td><td>1.37s</td><td>2.86s</td><td><strong>2.1x</strong></td><td>2.0s / 9.0s</td><td>105.2</td></tr>
+          <tr><td><code>claude-haiku-5-5</code></td><td>Anthropic</td><td>98.08</td><td>1.94s</td><td>5.85s</td><td><strong>3.0x</strong></td><td>5.0s / 26.0s</td><td>123.4</td></tr>
+          <tr><td><code>claude-opus-4-5</code></td><td>Anthropic</td><td>96.50</td><td>1.39s</td><td>4.61s</td><td><strong>3.3x</strong></td><td>2.0s / 16.0s</td><td>67.7</td></tr>
+          <tr><td><code>claude-opus-4-6</code></td><td>Anthropic</td><td>99.98</td><td>1.63s</td><td>5.06s</td><td><strong>3.1x</strong></td><td>4.0s / 74.0s</td><td>125.4</td></tr>
+          <tr><td><code>claude-opus-4-7</code></td><td>Anthropic</td><td>100.00</td><td>1.54s</td><td>2.37s</td><td><strong>1.5x</strong></td><td>2.0s / 21.2s</td><td>108.9</td></tr>
+          <tr><td><code>claude-opus-4-8</code></td><td>Anthropic</td><td>99.97</td><td>1.62s</td><td>3.51s</td><td><strong>2.2x</strong></td><td>3.0s / 18.0s</td><td>129.5</td></tr>
+          <tr><td><code>claude-opus-5</code></td><td>Anthropic</td><td>99.97</td><td>1.75s</td><td>5.31s</td><td><strong>3.0x</strong></td><td>3.0s / 32.0s</td><td>119.0</td></tr>
+          <tr><td><code>claude-opus-5-5</code></td><td>Anthropic</td><td>99.90</td><td>1.86s</td><td>5.17s</td><td><strong>2.8x</strong></td><td>7.0s / 62.0s</td><td>133.5</td></tr>
+          <tr><td><code>claude-sonnet-4-6</code></td><td>Anthropic</td><td>99.98</td><td>1.38s</td><td>2.73s</td><td><strong>2.0x</strong></td><td>4.0s / 136.4s</td><td>128.4</td></tr>
+          <tr><td><code>claude-sonnet-5</code></td><td>Anthropic</td><td>99.99</td><td>1.53s</td><td>4.83s</td><td><strong>3.2x</strong></td><td>3.0s / 24.0s</td><td>103.5</td></tr>
+          <tr><td><code>claude-sonnet-5-5</code></td><td>Anthropic</td><td>99.90</td><td>1.82s</td><td>5.55s</td><td><strong>3.0x</strong></td><td>5.0s / 49.0s</td><td>124.1</td></tr>
+          <tr><td><code>gemini-2.5-flash-lite</code></td><td>Google</td><td>79.88</td><td>—</td><td>—</td><td>—</td><td>5.0s / 16.0s</td><td>78.9</td></tr>
+          <tr><td><code>gemini-3-flash</code></td><td>Google</td><td>84.79</td><td>3.48s</td><td>11.07s</td><td><strong>3.2x</strong></td><td>5.0s / 39.0s</td><td>52.7</td></tr>
+          <tr><td><code>gemini-3.1-flash-lite</code></td><td>Google</td><td>83.76</td><td>2.93s</td><td>21.11s</td><td><strong>7.2x</strong></td><td>5.0s / 38.0s</td><td>58.4</td></tr>
+          <tr><td><code>gemini-3.1-pro-low</code></td><td>Google</td><td>96.57</td><td>—</td><td>—</td><td>—</td><td>20.0s / 76.0s</td><td>90.5</td></tr>
+          <tr><td><code>gemini-3.5-flash</code></td><td>Google</td><td>92.49</td><td>—</td><td>—</td><td>—</td><td>— / —</td><td>91.3</td></tr>
+          <tr><td><code>gemini-3.5-flash-lite</code></td><td>Google</td><td>89.55</td><td>2.34s</td><td>13.45s</td><td><strong>5.7x</strong></td><td>4.0s / 26.0s</td><td>40.5</td></tr>
+          <tr><td><code>gemini-3.6-flash</code></td><td>Google</td><td>69.87</td><td>4.75s</td><td>21.71s</td><td><strong>4.6x</strong></td><td>12.0s / 61.2s</td><td>88.4</td></tr>
+          <tr><td><code>gemini-3.6-flash-high</code></td><td>Google</td><td>92.99</td><td>3.92s</td><td>19.59s</td><td><strong>5.0x</strong></td><td>9.0s / 38.0s</td><td>84.8</td></tr>
+          <tr><td><code>gemini-3.8-flash</code></td><td>Google</td><td>50.39</td><td>7.04s</td><td>48.20s</td><td><strong>6.8x</strong></td><td>10.0s / 85.0s</td><td>135.4</td></tr>
+          <tr><td><code>gemini-3.8-flash-high</code></td><td>Google</td><td>61.38</td><td>6.59s</td><td>85.21s</td><td><strong>12.9x</strong></td><td>17.0s / 97.0s</td><td>101.5</td></tr>
+          <tr><td><code>gemini-4-argon</code></td><td>Google</td><td>54.50</td><td>11.64s</td><td>68.81s</td><td><strong>5.9x</strong></td><td>19.0s / 111.6s</td><td>78.8</td></tr>
+          <tr><td><code>gemini-4-argon-high</code></td><td>Google</td><td>67.85</td><td>—</td><td>—</td><td>—</td><td>— / —</td><td>143.2</td></tr>
+          <tr><td><code>gemini-4-carbon</code></td><td>Google</td><td>89.59</td><td>14.21s</td><td>70.37s</td><td><strong>5.0x</strong></td><td>26.0s / 133.0s</td><td>72.5</td></tr>
+          <tr><td><code>gemini-4-hydrogen</code></td><td>Google</td><td>87.69</td><td>3.73s</td><td>15.73s</td><td><strong>4.2x</strong></td><td>19.0s / 74.3s</td><td>93.0</td></tr>
+          <tr><td><code>gemini-4-hydrogen-xhigh</code></td><td>Google</td><td>98.38</td><td>6.56s</td><td>55.42s</td><td><strong>8.4x</strong></td><td>9.0s / 65.0s</td><td>131.7</td></tr>
+          <tr><td><code>gemini-4-neon</code></td><td>Google</td><td>96.02</td><td>6.55s</td><td>25.88s</td><td><strong>4.0x</strong></td><td>15.0s / 87.4s</td><td>114.5</td></tr>
+          <tr><td><code>gemini-4-neon-high</code></td><td>Google</td><td>98.37</td><td>—</td><td>—</td><td>—</td><td>— / —</td><td>115.9</td></tr>
+          <tr><td><code>gemini-4-neon-medium</code></td><td>Google</td><td>99.84</td><td>—</td><td>—</td><td>—</td><td>— / —</td><td>150.3</td></tr>
+          <tr><td><code>gemini-4-neon-xhigh</code></td><td>Google</td><td>96.16</td><td>9.50s</td><td>35.36s</td><td><strong>3.7x</strong></td><td>13.0s / 45.0s</td><td>154.6</td></tr>
+          <tr><td><code>grok-4.5</code></td><td>xAI</td><td>99.89</td><td>—</td><td>—</td><td>—</td><td>5.0s / 35.0s</td><td>45.5</td></tr>
+          <tr><td><code>grok-4.6</code></td><td>xAI</td><td>99.46</td><td>—</td><td>—</td><td>—</td><td>3.0s / 26.0s</td><td>22.7</td></tr>
+          <tr><td><code>grok-4.7</code></td><td>xAI</td><td>98.87</td><td>2.78s</td><td>12.37s</td><td><strong>4.4x</strong></td><td>4.0s / 55.2s</td><td>64.7</td></tr>
+          <tr><td><code>kimi-k3</code></td><td>Moonshot AI</td><td>99.45</td><td>2.51s</td><td>8.99s</td><td><strong>3.6x</strong></td><td>6.0s / 22.9s</td><td>133.7</td></tr>
+          <tr><td><code>glm-5.3</code></td><td>Zhipu AI</td><td>98.71</td><td>4.61s</td><td>12.44s</td><td><strong>2.7x</strong></td><td>6.0s / 42.7s</td><td>100.5</td></tr>
+          <tr><td><code>glm-5.3-flash</code></td><td>Zhipu AI</td><td>98.96</td><td>3.89s</td><td>18.40s</td><td><strong>4.7x</strong></td><td>9.0s / 84.0s</td><td>51.2</td></tr>
+          <tr><td><code>deepseek-v4-pro</code></td><td>DeepSeek</td><td>98.48</td><td>—</td><td>—</td><td>—</td><td>— / —</td><td>70.0</td></tr>
+          <tr><td><code>deepseek-v4.1-flash</code></td><td>DeepSeek</td><td>99.44</td><td>2.50s</td><td>8.86s</td><td><strong>3.5x</strong></td><td>7.0s / 64.2s</td><td>204.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="image-benchmarks">2. Production End-to-End Latency Across 5 Active 4K Image Models</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Image Model ID</th>
+            <th>Provider</th>
+            <th>Success Rate (%)</th>
+            <th>Mean Generation Time</th>
+            <th>Latency p50</th>
+            <th>Latency p95</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><code>gpt-image-2</code></td><td>OpenAI</td><td>99.85</td><td>30.51s</td><td>25.0s</td><td>56.8s</td></tr>
+          <tr><td><code>gpt-image-2.5</code></td><td>OpenAI</td><td>91.53</td><td>50.23s</td><td>34.0s</td><td>89.0s</td></tr>
+          <tr><td><code>gemini-3.0-pro-image-ultra</code></td><td>Google</td><td>81.07</td><td>46.94s</td><td>40.0s</td><td>93.0s</td></tr>
+          <tr><td><code>gemini-3.1-flash-image-ultra</code></td><td>Google</td><td>81.80</td><td>38.59s</td><td>29.0s</td><td>79.5s</td></tr>
+          <tr><td><code>gemini-nano-banana-2.1-ultra</code></td><td>Google</td><td>82.47</td><td>46.87s</td><td>39.0s</td><td>109.5s</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="reproduce">3. Diff Your Local VPC Against This CC BY 4.0 Baseline (<code>llm-latency v0.5.0</code>)</h2>
+    <p>
+      Measure real streaming <code>TTFT p50/p95</code>, check for buffered fake-SSE proxies, and diff directly against <code>https://byesu.com/benchmarks/latest.json</code> from your own server using pure Python 3.9+ standard library:
+    </p>
+<pre><code>export LLM_API_KEY="sk-YOUR_TOKEN"
+
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic \
+  --base-url https://byesu.com \
+  --model claude-opus-5-5 \
+  -n 20 \
+  --full-audit \
+  --compare-baseline \
+  --markdown</code></pre>
+
+    <h2 id="attribution">4. License &amp; Dataset Attribution (CC BY 4.0)</h2>
+    <p>
+      This pre-rendered benchmark table is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. Attribution: <strong>byesu (<a href="https://byesu.com/benchmarks">https://byesu.com/benchmarks</a>)</strong>, snapshot updated <code>2026-12-07 02:20 UTC</code>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Dataset attribution (CC BY 4.0): <a href="https://byesu.com/benchmarks">byesu (https://byesu.com/benchmarks)</a> &middot; Interactive sorter: <a href="https://docs.byesu.com/en/tools/model-selector">docs.byesu.com/en/tools/model-selector</a>.</p>
+      <p><a href="/">&larr; Hub Overview</a> &middot; <a href="/llm-gateway-verification/">5-Probe Verification</a> &middot; <a href="/gemini-4-argon-carbon-december-15-reroute/">Gemini 4 Reroute</a> &middot; <a href="https://github.com/amdmsz/llm-latency">amdmsz/llm-latency (v0.5.0)</a></p>
+    </div>
+  </footer>
+</body>
+</html>

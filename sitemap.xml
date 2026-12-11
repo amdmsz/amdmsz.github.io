@@ -2,26 +2,56 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://amdmsz.github.io/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://amdmsz.github.io/llm-deprecations-2026/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://amdmsz.github.io/llm-gateway-verification/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://amdmsz.github.io/llm-gateway-verification/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <loc>https://amdmsz.github.io/strict-json-schema-converter/</loc>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://amdmsz.github.io/gemini-4-argon-carbon-december-15-reroute/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://amdmsz.github.io/openrouter-alternatives-prompt-caching/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://amdmsz.github.io/pay-llm-api-crypto-usdt-no-foreign-card/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://amdmsz.github.io/benchmarks-46-models/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://amdmsz.github.io/llm-deprecations-2026/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
   </url>
   <url>
     <loc>https://amdmsz.github.io/claude-code-dual-protocol/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.90</priority>
   </url>
 </urlset>

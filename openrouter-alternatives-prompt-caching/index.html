@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 OpenRouter Alternatives Matrix: Native /v1/messages, /v1/responses, 0% Top-Up Fee &amp; 0.1x Prompt Caching</title>
+  <meta name="description" content="Objective 7-gateway engineering comparison of 2026 OpenRouter alternatives across native Anthropic /v1/messages (Claude Code), OpenAI /v1/responses (Codex CLI), 0.1x stateful prompt caching, 0% credit top-up fees, USDT/Alipay settlement, and CC BY 4.0 TTFT p50/p95 telemetry.">
+  <link rel="canonical" href="https://amdmsz.github.io/openrouter-alternatives-prompt-caching/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="2026 OpenRouter Alternatives Matrix: Native /v1/messages, /v1/responses, 0% Fee &amp; 0.1x Prompt Caching">
+  <meta property="og:description" content="7-gateway architecture and billing comparison for Claude Code, Codex CLI, Cursor, and LiteLLM/New-API production routing.">
+  <meta property="og:url" content="https://amdmsz.github.io/openrouter-alternatives-prompt-caching/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "2026 OpenRouter Alternatives Matrix: Native /v1/messages, /v1/responses, 0% Top-Up Fee & 0.1x Prompt Caching",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "url": "https://amdmsz.github.io/openrouter-alternatives-prompt-caching/",
+        "proficiencyLevel": "Expert",
+        "description": "Architectural evaluation of 7 LLM API gateway models comparing wire-protocol pass-through, stateful 0.1x prompt caching, credit purchase fees, and open latency telemetry."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What top-up fees does OpenRouter charge compared to alternative gateways in 2026?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OpenRouter charges a 5.5% platform credit purchase fee ($0.80 minimum) on Standard pay-as-you-go deposits and 8% on Business invoicing, with BYOK free up to $25,000/month and 5% above. Direct vendor APIs, self-hosted LiteLLM/New-API routers, and Byesu API (byesu.com) charge a 0% platform credit top-up fee."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why do Claude Code and Codex CLI require native /v1/messages and /v1/responses endpoints instead of /v1/chat/completions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Claude Code relies on native POST /v1/messages and /v1/messages/count_tokens to preserve cryptographic thinking.signature blocks across tool calls and trigger accurate context compaction. OpenAI Codex CLI uses wire_api = \"responses\" (POST /v1/responses) for reasoning.mode=\"pro\" and stateful reasoning items. Translating either through /v1/chat/completions strips protocol-specific fields."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "When can prompt caching cost more than uncached or Async Batch API calls?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Explicit Anthropic prompt cache writes carry a 1.25x (5-minute TTL) or 2.0x (1-hour TTL) input write multiplier. If a workload sends only N = 1 isolated request per TTL window or injects dynamic timestamps at the start of the system prompt, it pays a +20% to +25% write penalty without collecting 0.1x cached reads. Offline non-repeating workloads should use 0.50x Async Batch or uncached 1.00x calls."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/">
+        <span>amdmsz.github.io</span>
+        <span class="brand-badge">LLM API Engineering</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/benchmarks-46-models/">55-Model Benchmarks</a>
+        <a href="/llm-gateway-verification/">5-Probe Verification</a>
+        <a href="/strict-json-schema-converter/">Strict Schema Fixer</a>
+        <a href="/gemini-4-argon-carbon-december-15-reroute/">Gemini 4 Reroute</a>
+        <a href="/openrouter-alternatives-prompt-caching/" aria-current="page">OpenRouter Matrix</a>
+        <a href="/pay-llm-api-crypto-usdt-no-foreign-card/">USDT / Alipay TCO</a>
+        <a href="/llm-deprecations-2026/">Deprecations</a>
+        <a href="/claude-code-dual-protocol/">Dual-Protocol</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">Verified 2026-12-12</span>
+      <span>7-Gateway Architecture Matrix · Relative Multiplier Economics · 5-Probe Auditable</span>
+    </div>
+    <h1>2026 OpenRouter Alternatives Matrix: Native <code>/v1/messages</code>, <code>/v1/responses</code>, <code>0%</code> Top-Up Fee &amp; <code>0.1x</code> Prompt Caching</h1>
+    <p class="lead">
+      Choosing an LLM API gateway in late 2026 is no longer just about catalog breadth. Multi-step coding agents (Claude Code, Codex CLI, Cursor, Cline, OpenHands) stand or fall on <strong>native dual-protocol fidelity</strong> (<code>/v1/messages</code> + <code>/v1/responses</code>), <strong>stateful <code>0.1x</code> KV-cache continuity</strong>, <strong>platform top-up fee overhead</strong> (<code>0%</code> vs <code>5.5%–8%</code>), and <strong>verifiable tail latency (<code>TTFT p95</code>)</strong>.
+    </p>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>Key Takeaways (Verified 2026-12-12)</span>
+        <span class="pill">7 Gateways · 7 Protocol Metrics</span>
+      </div>
+      <ul>
+        <li><strong>Credit Purchase Fee Spread (<code>0%</code> vs <code>5.5%–8%</code>):</strong> OpenRouter applies a <strong><code>5.5%</code> fee</strong> (<code>$0.80</code> min) on Standard top-ups and <strong><code>8%</code></strong> on Business plans (BYOK free on first <code>$25,000/mo</code>, <code>5%</code> above), whereas direct vendor endpoints, self-hosted routers, and <strong>Byesu API (<code>byesu.com</code>)</strong> charge a <strong><code>0%</code> platform credit top-up fee</strong>.</li>
+        <li><strong>Stateful <code>0.1x</code> Caching Dominates Multi-Turn TCO:</strong> Across a <strong><code>25</code>-turn</strong> repository coding session with a <strong><code>90%</code></strong> static system + MCP tool prefix (<code>&gt;= 2,048</code> tokens), <code>0.1x</code> cached reads drop effective input multipliers from <code>1.00x</code> to <strong><code>0.23x</code></strong> — beating even <code>24h</code> Async Batch (<code>0.50x</code>) once a session exceeds <strong><code>4–5</code> turns</strong>.</li>
+        <li><strong>Cache Misuse Penalty (Honest Engineering Boundary):</strong> Because explicit cache creation carries a <strong><code>1.25x</code></strong> (<code>5m</code> TTL) or <strong><code>2.0x</code></strong> (<code>1h</code> TTL) write multiplier, single-shot calls (<code>N = 1</code>) with <code>0</code> cache hits cost <strong><code>1.20x</code></strong> on an <code>80%</code> prefix — omit <code>cache_control</code> on non-repeating calls.</li>
+        <li><strong>Empirical 5-Probe Verification:</strong> Audit any candidate gateway in 60 seconds with <a href="https://github.com/amdmsz/llm-latency"><code>amdmsz/llm-latency v0.5.0</code></a> (<code>--full-audit --markdown</code>) against the <strong><code>55</code>-model</strong> CC BY 4.0 baseline (<a href="/benchmarks-46-models/"><code>1.86 s</code> TTFT p50 on <code>claude-opus-5-5</code></a>, <code>4.30 s</code> on <code>gpt-6.2-sol</code>).</li>
+      </ul>
+    </blockquote>
+
+    <h2 id="gateway-matrix">1. Objective 7-Gateway Architecture &amp; Billing Comparison Matrix</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>1. Direct Vendor APIs (Anthropic / OpenAI / Google)</th>
+            <th>2. OpenRouter (<code>openrouter.ai</code>)</th>
+            <th>3. Hyperscalers (AWS Bedrock / Vertex AI)</th>
+            <th>4. BYOK Edge Proxies (Cloudflare AI GW / Portkey)</th>
+            <th>5. Self-Hosted Routers (LiteLLM / New-API)</th>
+            <th>6. Open-Weight Clouds (Together / Fireworks)</th>
+            <th>7. Byesu API (<code>byesu.com</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Native Anthropic <code>/v1/messages</code> + <code>count_tokens</code></strong></td>
+            <td>Anthropic Claude models only</td>
+            <td><code>/api/v1/messages</code> exposed (Claude Code docs scope official support to Anthropic provider)</td>
+            <td>Requires Bedrock SigV4 / Vertex SDK adapter</td>
+            <td>Pass-through when backed by your own Anthropic key</td>
+            <td>Proxy supported; <code>thinking.signature</code> depends on upstream</td>
+            <td>No closed-frontier Claude 5.5 models</td>
+            <td><strong>Native <code>/v1/messages</code> + <code>/v1/messages/count_tokens</code></strong>; preserves <code>thinking.signature</code></td>
+          </tr>
+          <tr>
+            <td><strong>Native OpenAI <code>/v1/responses</code> (Codex CLI)</strong></td>
+            <td>OpenAI models only</td>
+            <td>Responses &amp; Chat routing supported</td>
+            <td>Region-dependent Azure OpenAI preview</td>
+            <td>Pass-through with your own OpenAI key</td>
+            <td>Supported when backed by native OpenAI upstream</td>
+            <td>Chat Completions compatible (open weights)</td>
+            <td><strong>Native <code>/v1/responses</code></strong> at <code>/v1</code> (<code>gpt-6.2-sol</code> <code>reasoning.mode="pro"</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Prompt Cache Read Schedule (<code>0.1x</code>)</strong></td>
+            <td>Vendor-specific rules per model family</td>
+            <td>Passes through heterogeneous provider schedules</td>
+            <td>Available on select Bedrock / Vertex models</td>
+            <td>Inherits attached BYOK vendor contract</td>
+            <td>Zero router markup; inherits upstream keys</td>
+            <td>Prefix caching on select open weights</td>
+            <td><strong>Uniform multiplier formula:</strong> <code>1x</code> input &middot; <code>5x</code> output &middot; <strong><code>0.1x</code> cached reads</strong> (fraction of official vendor list rates)</td>
+          </tr>
+          <tr>
+            <td><strong>Platform Credit Top-Up Fee</strong></td>
+            <td><code>0%</code> (prepaid credits often expire in 12 mo)</td>
+            <td><strong><code>5.5%</code></strong> Standard (<code>$0.80</code> min) &middot; <strong><code>8%</code></strong> Business</td>
+            <td><code>0%</code> top-up fee (cloud invoice)</td>
+            <td>SaaS tier / log volume subscription</td>
+            <td><code>0%</code> OSS license (self-hosted infra cost)</td>
+            <td><code>0%</code> credit fee (open weights only)</td>
+            <td><strong><code>0%</code> platform top-up fee</strong>, <code>$0/mo</code> subscription, no monthly minimums</td>
+          </tr>
+          <tr>
+            <td><strong>Payment Without International Card</strong></td>
+            <td>Requires international card &amp; supported billing country</td>
+            <td>Cards, Alipay &amp; USDC (plus <code>5.5%</code> credit fee)</td>
+            <td>Enterprise cloud billing &amp; credit check</td>
+            <td>International card required per vendor</td>
+            <td>Must fund foreign-card billing on each upstream</td>
+            <td>International card or enterprise wire</td>
+            <td><strong><code>$1</code> min on-chain USDT</strong> (TRC-20 / ERC-20 / Arbitrum) or <strong>Alipay</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Public Real-Traffic Telemetry</strong></td>
+            <td>Binary status lights only</td>
+            <td>Per-model endpoint charts on web UI</td>
+            <td>Private CloudWatch / Stackdriver only</td>
+            <td>Private tenant dashboard only</td>
+            <td>Private Prometheus / Grafana only</td>
+            <td>Model-card throughput specs</td>
+            <td>Weekly <strong>55-model</strong> <code>TTFT p50/p95</code> &amp; <code>tok/s</code> feed under <strong>CC BY 4.0</strong> (<a href="/benchmarks-46-models/">table</a>)</td>
+          </tr>
+          <tr>
+            <td><strong>Ideal Production Fit</strong></td>
+            <td>Direct BAA / custom enterprise legal agreements</td>
+            <td>Browsing 600+ long-tail open-weight models</td>
+            <td>Strict AWS IAM / GCP VPC boundary mandates</td>
+            <td>Observability wrapper over existing vendor keys</td>
+            <td>Internal company RBAC &amp; team quota router</td>
+            <td> Dedicated open-weight fine-tune hosting</td>
+            <td><strong>Claude Code, Codex CLI, Cursor &amp; B2B <code>LiteLLM</code>/<code>New-API</code> upstream</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="cache-vs-batch">2. Stateful <code>0.1x</code> Prompt Caching vs Async Batch (<code>0.5x</code>) Break-Even Table</h2>
+    <p>
+      Effective input multiplier across <code>N</code> sequential requests sharing static prefix fraction <code>p</code> inside one TTL window: <code>M_input(N, p) = (1 - p) * 1.00x + p * (1.25x + (N - 1) * 0.10x) / N</code>.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Workload Pattern</th>
+            <th>Shared Prefix (<code>p</code>)</th>
+            <th>Turns in TTL (<code>N</code>)</th>
+            <th>Cached Sync Input Multiplier</th>
+            <th>Async Batch Multiplier</th>
+            <th>Engineering Recommendation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Single-shot ETL or idle gap <code>&gt; 5m</code> TTL</td>
+            <td><code>80%</code></td>
+            <td><code>N = 1</code> (0 hits)</td>
+            <td><strong><code>1.20x</code></strong> (<code>+20%</code> write penalty)</td>
+            <td><strong><code>0.50x</code></strong></td>
+            <td>Use <strong>Async Batch (<code>0.50x</code>)</strong> offline, or omit <code>cache_control</code> (<code>1.00x</code>) for one-shot sync calls.</td>
+          </tr>
+          <tr>
+            <td>4-turn short debugging loop</td>
+            <td><code>80%</code></td>
+            <td><code>N = 4</code> (1 write, 3 hits)</td>
+            <td><code>0.51x</code></td>
+            <td><code>0.50x</code></td>
+            <td><strong>Input crossover zone</strong> (Batch still discounts large output volumes by <code>0.50x</code>).</td>
+          </tr>
+          <tr>
+            <td>10-turn iterative feature build</td>
+            <td><code>80%</code></td>
+            <td><code>N = 10</code> (1 write, 9 hits)</td>
+            <td><strong><code>0.37x</code></strong></td>
+            <td><code>0.50x</code></td>
+            <td><strong>Real-Time <code>0.1x</code> Caching</strong> saves <code>26%</code> input vs Batch and <code>63%</code> vs uncached <code>1.00x</code>.</td>
+          </tr>
+          <tr>
+            <td>25-turn Claude Code / Codex session</td>
+            <td><code>90%</code></td>
+            <td><code>N = 25</code> (1 write, 24 hits)</td>
+            <td><strong><code>0.23x</code></strong></td>
+            <td><code>0.50x</code></td>
+            <td><strong>Real-Time <code>0.1x</code> Caching</strong> delivers streaming interactivity at under half Batch's input multiplier.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="verify">3. Verify Any Gateway Yourself in Pure Python Stdlib (<code>llm-latency v0.5.0</code>)</h2>
+    <p>
+      Run our MIT-licensed 5-probe verifier against any candidate gateway to confirm genuine SSE streaming, 2-turn <code>thinking.signature</code> cryptographic validation, <code>&gt;= 2,048</code>-token cache reads, and <code>strict: true</code> JSON Schema enforcement:
+    </p>
+<pre><code>export LLM_API_KEY="sk-YOUR_TOKEN"
+
+# Full 5-probe audit on native Anthropic /v1/messages
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic --base-url https://byesu.com \
+  --model claude-opus-5-5 -n 20 --full-audit --compare-baseline --markdown
+
+# Interactive Batch 0.5x vs Cache 0.1x ROI simulation via byesu-mcp v0.6.1
+claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp@v0.6.1 byesu-mcp</code></pre>
+
+    <h2 id="faq">4. Frequently Asked Questions</h2>
+    <h3>Can I combine self-hosted LiteLLM or New-API with an upstream multi-model gateway?</h3>
+    <p>
+      Yes. A common B2B topology runs <code>LiteLLM</code> or <code>New-API</code> inside your VPC for internal employee keys, department spend quotas, and audit logging, while mounting <code>byesu.com</code> as two native upstream channels: <code>Type 14</code> / <code>anthropic/*</code> at <code>https://byesu.com</code> (no <code>/v1</code>) and <code>Type 1</code> / <code>openai/*</code> at <code>https://byesu.com/v1</code>, plus an isolated <code>media</code> group key for flat-rate <code>$0.007–$0.010/image</code> 4K generation (where failed image requests are generally not billed — contact live support if an errored call is charged).
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Open-source tools &amp; benchmarks maintained by infrastructure engineers building the byesu AI API gateway (<a href="https://byesu.com">https://byesu.com</a> &middot; <a href="https://docs.byesu.com/en/compare/openrouter-alternatives">OpenRouter Alternatives Docs</a>).</p>
+      <p><a href="/">&larr; Hub Overview</a> &middot; <a href="/claude-code-dual-protocol/">Claude Code Dual-Protocol</a> &middot; <a href="/pay-llm-api-crypto-usdt-no-foreign-card/">USDT / Alipay TCO</a> &middot; <a href="/benchmarks-46-models/">55-Model Benchmarks</a></p>
+    </div>
+  </footer>
+</body>
+</html>

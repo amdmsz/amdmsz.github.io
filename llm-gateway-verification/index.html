@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>5-Probe LLM API Gateway Authenticity Protocol (2026 Engineering Specification)</title>
-  <meta name="description" content="Reproducible 5-probe verification protocol for auditing OpenAI- and Anthropic-compatible LLM API gateways: cryptographic thinking.signature round-trip, 0.1x prompt cache counters, SSE chunk variance vs fake-stream buffering, strict JSON Schema enforcement, and concurrent TTFT p50/p95.">
+  <title>Test LLM API Fake Streaming, Thinking Block Signature Verification &amp; Silent Model Downgrades (5-Probe Benchmark)</title>
+  <meta name="description" content="Test LLM API fake streaming SSE proxies, 2-turn Anthropic thinking.signature 1-byte tamper verification, silent model downgrades, stateful 0.1x prompt caching, and strict: true JSON Schema enforcement in pure Python 3 stdlib (llm-latency v0.5.0).">
   <link rel="canonical" href="https://amdmsz.github.io/llm-gateway-verification/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="5-Probe LLM API Gateway Authenticity Protocol (2026)">
-  <meta property="og:description" content="Runnable curl and zero-dependency Python 3 probes auditing /v1/messages thinking.signature integrity, 0.1x cache_read_input_tokens, SSE fake-stream buffering, strict JSON Schemas, and TTFT p50/p95.">
+  <meta property="og:title" content="Test LLM API Fake Streaming, Thinking Block Signature Verification &amp; Silent Model Downgrades (5-Probe Benchmark)">
+  <meta property="og:description" content="Deterministic 5-probe wire verification protocol auditing thinking.signature tamper rejection (HTTP 400), fake-stream sub-5ms SSE bursts, 0.1x cache reads, strict JSON Schemas, and count_tokens parity.">
   <meta property="og:url" content="https://amdmsz.github.io/llm-gateway-verification/">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">
@@ -17,20 +17,50 @@
     "@graph": [
       {
         "@type": "TechArticle",
-        "headline": "The 5-Probe LLM API Gateway Authenticity Protocol",
+        "headline": "Test LLM API Fake Streaming, Thinking Block Signature Verification & Silent Model Downgrades (5-Probe Benchmark)",
         "datePublished": "2026-12-11",
-        "dateModified": "2026-12-11",
+        "dateModified": "2026-12-12",
         "url": "https://amdmsz.github.io/llm-gateway-verification/",
         "proficiencyLevel": "Expert",
-        "description": "Engineering protocol for verifying wire-level fidelity, stateful prompt caching, constrained JSON decoding, and streaming SSE cadence across LLM API gateways."
+        "description": "Engineering protocol for verifying wire-level fidelity, cryptographic thinking.signature integrity, stateful 0.1x prompt caching, constrained JSON decoding, and streaming SSE cadence across LLM API gateways."
       },
       {
         "@type": "SoftwareSourceCode",
-        "name": "5-Probe LLM Gateway Verification Script",
+        "name": "llm-latency v0.5.0 5-Probe Gateway Verifier",
+        "version": "0.5.0",
         "programmingLanguage": "Python",
         "runtimePlatform": "Python 3.9+ stdlib",
         "codeRepository": "https://github.com/amdmsz/llm-latency",
         "url": "https://amdmsz.github.io/llm-gateway-verification/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does asking 'What model are you?' fail to detect silent LLM API model downgrades?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any intermediary proxy can inject a 1-line hidden system prompt instructing a smaller model to claim a flagship name, while genuine frontier weights frequently misreport commercial release names finalized after pre-training. Cryptographic thinking.signature verification, strict CFG compilation, and count_tokens zero-delta checks test protocol invariants that cannot be spoofed by prompts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you detect a fake-streaming buffered LLM proxy?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Record monotonic arrival timestamps t_0..t_{k-1} across content SSE chunks (k >= 6). Native GPU autoregressive streaming spaces frames 14 to 60 ms apart (sub-5ms burst ratio < 0.35), whereas synchronous fake-streaming wrappers freeze for TTFT >= 0.80 s and dump >= 80% of chunks faster than 5.0 ms inside an < 80 ms socket flush."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does 1-byte mutation of thinking.signature prove native Anthropic /v1/messages pass-through?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On Turn 1, request extended thinking (budget_tokens: 1024) and confirm len(thinking.signature) >= 64. On Turn 2, flip 1 character inside thinking.signature and send the assistant block back. Authentic Anthropic /v1/messages upstreams validate the cryptographic signature and reject Turn 2 with HTTP 400, whereas translation wrappers that convert /v1/messages to /v1/chat/completions strip signature and return HTTP 200."
+            }
+          }
+        ]
       }
     ]
   }
@@ -45,224 +75,188 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/">Overview</a>
-        <a href="/llm-deprecations-2026/">Deprecations 2026–2027</a>
+        <a href="/benchmarks-46-models/">55-Model Benchmarks</a>
         <a href="/llm-gateway-verification/" aria-current="page">5-Probe Verification</a>
-        <a href="/claude-code-dual-protocol/">Dual-Protocol &amp; Cache Math</a>
-        <a href="https://github.com/amdmsz">GitHub</a>
+        <a href="/strict-json-schema-converter/">Strict Schema Fixer</a>
+        <a href="/gemini-4-argon-carbon-december-15-reroute/">Gemini 4 Reroute</a>
+        <a href="/openrouter-alternatives-prompt-caching/">OpenRouter Matrix</a>
+        <a href="/pay-llm-api-crypto-usdt-no-foreign-card/">USDT / Alipay TCO</a>
+        <a href="/llm-deprecations-2026/">Deprecations</a>
+        <a href="/claude-code-dual-protocol/">Dual-Protocol</a>
       </nav>
     </div>
   </header>
 
   <main>
     <div class="eyebrow">
-      <span class="pill pill-ok">Verified 2026-12-11</span>
-      <span>Wire-Level Protocol Verification · Python 3 Stdlib &amp; curl</span>
+      <span class="pill pill-ok">Verified 2026-12-12</span>
+      <span>Wire-Level Protocol Verification &middot; <code>llm-latency v0.5.0</code> &middot; Python 3 Stdlib &amp; curl</span>
     </div>
-    <h1>The 5-Probe LLM API Gateway Authenticity Protocol</h1>
+    <h1>Test LLM API Fake Streaming, Thinking Block Signature Verification &amp; Silent Model Downgrades (5-Probe Benchmark)</h1>
     <p class="lead">
-      A single <code>HTTP 200</code> `"Hello world"` check cannot distinguish native wire pass-through from a lossy format-translation shim or a response-buffering HTTP proxy. These five deterministic probes verify protocol fidelity, stateful <code>0.1x</code> prompt cache accounting, grammar-constrained JSON decoding, and real-time Server-Sent Events (SSE) cadence in under 30 seconds.
+      Asking an endpoint <em>"What model are you?"</em> provides zero cryptographic evidence of model or wire fidelity. These <strong>5 deterministic network probes</strong> — automated in single-file stdlib CLI <a href="https://github.com/amdmsz/llm-latency"><code>amdmsz/llm-latency v0.5.0</code></a> (<code>--full-audit --markdown</code>) — expose buffered fake-SSE proxies, thinking-stripping translation wrappers, broken <code>0.1x</code> prompt caches, and non-strict JSON shims in under 30 seconds.
     </p>
 
-    <section class="takeaways" aria-labelledby="key-takeaways">
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
       <div class="takeaways-title" id="key-takeaways">
-        <span>Key Takeaways</span>
-        <span class="pill">Zero External Dependencies</span>
+        <span>Key Takeaways (Verified 2026-12-12)</span>
+        <span class="pill">5 Wire Invariants &middot; Zero Dependencies</span>
       </div>
       <ul>
-        <li><strong>Multi-Turn Reasoning Requires Opaque Signatures:</strong> On Anthropic <code>/v1/messages</code>, extended thinking emits a cryptographic <code>thinking.signature</code> field that must survive round-trip tool-use continuations intact; lossy OpenAI-to-Anthropic adapters strip or corrupt it.</li>
-        <li><strong>Nonce-Salted Prefix Probes Catch Stateless Routing:</strong> Prepending a fresh per-run UUID to a <code>&gt;=2,048</code>-token prefix ensures Request 1 forces a clean cache write and Request 2 proves genuine <code>cache_read_input_tokens</code> / <code>cached_tokens</code> (<code>0.1x</code> read multiplier) rather than cross-request artifacts.</li>
-        <li><strong>Inter-Chunk Variance Detects Fake Streaming:</strong> Reverse proxies with <code>proxy_buffering on</code> or batch-to-SSE wrappers hold connections silent for seconds and flush <code>&gt;80%</code> of SSE chunks inside a <code>&lt;15 ms</code> burst.</li>
-        <li><strong>Interactive Generator:</strong> Build customized <code>curl</code> / Python probe suites locally in browser memory (zero API key upload) at <a href="https://docs.byesu.com/en/tools/api-verifier">https://docs.byesu.com/en/tools/api-verifier</a>.</li>
+        <li><strong>Probe 1 — 2-Turn Cryptographic <code>thinking.signature</code> Tamper Gate:</strong> Request <code>budget_tokens: 1024</code> on <code>POST /v1/messages</code>, verify Turn 1 <code>len(signature) &gt;= 64</code>, flip <strong><code>1</code> byte</strong> on Turn 2, and assert upstream rejects tampering with <strong><code>HTTP 400</code></strong> (translation shims strip <code>signature</code> and return <code>HTTP 200</code>).</li>
+        <li><strong>Probe 2 — Sub-<code>5.0 ms</code> SSE Fake-Stream Detector:</strong> Flags buffered synchronous relays (<code>suspect_buffered</code>) when <code>k &gt;= 6</code> chunks follow <code>TTFT &gt;= 0.80 s</code>, dump inside an <code>&lt; 80 ms</code> window, and show <strong><code>&gt;= 0.80</code> sub-<code>5 ms</code> burst ratio</strong> (vs <code>14–60 ms</code> genuine GPU decode spacing).</li>
+        <li><strong>Probe 3 — Nonce-Scoped <code>~2,400</code>-Token Stateful <code>0.1x</code> Cache Probe:</strong> Verifies Turn 2 returns <code>cache_read_input_tokens &gt;= 2,048</code> (or <code>cached_tokens &gt;= 2,048</code>) with measurable TTFT speedup across a fresh per-run UUID nonce.</li>
+        <li><strong>Probe 4 &amp; Probe 5 — Nested <code>strict: true</code> JSON AST &amp; Zero-Delta Token Accounting:</strong> Asserts raw <code>json.loads()</code> compliance on nested nullable unions (<code>0</code> Markdown fences) and <strong><code>Δ = 0</code> token parity</strong> against <code>POST /v1/messages/count_tokens</code>.</li>
       </ul>
-    </section>
+    </blockquote>
 
-    <h2 id="summary-matrix">1. The 5-Probe Verification Matrix</h2>
+    <h2 id="summary-matrix">1. The 5-Probe Gateway Verification Matrix</h2>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>Probe</th>
             <th>Target Endpoint</th>
-            <th>Pass Invariant (Native Pass-Through)</th>
-            <th>Failure Signature (Lossy Adapter / Buffered Proxy)</th>
-            <th>CLI Flag / Tool</th>
+            <th>Authentic Pass Invariant</th>
+            <th>Wrapper / Buffered Proxy Failure Signature</th>
+            <th><code>llm-latency v0.5.0</code> Flag</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>1. Cryptographic <code>thinking.signature</code> Round-Trip</strong></td>
+            <td><strong>1. Cryptographic <code>thinking.signature</code> Tamper Test</strong></td>
             <td><code>POST /v1/messages</code></td>
-            <td>Turn 1 returns <code>thinking</code> block with non-empty cryptographic <code>signature</code>; Turn 2 accepts that exact block alongside a <code>tool_result</code> and returns <code>HTTP 200</code>.</td>
-            <td><code>signature</code> missing on Turn 1, or Turn 2 fails with <code>400 invalid_request_error: Invalid signature in thinking block</code>.</td>
-            <td><a href="https://docs.byesu.com/en/tools/api-verifier"><code>api-verifier</code></a> Probe #1</td>
+            <td>Turn 1 emits <code>signature</code> (<code>&gt;= 64</code> chars); Turn 2 with 1 flipped byte in <code>signature</code> is rejected with <strong><code>HTTP 400</code></strong>.</td>
+            <td>Turn 1 lacks <code>signature</code>, or Turn 2 tampered signature succeeds with <code>HTTP 200</code> (proving format translation).</td>
+            <td><code>--verify-signature</code></td>
           </tr>
           <tr>
-            <td><strong>2. Stateful <code>0.1x</code> Prompt Cache Verification</strong></td>
-            <td><code>/v1/messages</code> or<br><code>/v1/responses</code></td>
-            <td>Nonce-salted <code>&gt;=2,400</code>-token prefix produces <code>cache_read_input_tokens &gt;= 2048</code> (or <code>cached_tokens &gt;= 2048</code>) on Turn 2 with measurable <code>TTFT</code> reduction.</td>
-            <td><code>cache_read_input_tokens == 0</code> on Turn 2 because middleware strips <code>cache_control</code> or sprays turns across isolated stateless workers.</td>
-            <td><code>llm-latency --verify-cache</code></td>
+            <td><strong>2. SSE Inter-Chunk Cadence vs Fake Streaming</strong></td>
+            <td><code>stream: true</code> on all endpoints</td>
+            <td>Progressive frame spacing (<code>14–60 ms</code> p50 gap; sub-<code>5 ms</code> burst ratio <code>&lt; 0.35</code>).</td>
+            <td>Multi-second freeze (<code>TTFT &gt;= 0.80 s</code>) followed by <code>&gt;= 80%</code> of chunks dumped in <code>&lt; 5 ms</code> bursts within <code>&lt; 80 ms</code>.</td>
+            <td><code>--detect-fake-stream</code></td>
           </tr>
           <tr>
-            <td><strong>3. SSE Chunk Arrival Cadence vs Buffering</strong></td>
-            <td><code>stream: true</code> on any endpoint</td>
-            <td>Continuous token arrival cadence after <code>TTFT</code> (<code>median Δt</code> typically <code>8–45 ms</code>; sub-15 ms burst ratio well below <code>0.75</code>).</td>
-            <td>Long silent stall (<code>TTFT &approx; total_latency</code>) followed by <code>&gt;80%</code> of SSE chunks arriving within <code>&lt;15 ms</code> (buffered fake streaming).</td>
-            <td><code>llm-latency --detect-fake-stream</code></td>
+            <td><strong>3. Stateful <code>0.1x</code> Prompt Cache Continuity</strong></td>
+            <td><code>/v1/messages</code>, <code>/v1/responses</code>, <code>/v1/chat/completions</code></td>
+            <td>Nonced <code>~2,400</code>-token prefix yields <code>cache_read_input_tokens &gt;= 2,048</code> / <code>cached_tokens &gt;= 2,048</code> on Turn 2.</td>
+            <td>Turn 2 reports <code>0</code> cached tokens due to stripped <code>cache_control</code>, mutated headers, or unpinned round-robin workers.</td>
+            <td><code>--verify-cache</code></td>
           </tr>
           <tr>
-            <td><strong>4. <code>strict: true</code> Constrained JSON Schema</strong></td>
-            <td><code>/v1/responses</code> or<br><code>/v1/chat/completions</code></td>
-            <td>Valid strict schema (`additionalProperties: false`, full `required` array) parses cleanly; intentionally invalid schema lacking `additionalProperties: false` is rejected with `HTTP 400`.</td>
-            <td>Invalid strict schema silently accepted with `HTTP 200` (proving middleware downgraded grammar-constrained decoding to best-effort prompt text).</td>
-            <td><a href="https://docs.byesu.com/en/tools/json-schema-validator"><code>json-schema-validator</code></a></td>
+            <td><strong>4. Nested <code>strict: true</code> JSON Schema AST</strong></td>
+            <td><code>/v1/responses</code> or <code>/v1/chat/completions</code></td>
+            <td>Nested <code>additionalProperties: false</code> + nullable union <code>["string", "null"]</code> parses via raw <code>json.loads()</code> with <code>0</code> code fences.</td>
+            <td>Output wrapped in <code>```json</code> fences, missing nullable keys, or accepting extra properties.</td>
+            <td><code>--verify-schema</code></td>
           </tr>
           <tr>
-            <td><strong>5. Tail Latency (<code>TTFT p50/p95</code>) &amp; Usage Conservation</strong></td>
-            <td>All streaming endpoints</td>
-            <td>Bounded tail ratio (<code>TTFT p95 / p50</code>) across N runs and exact token accounting conservation across input, cached, reasoning, and visible output counters.</td>
-            <td>Unbounded <code>p95</code> queueing spikes, missing <code>usage</code> chunks in stream trailers, or <code>reasoning_tokens</code> omitted from completion details.</td>
-            <td><code>llm-latency --compare-baseline</code></td>
+            <td><strong>5. Tail Latency (<code>TTFT p50/p95</code>) &amp; <code>count_tokens</code> Parity</strong></td>
+            <td>Streaming + <code>/v1/messages/count_tokens</code></td>
+            <td>Bounded <code>p95/p50</code> tail ratio vs 55-model CC BY 4.0 baseline and <code>Δ = 0</code> input token parity vs <code>count_tokens</code>.</td>
+            <td>Missing stream <code>usage</code> blocks, hidden prompt token inflation (<code>&gt; 10%</code>), or extreme tail queueing.</td>
+            <td><code>--full-audit --compare-baseline</code></td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h2 id="probes">2. Runnable Reference Probes (curl &amp; Python 3 Stdlib)</h2>
-    <p>Export your target gateway credentials locally before running any probe (your key stays strictly in your local shell):</p>
-<pre><code>export GATEWAY_ROOT="https://byesu.com"       # Root origin (no /v1) for Anthropic /v1/messages
-export OPENAI_BASE="https://byesu.com/v1"     # /v1 base for OpenAI /v1/responses &amp; /v1/chat/completions
-export LLM_API_KEY="sk-YOUR_TOKEN"</code></pre>
-
-    <h3>Probe 1: Cryptographic <code>thinking.signature</code> Round-Trip on <code>/v1/messages</code></h3>
+    <h2 id="one-command">2. Run All 5 Probes in One Command (<code>llm-latency v0.5.0</code>)</h2>
     <p>
-      Claude Code and multi-step tool agents send assistant <code>thinking</code> blocks back to the API whenever a tool returns. Native Anthropic wire routing preserves the opaque <code>signature</code> field byte-for-byte:
+      Execute the complete 5-probe audit from your local terminal or GitHub Actions runner (pure Python 3.9+ standard library, zero external packages; browser script builder also available at <a href="https://docs.byesu.com/en/tools/api-verifier">docs.byesu.com/en/tools/api-verifier</a>):
     </p>
-<pre><code>python3 - &lt;&lt;'PY'
-import json, os, urllib.request
+<pre><code>export LLM_API_KEY="sk-YOUR_TOKEN"
 
-root = os.environ["GATEWAY_ROOT"].rstrip("/")
-key = os.environ["LLM_API_KEY"]
-
-def post_messages(payload):
-    req = urllib.request.Request(
-        f"{root}/v1/messages",
-        data=json.dumps(payload).encode(),
-        headers={
-            "Content-Type": "application/json",
-            "anthropic-version": "2023-06-01",
-            "x-api-key": key,
-        },
-    )
-    with urllib.request.urlopen(req, timeout=90) as resp:
-        return json.loads(resp.read().decode())
-
-turn1 = post_messages({
-    "model": "claude-sonnet-5-5",
-    "max_tokens": 2048,
-    "thinking": {"type": "enabled", "budget_tokens": 1024},
-    "tools": [{
-        "name": "get_node_rtt",
-        "description": "Return RTT in milliseconds for a cluster region.",
-        "input_schema": {
-            "type": "object",
-            "properties": {"region": {"type": "string"}},
-            "required": ["region"],
-        },
-    }],
-    "messages": [{"role": "user", "content": "Call get_node_rtt for ap-northeast-1 before answering."}],
-})
-
-thinking_blocks = [b for b in turn1["content"] if b.get("type") == "thinking"]
-tool_blocks = [b for b in turn1["content"] if b.get("type") == "tool_use"]
-assert thinking_blocks and thinking_blocks[0].get("signature"), "FAIL: missing thinking.signature on Turn 1"
-assert tool_blocks, "FAIL: expected tool_use block on Turn 1"
-print(f"[PASS Turn 1] signature_len={len(thinking_blocks[0]['signature'])} tool_id={tool_blocks[0]['id']}")
-
-turn2 = post_messages({
-    "model": "claude-sonnet-5-5",
-    "max_tokens": 2048,
-    "thinking": {"type": "enabled", "budget_tokens": 1024},
-    "messages": [
-        {"role": "user", "content": "Call get_node_rtt for ap-northeast-1 before answering."},
-        {"role": "assistant", "content": turn1["content"]},
-        {"role": "user", "content": [{
-            "type": "tool_result",
-            "tool_use_id": tool_blocks[0]["id"],
-            "content": "{\"rtt_ms\": 18.4}",
-        }]},
-    ],
-})
-print("[PASS Turn 2] Multi-turn cryptographic thinking.signature accepted:", turn2["stop_reason"])
-PY</code></pre>
-
-    <h3>Probe 2 &amp; Probe 3 &amp; Probe 5: Automated Cache Hit (<code>0.1x</code>), Fake-Stream Audit &amp; 46-Model Baseline Comparison</h3>
-    <p>
-      The open-source <a href="https://github.com/amdmsz/llm-latency"><code>amdmsz/llm-latency</code></a> CLI (<code>v0.4.1</code>, single-file Python stdlib) automates Probes 2, 3, and 5 across <code>/v1/responses</code>, <code>/v1/chat/completions</code>, and <code>/v1/messages</code>:
-    </p>
-<pre><code># Test OpenAI /v1/responses (gpt-6.2-sol): dual-turn ~2,400-token nonce prefix cache + SSE burst audit
-LLM_API_KEY="$LLM_API_KEY" uvx --from git+https://github.com/amdmsz/llm-latency llm-latency \
-  --api responses \
-  --base-url "$OPENAI_BASE" \
-  --model gpt-6.2-sol \
-  --runs 5 \
-  --verify-cache \
-  --detect-fake-stream \
+# Anthropic /v1/messages: runs TTFT p50/p95 + fake-stream + 0.1x cache + strict schema + thinking.signature
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic \
+  --base-url https://byesu.com \
+  --model claude-opus-5-5 \
+  -n 20 \
+  --full-audit \
   --compare-baseline \
   --markdown
 
-# Test Anthropic /v1/messages (claude-sonnet-5-5): explicit cache_control 0.1x read + SSE burst audit
-LLM_API_KEY="$LLM_API_KEY" uvx --from git+https://github.com/amdmsz/llm-latency llm-latency \
-  --api anthropic \
-  --base-url "$GATEWAY_ROOT" \
-  --model claude-sonnet-5-5 \
-  --runs 5 \
-  --verify-cache \
-  --detect-fake-stream \
+# OpenAI /v1/responses: runs TTFT p50/p95 + fake-stream + prefix cache + nested strict JSON Schema
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api responses \
+  --base-url https://byesu.com/v1 \
+  --model gpt-6.2-sol \
+  -n 20 \
+  --full-audit \
   --compare-baseline \
   --markdown</code></pre>
 
-    <h3>Probe 4: Grammar-Constrained <code>strict: true</code> JSON Schema Verification</h3>
-    <p>
-      A compliant <code>/v1/responses</code> or <code>/v1/chat/completions</code> implementation enforces <code>additionalProperties: false</code> and complete <code>required</code> key lists at grammar-compilation time:
-    </p>
-<pre><code>curl -fsS "$OPENAI_BASE/chat/completions" \
-  -H "Authorization: Bearer $LLM_API_KEY" \
+    <h2 id="probes">3. Standalone Zero-Dependency Python 3 Reference Probes</h2>
+
+    <h3>A. 2-Turn Cryptographic <code>thinking.signature</code> 1-Byte Tamper Probe</h3>
+<pre><code>#!/usr/bin/env python3
+"""Verify native Anthropic /v1/messages cryptographic thinking.signature validation."""
+import copy, json, os, urllib.error, urllib.request
+
+ROOT = os.environ.get("ANTHROPIC_BASE_URL", "https://api.anthropic.com").rstrip("/")
+KEY = os.environ["LLM_API_KEY"]
+MODEL = os.environ.get("AUDIT_MODEL", "claude-opus-5-5")
+
+def post_msg(messages):
+    req = urllib.request.Request(
+        f"{ROOT}/v1/messages",
+        data=json.dumps({
+            "model": MODEL,
+            "max_tokens": 2048,
+            "thinking": {"type": "enabled", "budget_tokens": 1024},
+            "messages": messages,
+        }).encode("utf-8"),
+        headers={"x-api-key": KEY, "anthropic-version": "2023-06-01", "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=90) as r:
+        return r.status, json.loads(r.read().decode("utf-8"))
+
+q1 = {"role": "user", "content": "Compute 37 * 43 and reply with only the integer."}
+_, b1 = post_msg([q1])
+t_blocks = [b for b in b1.get("content", []) if b.get("type") == "thinking"]
+assert t_blocks and len(t_blocks[0].get("signature", "")) >= 64, "FAIL: missing thinking.signature"
+sig = t_blocks[0]["signature"]
+print(f"[PASS Turn 1] Received thinking.signature (len={len(sig)})")
+
+tampered = copy.deepcopy(b1["content"])
+for blk in tampered:
+    if blk.get("type") == "thinking":
+        mid = len(sig) // 2
+        blk["signature"] = sig[:mid] + ("B" if sig[mid] == "A" else "A") + sig[mid + 1:]
+        break
+
+try:
+    post_msg([q1, {"role": "assistant", "content": tampered}, {"role": "user", "content": "Add 19."}])
+    raise SystemExit("[FAIL Turn 2] HTTP 200 on tampered signature -> translation proxy stripped thinking!")
+except urllib.error.HTTPError as exc:
+    assert exc.code == 400, f"Expected HTTP 400, got HTTP {exc.code}"
+    print("[PASS Turn 2] Upstream verified signature and rejected 1-byte tamper with HTTP 400.")</code></pre>
+
+    <h3>B. Pre-Flight <code>POST /v1/messages/count_tokens</code> Zero-Delta Billing Check</h3>
+<pre><code>curl -sS "${ANTHROPIC_BASE_URL:-https://byesu.com}/v1/messages/count_tokens" \
+  -H "x-api-key: $LLM_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "gpt-6.2-sol",
-    "max_completion_tokens": 1024,
-    "messages": [{"role": "user", "content": "Extract service=auth-api and p95_ms=42.5"}],
-    "response_format": {
-      "type": "json_schema",
-      "json_schema": {
-        "name": "latency_sample",
-        "strict": true,
-        "schema": {
-          "type": "object",
-          "properties": {
-            "service": {"type": "string"},
-            "p95_ms": {"type": "number"}
-          },
-          "required": ["service", "p95_ms"],
-          "additionalProperties": false
-        }
-      }
-    }
+    "model": "claude-sonnet-5-5",
+    "system": "Reply concisely in UTF-8.",
+    "messages": [{"role": "user", "content": "Verify exact input_tokens parity against /v1/messages usage."}]
   }'</code></pre>
 
-    <h2 id="interpreting-results">3. Interpreting Fake-Streaming &amp; Cache Accounting Anomalies</h2>
+    <h2 id="interpreting-results">4. Remediation Checklist for Common Anomalies</h2>
     <ul>
-      <li><strong><code>burst_ratio &gt; 0.80</code> on Probe 3:</strong> Indicates an intermediate reverse proxy (often local corporate TLS inspection or misconfigured Nginx without <code>proxy_buffering off;</code>) is holding the upstream response until completion. Check local <code>HTTP_PROXY</code> / <code>NO_PROXY</code> variables first using <a href="/claude-code-dual-protocol/#doctor"><code>doctor-env.py</code></a>.</li>
-      <li><strong><code>cache_creation_input_tokens &gt; 0</code> on every turn with <code>cache_read_input_tokens == 0</code>:</strong> Either the dynamic timestamp/request ID was injected <em>ahead</em> of the static system prefix (invalidating prefix matching), or requests are spaced further apart than the model's cache TTL (<code>5m</code> default on Anthropic <code>cache_control</code>, <code>30m+</code> on OpenAI 6.x series), incurring the <code>1.25x</code> cache-write premium without collecting <code>0.1x</code> reads.</li>
-      <li><strong><code>400 invalid_json_schema</code> in Production Migrations:</strong> Auto-repair nested objects missing <code>additionalProperties: false</code> or optional properties omitted from <code>required</code> using <a href="https://docs.byesu.com/en/tools/json-schema-validator">https://docs.byesu.com/en/tools/json-schema-validator</a> or the <code>validate_json_schema</code> MCP tool in <a href="https://github.com/amdmsz/byesu-mcp"><code>amdmsz/byesu-mcp</code></a>.</li>
+      <li><strong><code>suspect_buffered</code> (<code>burst_ratio &gt;= 0.80</code>):</strong> Check whether a local corporate proxy or Clash/Surge TUN rule intercepts TLS traffic; add your gateway host to <code>NO_PROXY</code> and audit with <a href="/claude-code-dual-protocol/#doctor"><code>doctor-env.py</code></a>.</li>
+      <li><strong><code>cache_creation_input_tokens &gt; 0</code> with <code>cache_read_input_tokens == 0</code>:</strong> Ensure no per-request timestamp is prepended ahead of the static system prompt, and note that turns spaced wider than the <code>5m</code> cache TTL incur a <code>1.25x</code> write penalty without collecting <code>0.1x</code> cached reads.</li>
+      <li><strong><code>HTTP 400 invalid_json_schema</code>:</strong> Convert schemas offline at <a href="/strict-json-schema-converter/">/strict-json-schema-converter/</a>.</li>
     </ul>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Open-source tools &amp; benchmarks maintained by infrastructure engineers building the byesu AI API gateway (<a href="https://byesu.com">https://byesu.com</a> &middot; <a href="https://docs.byesu.com">https://docs.byesu.com</a>).</p>
-      <p><a href="/">&larr; Suite Overview</a> &middot; <a href="/llm-deprecations-2026/">Deprecations 2026–2027</a> &middot; <a href="/claude-code-dual-protocol/">Dual-Protocol &amp; Cache Math</a></p>
+      <p>Open-source tools &amp; benchmarks maintained by infrastructure engineers building the byesu AI API gateway (<a href="https://byesu.com">https://byesu.com</a> &middot; <a href="https://docs.byesu.com/en/tools/api-verifier">Browser 5-Probe Builder</a>).</p>
+      <p><a href="/">&larr; Hub Overview</a> &middot; <a href="/benchmarks-46-models/">55-Model Benchmarks</a> &middot; <a href="/strict-json-schema-converter/">Strict Schema Fixer</a> &middot; <a href="https://github.com/amdmsz/llm-latency">amdmsz/llm-latency (v0.5.0)</a></p>
     </div>
   </footer>
 </body>

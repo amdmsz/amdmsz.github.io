@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Open-Source LLM API Telemetry, Verification &amp; Migration Suite (2026)</title>
-  <meta name="description" content="Zero-dependency open-source CLI probes, MCP server tools (io.github.amdmsz/byesu-mcp), CC BY 4.0 46-model TTFT p50/p95 telemetry, and Dec 2026–Q1 2027 LLM API deprecation &amp; dual-protocol engineering references.">
+  <title>Open-Source LLM API Engineering Hub: 55-Model TTFT Benchmarks, 5-Probe Gateway Verifier, Strict JSON Schema Fixer &amp; Migration Specs (2026)</title>
+  <meta name="description" content="9-page zero-framework static HTML5 engineering hub: CC BY 4.0 55-model LLM API TTFT p50/p95 benchmarks, 5-probe fake-streaming &amp; thinking.signature verifier (llm-latency v0.5.0), strict JSON Schema 400 fixer, Gemini 4 Dec 15 reroute, OpenRouter alternatives 0.1x cache matrix, and byesu-mcp v0.6.1.">
   <link rel="canonical" href="https://amdmsz.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Open-Source LLM API Telemetry, Verification &amp; Migration Suite (2026)">
-  <meta property="og:description" content="Zero-dependency CLI tools (llm-latency, byesu-mcp), CC BY 4.0 46-model streaming TTFT p50/p95 benchmarks, 5-probe gateway verification, and Dec 2026–Q1 2027 model deprecation references.">
+  <meta property="og:title" content="Open-Source LLM API Engineering Hub: Benchmarks, 5-Probe Verification &amp; Migration Suite (2026)">
+  <meta property="og:description" content="Zero-dependency Python stdlib CLIs (llm-latency v0.5.0, byesu-mcp v0.6.1), 55-model CC BY 4.0 TTFT p50/p95 telemetry, strict JSON Schema fixer, and dual-protocol specs.">
   <meta property="og:url" content="https://amdmsz.github.io/">
   <link rel="stylesheet" href="/assets/style.css">
   <script type="application/ld+json">
@@ -19,47 +19,61 @@
         "@type": "WebSite",
         "@id": "https://amdmsz.github.io/#website",
         "url": "https://amdmsz.github.io/",
-        "name": "Open-Source LLM API Telemetry, Verification & Migration Suite (2026)",
-        "dateModified": "2026-12-11",
+        "name": "Open-Source LLM API Engineering, Verification & Telemetry Hub (2026)",
+        "dateModified": "2026-12-12",
         "inLanguage": "en"
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "llm-latency",
-        "version": "0.4.1",
+        "version": "0.5.0",
         "codeRepository": "https://github.com/amdmsz/llm-latency",
         "programmingLanguage": "Python",
         "runtimePlatform": "Python 3.9+ stdlib",
         "license": "https://opensource.org/licenses/MIT",
-        "description": "Zero-dependency CLI measuring streaming TTFT p50/p95, inter-token jitter, stateful prompt cache hits, and fake-streaming proxy buffering across /v1/chat/completions, /v1/responses, and /v1/messages."
+        "description": "Zero-dependency 5-probe LLM API gateway verifier and streaming TTFT p50/p95 benchmark CLI (--verify-signature, --verify-schema, --verify-cache, --detect-fake-stream, --full-audit)."
       },
       {
         "@type": "SoftwareSourceCode",
         "name": "byesu-mcp (io.github.amdmsz/byesu-mcp)",
-        "version": "0.5.0",
+        "version": "0.6.1",
         "codeRepository": "https://github.com/amdmsz/byesu-mcp",
         "programmingLanguage": "Python",
-        "runtimePlatform": "Python 3.10+ stdlib / MCP stdio / GitHub Actions",
+        "runtimePlatform": "Python 3.9+ stdlib / MCP stdio / GitHub Actions",
         "license": "https://opensource.org/licenses/MIT",
-        "description": "Zero-dependency read-only MCP server (Official MCP Registry io.github.amdmsz/byesu-mcp), Composite GitHub Action, and Coding Agent Skill for 46-model latency benchmarks, deprecation scanning, strict JSON Schema fixing, and ANTHROPIC_BASE_URL environment diagnosis."
+        "description": "15-tool read-only MCP server (Official MCP Registry io.github.amdmsz/byesu-mcp), Composite GitHub Action, and Coding Agent Skill for TTFT benchmarks, Batch 0.5x vs Cache 0.1x ROI, strict JSON Schema fixing, and deprecation CI."
       },
       {
         "@type": "Dataset",
-        "name": "Weekly 46-Model Production LLM API Latency & Availability Dataset",
-        "url": "https://byesu.com/benchmarks",
+        "name": "Weekly 55-Model Production LLM API Latency & Availability Dataset",
+        "url": "https://amdmsz.github.io/benchmarks-46-models/",
+        "sameAs": "https://byesu.com/benchmarks",
         "license": "https://creativecommons.org/licenses/by/4.0/",
-        "dateModified": "2026-12-11",
-        "description": "Weekly production streaming TTFT p50/p95, end-to-end latency, output tok/s, and success rate telemetry across 46 frontier text, coding, and 4K image models.",
+        "dateModified": "2026-12-12",
+        "description": "Weekly production streaming TTFT p50/p95, tail ratio, output tok/s, and success rate telemetry across 50 frontier text/coding models and 5 4K image models.",
         "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://byesu.com/benchmarks/latest.json"
+          },
           {
             "@type": "DataDownload",
             "encodingFormat": "text/csv",
             "contentUrl": "https://byesu.com/benchmarks/llm-api-latency.csv"
-          },
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
           {
-            "@type": "DataDownload",
-            "encodingFormat": "application/json",
-            "contentUrl": "https://amdmsz.github.io/llm-deprecations-2026/deprecations-2026.json"
+            "@type": "Question",
+            "name": "What open-source tools are included in the amdmsz LLM API Engineering Suite?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The suite includes amdmsz/llm-latency v0.5.0 (MIT 5-probe streaming benchmark & fake-SSE/thinking.signature verifier), amdmsz/byesu-mcp v0.6.1 (Official MCP Registry server io.github.amdmsz/byesu-mcp with 15 read-only tools & CI GitHub Action), amdmsz/ai-api-china-guide (CC0-1.0 EN/ZH/RU dual-protocol guide), and 9 static HTML5 engineering references on amdmsz.github.io."
+            }
           }
         ]
       }
@@ -76,256 +90,140 @@
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="/" aria-current="page">Overview</a>
-        <a href="/llm-deprecations-2026/">Deprecations 2026–2027</a>
+        <a href="/benchmarks-46-models/">55-Model Benchmarks</a>
         <a href="/llm-gateway-verification/">5-Probe Verification</a>
-        <a href="/claude-code-dual-protocol/">Dual-Protocol &amp; Cache Math</a>
-        <a href="https://github.com/amdmsz">GitHub</a>
+        <a href="/strict-json-schema-converter/">Strict Schema Fixer</a>
+        <a href="/gemini-4-argon-carbon-december-15-reroute/">Gemini 4 Reroute</a>
+        <a href="/openrouter-alternatives-prompt-caching/">OpenRouter Matrix</a>
+        <a href="/pay-llm-api-crypto-usdt-no-foreign-card/">USDT / Alipay TCO</a>
+        <a href="/llm-deprecations-2026/">Deprecations</a>
+        <a href="/claude-code-dual-protocol/">Dual-Protocol</a>
       </nav>
     </div>
   </header>
 
   <main>
     <div class="eyebrow">
-      <span class="pill pill-ok">Verified 2026-12-11</span>
-      <span>Python Stdlib · Zero External Dependencies · CC BY 4.0 Open Data</span>
+      <span class="pill pill-ok">Verified 2026-12-12</span>
+      <span>9 Static HTML5 Specs &middot; Python 3 Stdlib CLIs &middot; CC BY 4.0 Telemetry</span>
     </div>
-    <h1>Open-Source LLM API Telemetry, Verification &amp; Migration Suite (2026)</h1>
+    <h1>Open-Source LLM API Engineering Hub: Telemetry, 5-Probe Gateway Verification &amp; 2026–2027 Migration Suite</h1>
     <p class="lead">
-      Static engineering references, machine-readable deprecation feeds, and zero-dependency Python stdlib tools for auditing LLM API streaming latency (<code>TTFT p50/p95</code>), cryptographic <code>/v1/messages</code> fidelity, stateful <code>0.1x</code> prompt caching, and multi-agent dual-protocol setups.
+      Pure semantic HTML5 specifications, machine-readable <strong>CC BY 4.0</strong> datasets, and zero-dependency Python 3 standard-library tools (<a href="https://github.com/amdmsz/llm-latency"><code>llm-latency v0.5.0</code></a> &amp; <a href="https://github.com/amdmsz/byesu-mcp"><code>byesu-mcp v0.6.1</code></a>) for benchmarking <code>TTFT p50/p95</code>, detecting fake-streaming proxies, verifying <code>thinking.signature</code> &amp; <code>0.1x</code> prompt caching, and fixing <code>HTTP 400 invalid_json_schema</code> ASTs.
     </p>
 
-    <section class="takeaways" aria-labelledby="key-takeaways">
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
       <div class="takeaways-title" id="key-takeaways">
-        <span>Key Takeaways (Production Status as of 2026-12-11)</span>
-        <span class="pill pill-danger">Dec 11 Shutdown Active</span>
+        <span>Key Takeaways (Production Status Verified 2026-12-12)</span>
+        <span class="pill pill-danger">Dec 11 Active &middot; Dec 15 Reroute</span>
       </div>
       <ul>
-        <li><strong>Dec 11, 2026 OpenAI Hard Shutdown (Active Today):</strong> <code>gpt-5</code>, <code>gpt-5-mini</code>, <code>gpt-5-nano</code>, <code>gpt-5-pro</code>, <code>o3</code>, and <code>o3-pro</code> now return <code>HTTP 404 model_not_found</code>. Migrate to <code>gpt-6.2-sol</code> (replacing <code>max_tokens</code> with <code>max_completion_tokens</code> or <code>max_output_tokens</code>) and audit repositories locally via <a href="/llm-deprecations-2026/">/llm-deprecations-2026/</a>.</li>
-        <li><strong>Dec 15, 2026 Google Silent Reroute (T-4 Days):</strong> <code>gemini-4-argon</code> leaves Google AI Studio on <code>2026-12-15</code> and auto-routes to <code>gemini-4-carbon</code> (higher reasoning token spend); pin <code>gemini-4-neon</code> explicitly for latency-sensitive workloads.</li>
-        <li><strong>Dual-Protocol Coexistence:</strong> Run Claude Code (<code>ANTHROPIC_BASE_URL</code> without trailing <code>/v1</code> &rarr; <code>/v1/messages</code> + <code>count_tokens</code>), Codex CLI (<code>/v1/responses</code>), and Cursor (<code>/v1/chat/completions</code>) concurrently without <code>/v1/v1/messages</code> 404s or dual-header 401s (<a href="/claude-code-dual-protocol/">/claude-code-dual-protocol/</a>).</li>
-        <li><strong>Reproducible Gateway Verification:</strong> Audit any OpenAI- or Anthropic-compatible endpoint locally for <code>thinking.signature</code> round-trip integrity, <code>0.1x</code> <code>cache_read_input_tokens</code> accounting, and fake-streaming SSE proxy buffering (<a href="/llm-gateway-verification/">/llm-gateway-verification/</a>).</li>
+        <li><strong>Dec 11 Hard <code>404</code> &amp; Dec 15 Silent <code>HTTP 200</code> Reroute:</strong> OpenAI retired <code>gpt-5</code>, <code>gpt-5-mini</code>, <code>o3</code>, and <code>o3-pro</code> on <strong>2026-12-11</strong> (&rarr; <code>gpt-6.2-sol</code> / <code>gpt-6.1-sol</code>); Google removes <code>gemini-4-argon</code> from AI Studio on <strong>2026-12-15</strong> and auto-routes to <code>gemini-4-carbon</code> (<code>14.21 s</code> TTFT p50 vs <strong><code>6.55 s</code></strong> on <code>gemini-4-neon</code>, <a href="/gemini-4-argon-carbon-december-15-reroute/">migration runbook</a>).</li>
+        <li><strong>Complete 5-Probe Gateway Verifier (<code>llm-latency v0.5.0</code>):</strong> Single-file Python stdlib CLI testing <code>TTFT p50/p95</code>, sub-<code>5 ms</code> fake-SSE burst detection (<code>&gt;= 0.80</code> threshold), 2-turn <code>~2,400</code>-token <code>0.1x</code> cache counters, nested <code>strict: true</code> JSON Schemas, and 1-byte <code>thinking.signature</code> tamper rejection (<a href="/llm-gateway-verification/">5-probe spec</a>).</li>
+        <li><strong>15-Tool Official MCP Registry Server (<code>io.github.amdmsz/byesu-mcp v0.6.1</code>):</strong> Zero-key MCP server, Composite GitHub Action (<code>uses: amdmsz/byesu-mcp@v0.6.1</code>), and Coding Agent Skill adding <code>simulate_batch_vs_cache_roi</code> (<code>0.50x</code> Batch vs <code>0.10x</code> Cache crossover at <code>4–5</code> turns) and <code>diagnose_agent_env</code> (<code>sk-***</code> masked).</li>
+        <li><strong>55-Model Real-Traffic Baseline (CC BY 4.0, <code>&gt;= 500</code> calls/model):</strong> Pre-rendered static HTML5 table across <code>50</code> text models and <code>5</code> 4K image models (<a href="/benchmarks-46-models/">/benchmarks-46-models/</a>): <code>claude-opus-5-5</code> at <strong><code>1.86 s</code> p50 / <code>5.17 s</code> p95</strong> (<code>133.5 tok/s</code>) and <code>deepseek-v4.1-flash</code> at <strong><code>204.8 tok/s</code></strong>.</li>
       </ul>
-    </section>
+    </blockquote>
 
-    <h2 id="suite-matrix">1. Open-Source Tools, Datasets &amp; Reference Specifications</h2>
+    <h2 id="deep-dives">1. All 9 Hosted Static HTML5 Engineering Specifications &amp; Tools</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3><a href="/llm-gateway-verification/">1. 5-Probe Gateway Verification (Fake Streaming &amp; <code>thinking.signature</code>) &rarr;</a></h3>
+        <p>Deterministic wire probes catching buffered fake-SSE proxies (<code>burst_ratio &gt;= 0.80</code>), stripped <code>thinking.signature</code> blocks on Turn 2, and broken <code>0.1x</code> caches via <code>llm-latency v0.5.0 --full-audit</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/strict-json-schema-converter/">2. Strict JSON Schema Converter &amp; <code>400 invalid_json_schema</code> Fixer &rarr;</a></h3>
+        <p>Client-side recursive AST transformer fixing missing <code>additionalProperties: false</code>, partial <code>required</code> arrays, nullable unions, <code>oneOf</code>, and <code>/v1/responses</code> <code>text.format</code> wrappers.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/gemini-4-argon-carbon-december-15-reroute/">3. Gemini 4 Argon Dec 15 Auto-Reroute to Carbon Guide &rarr;</a></h3>
+        <p>Why silent <code>HTTP 200</code> rerouting inflates reasoning-token bills and trips <code>60 s</code> timeouts (<code>70.37 s</code> p95), when to pin <code>gemini-4-neon</code> (<code>6.55 s</code> p50), and LiteLLM failover YAML.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/openrouter-alternatives-prompt-caching/">4. 2026 OpenRouter Alternatives &amp; <code>0.1x</code> Prompt Cache Matrix &rarr;</a></h3>
+        <p>Objective 7-gateway evaluation across native <code>/v1/messages</code>, <code>/v1/responses</code>, <code>0%</code> vs <code>5.5%–8%</code> credit top-up fees, and stateful <code>0.1x</code> prompt caching break-even math.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/pay-llm-api-crypto-usdt-no-foreign-card/">5. Pay Claude 5.5, GPT-6.2 &amp; Gemini 4 APIs via USDT / Alipay (TCO) &rarr;</a></h3>
+        <p>FinOps TCO comparison of virtual USD cards vs aggregator surcharges vs <code>$1</code>-minimum <code>0%</code>-fee on-chain USDT (<code>Arbitrum</code> / <code>ERC-20</code> / <code>TRC-20</code>) and Alipay settlement.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/benchmarks-46-models/">6. 55-Model Real-Traffic Latency Benchmarks (CC BY 4.0) &rarr;</a></h3>
+        <p>Pre-rendered static HTML5 table of <code>TTFT p50</code>, <code>TTFT p95</code>, <code>p95/p50</code> tail ratio, total latency, success rate, and <code>tok/s</code> across 50 text models and 5 4K image models.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/llm-deprecations-2026/">7. Dec 2026 – Q1 2027 Multi-Vendor Deprecation Matrix + JSON &rarr;</a></h3>
+        <p>Complete hard-<code>404</code> and silent-reroute schedule (Dec 11 <code>gpt-5</code>/<code>o3</code>, Dec 15 <code>gemini-4-argon</code>, Jan 14 <code>gpt-4o</code>/<code>gpt-4.1</code>, Jan 22 <code>claude-opus-4-5</code>) + <code>deprecations-2026.json</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/claude-code-dual-protocol/">8. Claude Code Dual-Protocol &amp; Batch <code>0.5x</code> vs Cache <code>0.1x</code> Spec &rarr;</a></h3>
+        <p>Run Claude Code (<code>ANTHROPIC_BASE_URL</code> without <code>/v1</code>), Codex CLI (<code>/v1/responses</code>), and Cursor concurrently without <code>/v1/v1</code> 404s or dual-auth 401s.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/llms.txt">9. Machine-Readable Discovery Index (<code>/llms.txt</code> &amp; <code>/sitemap.xml</code>) &rarr;</a></h3>
+        <p>Structured plain-text index of all 9 engineering specs, CC BY 4.0 JSON/CSV feeds, Official MCP Registry coordinates, and zero-dependency Python 3 CLIs.</p>
+      </article>
+    </div>
+
+    <h2 id="suite-matrix">2. Open-Source CLI, MCP Registry &amp; Dataset Inventory</h2>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>Artifact / Specification</th>
-            <th>Category &amp; Distribution</th>
-            <th>Core Engineering Capabilities</th>
-            <th>Primary Link / Feed</th>
+            <th>Repository / Feed</th>
+            <th>Latest Release</th>
+            <th>Engineering Scope</th>
+            <th>Direct Coordinates</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong><code>llm-latency</code></strong> (<code>v0.4.1</code>)</td>
-            <td>CLI Benchmark Tool<br><span class="pill">Python 3.9+ stdlib</span></td>
-            <td>Measures streaming <code>TTFT p50/p95</code>, inter-token jitter, <code>--verify-cache</code> dual-turn stateful cache hits, <code>--detect-fake-stream</code> SSE buffering detection, and <code>--compare-baseline</code> across <code>/v1/chat/completions</code>, <code>/v1/responses</code>, and <code>/v1/messages</code>.</td>
+            <td><strong><code>amdmsz/llm-latency</code></strong></td>
+            <td><span class="pill pill-ok">v0.5.0 (MIT)</span></td>
+            <td>5-probe gateway verifier &amp; streaming benchmark CLI: <code>--verify-signature</code>, <code>--verify-schema</code>, <code>--verify-cache</code>, <code>--detect-fake-stream</code>, <code>--full-audit --markdown</code>.</td>
             <td><a href="https://github.com/amdmsz/llm-latency">github.com/amdmsz/llm-latency</a></td>
           </tr>
           <tr>
-            <td><strong><code>byesu-mcp</code></strong> (<code>v0.5.0</code>)</td>
-            <td>MCP Server + GitHub Action + Agent Skill<br><span class="pill">io.github.amdmsz/byesu-mcp</span></td>
-            <td>14 read-only MCP tools (zero API key required), 3 MCP resources, Composite CI Action, and universal coding agent skill: live 46-model latency lookup, repo deprecation scanning, <code>strict: true</code> JSON Schema auto-fixing, and <code>diagnose_agent_env</code> secret-masked config auditing.</td>
+            <td><strong><code>amdmsz/byesu-mcp</code></strong></td>
+            <td><span class="pill pill-ok">v0.6.1 (MIT)</span></td>
+            <td>Official MCP Registry <code>io.github.amdmsz/byesu-mcp</code>: 15 read-only tools, 3 MCP resources, GitHub Action (<code>uses: amdmsz/byesu-mcp@v0.6.1</code>), and Agent Skill.</td>
             <td><a href="https://github.com/amdmsz/byesu-mcp">github.com/amdmsz/byesu-mcp</a></td>
           </tr>
           <tr>
-            <td><strong>46-Model Production Latency Dataset</strong></td>
-            <td>Public Telemetry Feed<br><span class="pill pill-ok">CC BY 4.0 CSV / Web</span></td>
-            <td>Weekly real-traffic streaming <code>TTFT p50/p95</code>, total completion latency percentiles, output throughput (<code>tok/s</code>), and availability across 46 frontier text, reasoning, and 4K image models.</td>
-            <td><a href="https://byesu.com/benchmarks">byesu.com/benchmarks</a><br><a href="https://byesu.com/benchmarks/llm-api-latency.csv">llm-api-latency.csv</a></td>
+            <td><strong><code>amdmsz/ai-api-china-guide</code></strong></td>
+            <td><span class="pill">2026-12 (CC0-1.0)</span></td>
+            <td>Global EN / ZH / RU dual-protocol gateway guide, 7-gateway OpenRouter matrix, and USDT/Alipay no-foreign-card TCO analysis.</td>
+            <td><a href="https://github.com/amdmsz/ai-api-china-guide">github.com/amdmsz/ai-api-china-guide</a></td>
           </tr>
           <tr>
-            <td><strong>Dec 2026 – Q1 2027 LLM Deprecation Matrix</strong></td>
-            <td>Static Reference + JSON Feed<br><span class="pill pill-danger">Updated 2026-12-11</span></td>
-            <td>Complete hard-<code>404</code> shutdown and silent backend reroute table covering OpenAI (<code>gpt-5</code>, <code>o3-pro</code>, <code>gpt-4o</code>, <code>gpt-4.1</code>), Google (<code>gemini-4-argon</code>, <code>gemini-2.5-*</code>), Anthropic (<code>claude-sonnet-4-5</code>, <code>claude-opus-4-5</code>), and xAI, plus 1-line <code>check-deprecations.py</code> CLI.</td>
-            <td><a href="/llm-deprecations-2026/">/llm-deprecations-2026/</a><br><a href="/llm-deprecations-2026/deprecations-2026.json">deprecations-2026.json</a></td>
-          </tr>
-          <tr>
-            <td><strong>5-Probe Gateway Authenticity Protocol</strong></td>
-            <td>Verification Specification<br><span class="pill">curl + Python 3</span></td>
-            <td>Cryptographic <code>thinking.signature</code> multi-turn verification on <code>/v1/messages</code>, <code>>=2,048</code>-token <code>0.1x</code> prompt cache counter auditing, SSE chunk arrival variance vs buffered proxies, <code>strict: true</code> JSON Schema enforcement, and concurrent tail latency probes.</td>
-            <td><a href="/llm-gateway-verification/">/llm-gateway-verification/</a></td>
-          </tr>
-          <tr>
-            <td><strong>Claude Code Dual-Protocol &amp; Cache Break-Even</strong></td>
-            <td>Architecture Reference<br><span class="pill">Multi-Agent Config</span></td>
-            <td>Running Claude Code (<code>/v1/messages</code> + <code>count_tokens</code>), Codex CLI (<code>/v1/responses</code>), and Cursor (<code>/v1/chat/completions</code>) concurrently without 404/401 collisions, plus the <strong>Async Batch <code>0.5x</code> vs Real-Time <code>0.1x</code> Prompt Caching Break-Even Matrix</strong> and <code>doctor-env.py</code>.</td>
-            <td><a href="/claude-code-dual-protocol/">/claude-code-dual-protocol/</a></td>
+            <td><strong>Weekly 55-Model Telemetry Feed</strong></td>
+            <td><span class="pill pill-ok">CC BY 4.0</span></td>
+            <td>Machine-readable weekly <code>TTFT p50/p95</code>, uptime, and <code>tok/s</code> JSON &amp; CSV series across 55 active production models.</td>
+            <td><a href="https://byesu.com/benchmarks">byesu.com/benchmarks</a> &middot; <a href="https://byesu.com/benchmarks/latest.json">latest.json</a></td>
           </tr>
         </tbody>
       </table>
-    </div>
-
-    <h2 id="deep-dives">2. Hosted Engineering Reference Pages</h2>
-    <div class="card-grid">
-      <article class="card">
-        <h3><a href="/llm-deprecations-2026/">Dec 2026 – Q1 2027 Shutdown &amp; Silent Reroute Matrix &rarr;</a></h3>
-        <p>Exact effective dates, parameter migration diffs (<code>max_completion_tokens</code>, <code>reasoning.mode="pro"</code>, <code>272K</code> context tier boundaries), and CI gating for OpenAI, Google, Anthropic, and xAI model transitions.</p>
-        <p><a href="/llm-deprecations-2026/deprecations-2026.json">Machine-readable JSON feed</a> · <a href="https://docs.byesu.com/en/tools/deprecation-checker">Interactive Scanner</a></p>
-      </article>
-      <article class="card">
-        <h3><a href="/llm-gateway-verification/">5-Probe LLM API Gateway Authenticity Protocol &rarr;</a></h3>
-        <p>Runnable <code>curl</code> and Python 3 probes that distinguish native protocol pass-through from lossy translation shims and response-buffering reverse proxies in under 30 seconds.</p>
-        <p><a href="/llm-gateway-verification/#probes">Runnable 5-probe code</a> · <a href="https://docs.byesu.com/en/tools/api-verifier">Browser Probe Builder</a></p>
-      </article>
-      <article class="card">
-        <h3><a href="/claude-code-dual-protocol/">Claude Code Dual-Protocol &amp; Batch vs Cache Matrix &rarr;</a></h3>
-        <p>Eliminate <code>/v1/v1/messages</code> 404s, dual-header 401 conflicts, and <code>HTTP_PROXY</code> SSE stalls across Claude Code, Codex CLI, and Cursor, and model <code>0.5x</code> Async Batch vs <code>0.1x</code> real-time caching break-even points.</p>
-        <p><a href="/claude-code-dual-protocol/#batch-vs-cache">Break-even math</a> · <a href="https://docs.byesu.com/en/tools/prompt-cache-analyzer">Cache Log Analyzer</a></p>
-      </article>
     </div>
 
     <h2 id="quickstart">3. Zero-Dependency CLI &amp; MCP Quickstart</h2>
-    <p>All command-line diagnostics run on standard Python 3.9+ without third-party packages and never upload local secrets or environment files:</p>
+<pre><code># 1) Run full 5-probe gateway authenticity &amp; TTFT p50/p95 scorecard (llm-latency v0.5.0)
+LLM_API_KEY=sk-YOUR_TOKEN uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic --base-url https://byesu.com --model claude-opus-5-5 \
+  -n 20 --full-audit --compare-baseline --markdown
 
-    <h3>A. Measure Streaming TTFT p50/p95, Stateful Cache Hits &amp; Fake-Stream Buffering</h3>
-<pre><code>LLM_API_KEY=sk-YOUR_TOKEN uvx --from git+https://github.com/amdmsz/llm-latency llm-latency \
-  --api responses --base-url https://byesu.com/v1 --model gpt-6.2-sol \
-  --verify-cache --detect-fake-stream --compare-baseline --markdown</code></pre>
+# 2) Mount 15-tool read-only MCP server &amp; universal coding agent skill (byesu-mcp v0.6.1)
+claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp@v0.6.1 byesu-mcp
+npx skills add amdmsz/byesu-mcp
 
-    <h3>B. Mount the Read-Only MCP Server (<code>io.github.amdmsz/byesu-mcp</code>) &amp; CI Deprecation Gate</h3>
-<pre><code># 1) Mount 14-tool read-only MCP server in Claude Code (no API key required)
-claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp byesu-mcp
-
-# 2) Install universal coding agent skill (Claude Code, Cursor, Codex CLI, Cline)
-npx skills add amdmsz/byesu-mcp</code></pre>
-
-    <h3>C. One-Line Local Repository Deprecation Audit &amp; Agent Environment Doctor</h3>
-<pre><code># Scan repository source, .env, and YAML configs for Dec 2026 / Q1 2027 retired model IDs
+# 3) 1-line local repo deprecation scanner &amp; secret-masked agent env doctor
 curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .
-
-# Diagnose local ~/.claude/settings.json, ~/.codex/config.toml, NO_PROXY &amp; base URL suffixes (masks sk-***)
 curl -fsSL https://docs.byesu.com/setup/doctor-env.py | python3</code></pre>
-
-    <h2 id="telemetry-snapshot">4. Flagship Production Telemetry Snapshot (CC BY 4.0 Baseline)</h2>
-    <p>
-      Representative production streaming telemetry sampled from the weekly 46-model open dataset (<a href="https://byesu.com/benchmarks">https://byesu.com/benchmarks</a> · raw CSV: <a href="https://byesu.com/benchmarks/llm-api-latency.csv"><code>llm-api-latency.csv</code></a>, <code>2026-11-30</code> UTC window). Notice the tail latency divergence between <code>gemini-4-neon</code> (<code>TTFT p50 6.55 s</code>) and <code>gemini-4-carbon</code> (<code>TTFT p50 14.21 s</code>) ahead of Google's <code>2026-12-15</code> <code>gemini-4-argon</code> auto-reroute:
-    </p>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Model ID</th>
-            <th>Upstream Vendor</th>
-            <th>Success Rate</th>
-            <th>TTFT p50 (s)</th>
-            <th>TTFT p95 (s)</th>
-            <th>Output Throughput (tok/s)</th>
-            <th>Primary Protocol</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>claude-opus-5-5</code></td>
-            <td>Anthropic</td>
-            <td>99.90%</td>
-            <td>1.86</td>
-            <td>5.17</td>
-            <td>133.5</td>
-            <td><code>/v1/messages</code> &amp; <code>/v1/chat/completions</code></td>
-          </tr>
-          <tr>
-            <td><code>claude-sonnet-5-5</code></td>
-            <td>Anthropic</td>
-            <td>99.90%</td>
-            <td>1.82</td>
-            <td>5.55</td>
-            <td>124.1</td>
-            <td><code>/v1/messages</code> &amp; <code>/v1/chat/completions</code></td>
-          </tr>
-          <tr>
-            <td><code>claude-haiku-5-5</code></td>
-            <td>Anthropic</td>
-            <td>98.08%</td>
-            <td>1.94</td>
-            <td>5.85</td>
-            <td>123.4</td>
-            <td><code>/v1/messages</code> &amp; <code>/v1/chat/completions</code></td>
-          </tr>
-          <tr>
-            <td><code>gpt-6.2-sol</code></td>
-            <td>OpenAI</td>
-            <td>99.39%</td>
-            <td>4.30</td>
-            <td>19.59</td>
-            <td>25.4</td>
-            <td><code>/v1/responses</code> &amp; <code>/v1/chat/completions</code></td>
-          </tr>
-          <tr>
-            <td><code>gpt-6.1-sol</code></td>
-            <td>OpenAI</td>
-            <td>99.63%</td>
-            <td>3.30</td>
-            <td>15.36</td>
-            <td>45.5</td>
-            <td><code>/v1/responses</code> &amp; <code>/v1/chat/completions</code></td>
-          </tr>
-          <tr>
-            <td><code>gemini-4-neon</code></td>
-            <td>Google</td>
-            <td>96.02%</td>
-            <td>6.55</td>
-            <td>25.88</td>
-            <td>114.5</td>
-            <td><code>/v1/chat/completions</code></td>
-          </tr>
-          <tr>
-            <td><code>gemini-4-carbon</code></td>
-            <td>Google</td>
-            <td>89.59%</td>
-            <td>14.21</td>
-            <td>70.37</td>
-            <td>72.5</td>
-            <td><code>/v1/chat/completions</code> (deep thinking)</td>
-          </tr>
-          <tr>
-            <td><code>grok-4.7</code></td>
-            <td>xAI</td>
-            <td>98.87%</td>
-            <td>2.78</td>
-            <td>12.37</td>
-            <td>64.7</td>
-            <td><code>/v1/chat/completions</code> (500K context)</td>
-          </tr>
-          <tr>
-            <td><code>deepseek-v4.1-flash</code></td>
-            <td>DeepSeek</td>
-            <td>99.44%</td>
-            <td>2.50</td>
-            <td>8.86</td>
-            <td>204.8</td>
-            <td><code>/v1/chat/completions</code></td>
-          </tr>
-          <tr>
-            <td><code>kimi-k3</code></td>
-            <td>Moonshot AI</td>
-            <td>99.45%</td>
-            <td>2.51</td>
-            <td>8.99</td>
-            <td>133.7</td>
-            <td><code>/v1/chat/completions</code></td>
-          </tr>
-          <tr>
-            <td><code>glm-5.3</code></td>
-            <td>Zhipu AI</td>
-            <td>98.71%</td>
-            <td>4.61</td>
-            <td>12.44</td>
-            <td>100.5</td>
-            <td><code>/v1/chat/completions</code></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p>Open-source tools &amp; benchmarks maintained by infrastructure engineers building the byesu AI API gateway (<a href="https://byesu.com">https://byesu.com</a> &middot; <a href="https://docs.byesu.com">https://docs.byesu.com</a>).</p>
-      <p>Code repositories: <a href="https://github.com/amdmsz/llm-latency">amdmsz/llm-latency</a> &middot; <a href="https://github.com/amdmsz/byesu-mcp">amdmsz/byesu-mcp</a> &middot; <a href="https://github.com/amdmsz/ai-api-china-guide">amdmsz/ai-api-china-guide</a> &middot; <a href="/sitemap.xml">Sitemap</a></p>
+      <p>Open-source tools &amp; benchmarks maintained by infrastructure engineers building the byesu AI API gateway (<a href="https://byesu.com">https://byesu.com</a> &middot; <a href="https://docs.byesu.com/en/">https://docs.byesu.com/en/</a>).</p>
+      <p>Repositories: <a href="https://github.com/amdmsz/llm-latency">amdmsz/llm-latency (v0.5.0)</a> &middot; <a href="https://github.com/amdmsz/byesu-mcp">amdmsz/byesu-mcp (v0.6.1)</a> &middot; <a href="https://github.com/amdmsz/ai-api-china-guide">amdmsz/ai-api-china-guide</a> &middot; <a href="/llms.txt">llms.txt</a> &middot; <a href="/sitemap.xml">Sitemap</a></p>
     </div>
   </footer>
 </body>
