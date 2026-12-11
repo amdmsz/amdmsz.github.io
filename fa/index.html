@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مرکز مهندسی متن‌باز API هوش مصنوعی (۲۰۲۶): بنچمارک تأخیر TTFT برای ۵۰+ مدل، تست اصالت ۵ مرحله‌ای درگاه، کش ۰.۱ برابر و پرداخت تتر</title>
+  <meta name="description" content="مرکز مشخصات فنی HTML5 و ابزارهای متن‌باز پایتون برای توسعه‌دهندگان فارسی‌زبان (دسامبر ۲۰۲۶): بنچمارک واقعی TTFT p50/p95 برای ۵۵ مدل (CC BY 4.0)، تست ۵ مرحله‌ای فیک‌استریمینگ و thinking.signature با llm-latency v0.5.0، کش ۰.۱ برابر و شارژ تتر از ۱ دلار.">
+  <link rel="canonical" href="https://amdmsz.github.io/fa/">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/">
+  <link rel="alternate" hreflang="x-default" href="https://amdmsz.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="مرکز مهندسی متن‌باز API هوش مصنوعی (۲۰۲۶): بنچمارک TTFT برای ۵۰+ مدل، تست ۵ مرحله‌ای و کش ۰.۱ برابر">
+  <meta property="og:description" content="ابزارهای بدون وابستگی پایتون (llm-latency v0.5.0، byesu-mcp v0.6.1 و api_check.py)، تله‌متری CC BY 4.0 برای ۵۵ مدل و راهنمای فنی توسعه‌دهندگان فارسی‌زبان.">
+  <meta property="og:url" content="https://amdmsz.github.io/fa/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://amdmsz.github.io/fa/#webapp",
+        "name": "مرکز مهندسی متن‌باز API هوش مصنوعی (۲۰۲۶) — نسخه فارسی",
+        "url": "https://amdmsz.github.io/fa/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows (Python 3.9+ stdlib)",
+        "inLanguage": "fa",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "description": "مجموعه مستندات مهندسی بدون فریم‌ورک، دیتاست تأخیر واقعی ۵۵ مدل تحت مجوز CC BY 4.0 و ابزارهای خط فرمان Python 3 برای اعتبارسنجی پروتکل‌های Anthropic /v1/messages و OpenAI /v1/responses.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".lead", ".takeaways"]
+        }
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "مرکز مهندسی متن‌باز API هوش مصنوعی (۲۰۲۶): بنچمارک تأخیر TTFT برای ۵۰+ مدل، تست اصالت ۵ مرحله‌ای درگاه، کش ۰.۱ برابر و پرداخت تتر",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "fa",
+        "url": "https://amdmsz.github.io/fa/",
+        "proficiencyLevel": "Expert",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "fa",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "چه ابزارهای متن‌بازی در این مجموعه مهندسی برای توسعه‌دهندگان فارسی‌زبان ارائه شده است؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "این مجموعه شامل ۴ ابزار متن‌باز بدون وابستگی خارجی است: (۱) ابزار ۵ تست پروتکلی amdmsz/llm-latency نسخه 0.5.0 تحت مجوز MIT، (۲) سرور رسمی رجیستری MCP با شناسه io.github.amdmsz/byesu-mcp نسخه 0.6.1 دارای ۱۵ ابزار خواندنی و GitHub Action، (۳) اسکریپت عیب‌یابی محلی api_check.py با ۱۱ تست آفلاین در مخزن amdmsz/ai-api-china-guide و (۴) دیتاست هفتگی تأخیر ۵۵ مدل تحت مجوز CC BY 4.0 در byesu.com/benchmarks/fa."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "مدل پرداخت و محاسبه هزینه متن، کد و تصویر 4K در درگاه دوپروتکلی چگونه است؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "شارژ حساب از حداقل ۱ دلار از طریق تتر آن‌چین (شبکه‌های TON، TRC-20 و آدرس اختصاصی 0x در Arbitrum/ERC-20/BSC) با کارمزد ۰٪ پلتفرم و بدون اشتراک ماهانه انجام می‌شود. مدل‌های متنی و کدنویسی به‌صورت مصرفی با فرمول ضرایب نسبی شفاف (۱ برابر ورودی، ۵ برابر خروجی، ۰.۱ برابر خواندن کش پرامپت و ۰.۵ برابر Batch) به کسری از تعرفه رسمی شرکت‌های سازنده محاسبه می‌شوند و تولید تصویر 4K در گروه توکن media نرخ ثابت ۰.۰۰۷ تا ۰.۰۱۰ دلار برای هر تصویر دارد."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چرا تست ۵ مرحله‌ای درگاه پیش از اتصال ایجنت‌های کدنویسی اهمیت دارد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "برخی پراکسی‌های واسط پاسخ استریم SSE را بافر می‌کنند، فیلد رمزنگاری‌شده thinking.signature را در دور دوم گفتگو حذف می‌کنند یا شمارنده کش ۰.۱ برابر را نادیده می‌گیرند. اجرای دستور llm-latency --full-audit هر پنج مورد را در کمتر از یک دقیقه از روی سرور خودتان راستی‌آزمایی می‌کند."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>مرکز مهندسی چندزبانه (۱۹ مشخصه فنی HTML5 بدون جاوااسکریپت):</span>
+      <div class="lang-links">
+        <a href="/" dir="ltr">English (EN)</a>
+        <a href="/ru/" dir="ltr">Русский (RU)</a>
+        <a href="/fa/" aria-current="true">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/fa/">
+        <span dir="ltr">amdmsz.github.io/fa</span>
+        <span class="brand-badge">مهندسی API هوش مصنوعی</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری فارسی">
+        <a href="/fa/" aria-current="page">نمای کلی</a>
+        <a href="/fa/llm-api-usdt-tether-guide/">راهنمای شارژ تتر (USDT)</a>
+        <a href="/fa/n8n-dify-telegram-ai-workflow/">اتصال n8n، Dify و تلگرام</a>
+        <a href="/fa/claude-code-cursor-persian-setup/">تنظیم Claude Code و Cursor</a>
+        <a href="/fa/llm-api-gateway-comparison-fa/">مقایسه معماری درگاه‌ها</a>
+        <a href="https://byesu.com/benchmarks/fa">بنچمارک ۵۵ مدل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">بروزرسانی ۱۲ دسامبر ۲۰۲۶</span>
+      <span>HTML5 خالص · Python 3.9+ Stdlib · دیتاست CC BY 4.0 · بدون نیاز به کارت بانکی بین‌المللی</span>
+    </div>
+    <h1>مرکز مهندسی متن‌باز API هوش مصنوعی (۲۰۲۶): بنچمارک تأخیر TTFT برای ۵۰+ مدل، تست اصالت ۵ مرحله‌ای درگاه، کش ۰.۱ برابر و پرداخت تتر</h1>
+    <p class="lead">
+      مرجع فنی ویژه <strong>توسعه‌دهندگان و تیم‌های مهندسی فارسی‌زبان</strong> شامل مشخصات پروتکلی استاندارد، داده‌های ترافیک واقعی <strong>CC BY 4.0</strong> (<a href="https://byesu.com/benchmarks/fa" dir="ltr">byesu.com/benchmarks/fa</a>) و ابزارهای خط فرمان بدون وابستگی پایتون (<a href="https://github.com/amdmsz/llm-latency" dir="ltr"><code dir="ltr">amdmsz/llm-latency v0.5.0</code></a>، <a href="https://github.com/amdmsz/byesu-mcp" dir="ltr"><code dir="ltr">amdmsz/byesu-mcp v0.6.1</code></a> و اسکریپت محلی <code dir="ltr">api_check.py</code>) برای سنجش <code dir="ltr">TTFT p50/p95</code>، تشخیص فیک‌استریمینگ و پیکربندی دقیق ایجنت‌ها.
+    </p>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>نکات کلیدی فنی — بروزرسانی ۱۲ دسامبر ۲۰۲۶</span>
+        <span class="pill pill-danger">مهاجرت ۱۱ و ۱۵ دسامبر ۲۰۲۶</span>
+      </div>
+      <ul>
+        <li><strong>تله‌متری ترافیک واقعی برای <code dir="ltr">55</code> مدل فعال (<code dir="ltr">50</code> مدل متنی/کدنویسی + <code dir="ltr">5</code> مدل تصویر 4K، حداقل <code dir="ltr">500</code> درخواست در هر مدل):</strong> مدل <code dir="ltr">claude-opus-5-5</code> دارای <strong dir="ltr"><code dir="ltr">1.86 s</code> TTFT p50 / <code dir="ltr">5.17 s</code> p95</strong> (نرخ موفقیت <code dir="ltr">99.90%</code> و سرعت <code dir="ltr">133.5 tok/s</code>)، مدل <code dir="ltr">claude-sonnet-5-5</code> دارای <strong dir="ltr"><code dir="ltr">1.82 s</code> p50 / <code dir="ltr">5.55 s</code> p95</strong>، مدل <code dir="ltr">gpt-6.2-sol</code> دارای <strong dir="ltr"><code dir="ltr">4.30 s</code> p50 / <code dir="ltr">19.59 s</code> p95</strong> و <code dir="ltr">deepseek-v4.1-flash</code> دارای سرعت خروجی <strong dir="ltr"><code dir="ltr">204.8 tok/s</code></strong> است (<a href="https://byesu.com/benchmarks/fa">جدول کامل فارسی</a>).</li>
+        <li><strong>تغییرات مهم مدل‌ها در دسامبر ۲۰۲۶:</strong> در تاریخ <strong>۱۱ دسامبر ۲۰۲۶</strong> شرکت OpenAI شناسه‌های <code dir="ltr">gpt-5</code>، <code dir="ltr">gpt-5-mini</code>، <code dir="ltr">o3</code> و <code dir="ltr">o3-pro</code> را متوقف کرد (خطای <code dir="ltr">HTTP 404</code> &larr; جایگزینی با <code dir="ltr">gpt-6.2-sol</code> و <code dir="ltr">gpt-6.1-sol</code>)؛ در <strong>۱۵ دسامبر ۲۰۲۶</strong> نیز گوگل مدل <code dir="ltr">gemini-4-argon</code> را به‌طور خودکار به <code dir="ltr">gemini-4-carbon</code> (<code dir="ltr">14.21 s</code> p50) هدایت می‌کند، بنابراین برای پاسخ سریع‌تر شناسه <code dir="ltr">gemini-4-neon</code> (<code dir="ltr">6.55 s</code> p50) را صراحتاً پین کنید.</li>
+        <li><strong>اعتبارسنجی ۵ مرحله‌ای پروتکل با <code dir="ltr">llm-latency v0.5.0</code>:</strong> بررسی خودکار (۱) تأخیر استریم <code dir="ltr">TTFT p50/p95</code>، (۲) تشخیص بافر شدن جعلی SSE با آستانه <code dir="ltr">burst_ratio &gt;= 0.80</code> زیر <code dir="ltr">5 ms</code>، (۳) صحت رمزنگاری <code dir="ltr">thinking.signature</code> (رد دستکاری <code dir="ltr">1</code> بایتی با کد <code dir="ltr">HTTP 400</code>)، (۴) کش پرامپت <code dir="ltr">0.1x</code> روی پیشوند <code dir="ltr">~2,400</code> توکنی و (۵) اسکیمای <code dir="ltr">strict: true</code>.</li>
+        <li><strong>شارژ آن‌چین تتر از <code dir="ltr">$1</code> با کارمزد <code dir="ltr">0%</code> پلتفرم در <a href="https://byesu.com/fa" dir="ltr">byesu.com/fa</a>:</strong> پشتیبانی از تتر روی شبکه <code dir="ltr">TON</code> (~<code dir="ltr">15 s</code>)، آدرس اختصاصی <code dir="ltr">0x</code> در <code dir="ltr">Arbitrum</code> / <code dir="ltr">ERC-20</code> / <code dir="ltr">BSC</code> (<code dir="ltr">15–60 s</code>) و <code dir="ltr">TRC-20</code>؛ محاسبه متن بر پایه ضرایب شفاف (<code dir="ltr">1x</code> ورودی · <code dir="ltr">5x</code> خروجی · <code dir="ltr">0.1x</code> کش · <code dir="ltr">0.5x</code> Batch) و تولید تصویر 4K با نرخ ثابت <strong dir="ltr"><code dir="ltr">$0.007–$0.010</code></strong>.</li>
+      </ul>
+    </blockquote>
+
+    <h2 id="fa-guides">۱. پنج راهنمای تخصصی مهندسی به زبان فارسی</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3><a href="/fa/llm-api-usdt-tether-guide/">۱. راهنمای دسترسی و شارژ API با تتر (USDT TRC-20 / TON / Arbitrum) از ۱ دلار &larr;</a></h3>
+        <p>تحلیل هزینه کل مالکیت (TCO) در برابر کارت‌های مجازی، مقایسه شبکه‌های تتر، جدول ضرایب نسبی مدل‌های متنی و تعرفه ثابت تصاویر 4K (<code dir="ltr">$0.007–$0.010</code>).</p>
+      </article>
+      <article class="card">
+        <h3><a href="/fa/n8n-dify-telegram-ai-workflow/">۲. آموزش اتصال به n8n، Dify و ربات تلگرام + Strict JSON Schema &larr;</a></h3>
+        <p>رفع قطعی خطای <code dir="ltr">HTTP 400 invalid_json_schema</code>، جداسازی توکن‌های <code dir="ltr">auto</code> و <code dir="ltr">media</code> برای تولید تصویر 4K و تنظیم Timeout بر اساس <code dir="ltr">TTFT p95</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/fa/claude-code-cursor-persian-setup/">۳. تنظیم حرفه‌ای Claude Code، Cursor و Cline با کش ۰.۱ برابر &larr;</a></h3>
+        <p>قانون طلایی <code dir="ltr">ANTHROPIC_BASE_URL=https://byesu.com</code> بدون پسوند <code dir="ltr">/v1</code>، جلوگیری از خطای <code dir="ltr">/v1/v1/messages 404</code> و حفظ زنجیره استدلال <code dir="ltr">thinking.signature</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/fa/llm-api-gateway-comparison-fa/">۴. مقایسه معماری درگاه‌های API هوش مصنوعی در سال ۲۰۲۶ &larr;</a></h3>
+        <p>بررسی فنی پروتکل بومی <code dir="ltr">/v1/messages</code> و <code dir="ltr">/v1/responses</code>، کارمزد شارژ <code dir="ltr">0%</code> در برابر <code dir="ltr">5.5%–8%</code>، تله‌متری عمومی CC BY 4.0 و روش تست مستقل فیک‌استریمینگ.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://byesu.com/fa">۵. پنل فارسی، بنچمارک زنده و ابزار محلی <code dir="ltr">api-check</code> &larr;</a></h3>
+        <p>ورود مستقیم به <a href="https://byesu.com/fa" dir="ltr">byesu.com/fa</a>، مشاهده جدول زنده <a href="https://byesu.com/benchmarks/fa" dir="ltr">byesu.com/benchmarks/fa</a> و دانلود اسکریپت تست محلی با پوشاندن خودکار کلید در <a href="https://github.com/amdmsz/ai-api-china-guide/tree/main/tools/api-check" dir="ltr">ai-api-china-guide/tools/api-check</a>.</p>
+      </article>
+    </div>
+
+    <h2 id="latency-table">۲. خلاصه بنچمارک تأخیر واقعی مدل‌های پرچم‌دار (دیتاست CC BY 4.0 — دسامبر ۲۰۲۶)</h2>
+    <p>
+      داده‌های زیر حاصل تجمیع ترافیک واقعی تولید در بازه <code dir="ltr">2026-11-30</code> تا <code dir="ltr">2026-12-06</code> با حداقل <code dir="ltr">500</code> فراخوانی برای هر مدل است (فایل خام JSON در <a href="https://byesu.com/benchmarks/latest.json" dir="ltr">byesu.com/benchmarks/latest.json</a> و داشبورد فارسی در <a href="https://byesu.com/benchmarks/fa" dir="ltr">byesu.com/benchmarks/fa</a>):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>شناسه مدل در API</th>
+            <th>پروتکل‌های بومی</th>
+            <th>TTFT p50</th>
+            <th>TTFT p95</th>
+            <th>نسبت دنباله (p95/p50)</th>
+            <th>سرعت تولید خروجی</th>
+            <th>Timeout پیشنهادی کلاینت</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code dir="ltr">claude-opus-5-5</code></td>
+            <td><code dir="ltr">/v1/messages</code> · <code dir="ltr">/v1</code></td>
+            <td><strong dir="ltr"><code dir="ltr">1.86 s</code></strong></td>
+            <td><strong dir="ltr"><code dir="ltr">5.17 s</code></strong></td>
+            <td><code dir="ltr">2.8x</code></td>
+            <td><code dir="ltr">133.5 tok/s</code></td>
+            <td><code dir="ltr">&gt;= 45 s</code> (ایجنت‌های کدنویسی)</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">claude-sonnet-5-5</code></td>
+            <td><code dir="ltr">/v1/messages</code> · <code dir="ltr">/v1</code></td>
+            <td><strong dir="ltr"><code dir="ltr">1.82 s</code></strong></td>
+            <td><strong dir="ltr"><code dir="ltr">5.55 s</code></strong></td>
+            <td><code dir="ltr">3.0x</code></td>
+            <td><code dir="ltr">124.1 tok/s</code></td>
+            <td><code dir="ltr">&gt;= 45 s</code> (Cursor / Cline / ربات‌ها)</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-6.2-sol</code></td>
+            <td><code dir="ltr">/v1/responses</code> · <code dir="ltr">/v1</code></td>
+            <td><strong dir="ltr"><code dir="ltr">4.30 s</code></strong></td>
+            <td><strong dir="ltr"><code dir="ltr">19.59 s</code></strong></td>
+            <td><code dir="ltr">4.6x</code></td>
+            <td><code dir="ltr">98.4 tok/s</code></td>
+            <td><code dir="ltr">&gt;= 120 s</code> (پاسخ کامل p95 = <code dir="ltr">100.0 s</code>)</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-6.1-sol</code></td>
+            <td><code dir="ltr">/v1/responses</code> · <code dir="ltr">/v1</code></td>
+            <td><strong dir="ltr"><code dir="ltr">3.30 s</code></strong></td>
+            <td><strong dir="ltr"><code dir="ltr">15.36 s</code></strong></td>
+            <td><code dir="ltr">4.7x</code></td>
+            <td><code dir="ltr">112.0 tok/s</code></td>
+            <td><code dir="ltr">&gt;= 90 s</code> (جایگزین سریع <code dir="ltr">gpt-5-mini</code>)</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-4-neon</code></td>
+            <td><code dir="ltr">/v1/chat/completions</code></td>
+            <td><strong dir="ltr"><code dir="ltr">6.55 s</code></strong></td>
+            <td><strong dir="ltr"><code dir="ltr">25.88 s</code></strong></td>
+            <td><code dir="ltr">4.0x</code></td>
+            <td><code dir="ltr">114.5 tok/s</code></td>
+            <td><code dir="ltr">&gt;= 90 s</code> (زمینه طولانی ۱ میلیون توکن)</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-4-carbon</code></td>
+            <td><code dir="ltr">/v1/chat/completions</code></td>
+            <td><code dir="ltr">14.21 s</code></td>
+            <td><code dir="ltr">70.37 s</code></td>
+            <td><code dir="ltr">5.0x</code></td>
+            <td><code dir="ltr">72.5 tok/s</code></td>
+            <td><code dir="ltr">&gt;= 180 s</code> (استدلال سنگین)</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">deepseek-v4.1-flash</code></td>
+            <td><code dir="ltr">/v1/chat/completions</code></td>
+            <td><strong dir="ltr"><code dir="ltr">2.50 s</code></strong></td>
+            <td><strong dir="ltr"><code dir="ltr">8.86 s</code></strong></td>
+            <td><code dir="ltr">3.5x</code></td>
+            <td><strong dir="ltr"><code dir="ltr">204.8 tok/s</code></strong></td>
+            <td><code dir="ltr">&gt;= 45 s</code> (بالاترین نرخ استریم توکن)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="quickstart-cli">۳. اجرای سریع ابزارهای متن‌باز تشخیص و ممیزی در ترمینال</h2>
+    <p>
+      پیش از تغییر تنظیمات پروژه اصلی، اتصال شبکه و سلامت پروتکل درگاه را با اسکریپت‌های استاندارد Python 3 (بدون نیاز به <code dir="ltr">pip install</code>) بررسی کنید:
+    </p>
+<pre dir="ltr"><code dir="ltr"># 1) Dry-run &amp; single-request connectivity check (api_check.py — omits secrets &amp; raw bodies)
+curl -fsSL https://raw.githubusercontent.com/amdmsz/ai-api-china-guide/main/tools/api-check/api_check.py -o api_check.py
+python3 api_check.py --model claude-sonnet-5-5
+
+# 2) Full 5-probe gateway authenticity audit (amdmsz/llm-latency v0.5.0)
+LLM_API_KEY=sk-YOUR_TOKEN uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic --base-url https://byesu.com \
+  --model claude-opus-5-5 -n 15 --full-audit --compare-baseline --markdown
+
+# 3) Mount 15-tool Official MCP Registry server (io.github.amdmsz/byesu-mcp v0.6.1)
+claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp@v0.6.1 byesu-mcp</code></pre>
+
+    <h2 id="faq">۴. پرسش‌های متداول فنی</h2>
+    <h3>آیا شارژ API جایگزین اشتراک وب ChatGPT Plus می‌شود؟</h3>
+    <p>
+      خیر. اعتبار API دسترسی برنامه‌نویسی به مدل‌ها از طریق اندپوینت‌های <code dir="ltr">/v1/messages</code>، <code dir="ltr">/v1/responses</code>، <code dir="ltr">/v1/chat/completions</code> و <code dir="ltr">/v1/images/generations</code> را برای محیط‌های توسعه (Claude Code، Cursor، Cline)، ابزارهای اتوماسیون (n8n، Dify) و بک‌اندهای نرم‌افزاری فراهم می‌کند. امکانات کاربری نسخه وب ChatGPT (مانند حالت صوتی وب، فروشگاه GPTs یا حافظه رابط وب) نیازمند اشتراک مستقیم نسخه وب هستند.
+    </p>
+    <h3>چه زمانی فعال‌سازی کش پرامپت <code dir="ltr">0.1x</code> می‌تواند هزینه بیشتری ایجاد کند؟</h3>
+    <p>
+      ثبت اولیه کش صریح در پروتکل Anthropic ضریب نوشتن <strong dir="ltr"><code dir="ltr">1.25x</code></strong> (پنجره ۵ دقیقه‌ای) یا <strong dir="ltr"><code dir="ltr">2.0x</code></strong> (پنجره ۱ ساعته) دارد. اگر یک اسکریپت فقط یک درخواست منفرد (<code dir="ltr">N = 1</code>) بدون تکرار در بازه TTL ارسال کند، حدود ۲۰٪ هزینه ورودی بیشتر پرداخت می‌کند بدون آنکه از تخفیف خواندن <code dir="ltr">0.1x</code> بهره‌مند شود. برای پردازش‌های تک‌مرحله‌ای آفلاین، استفاده از Batch ناهمگام (<code dir="ltr">0.5x</code>) یا درخواست معمولی بدون <code dir="ltr">cache_control</code> به‌صرفه‌تر است.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>نگه‌داری‌شده توسط تیم مهندسی زیرساخت درگاه API هوش مصنوعی byesu (<a href="https://byesu.com/fa" dir="ltr">https://byesu.com/fa</a> &middot; بنچمارک فارسی: <a href="https://byesu.com/benchmarks/fa" dir="ltr">https://byesu.com/benchmarks/fa</a> &middot; مستندات فنی: <a href="https://docs.byesu.com/en/" dir="ltr">https://docs.byesu.com/en/</a>).</p>
+      <p>مخازن متن‌باز: <a href="https://github.com/amdmsz/llm-latency" dir="ltr">amdmsz/llm-latency</a> &middot; <a href="https://github.com/amdmsz/byesu-mcp" dir="ltr">amdmsz/byesu-mcp</a> &middot; <a href="https://github.com/amdmsz/ai-api-china-guide" dir="ltr">amdmsz/ai-api-china-guide</a> &middot; <a href="/" dir="ltr">English Hub</a> &middot; <a href="/ru/" dir="ltr">Русский хаб</a> &middot; <a href="/llms.txt" dir="ltr">llms.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>

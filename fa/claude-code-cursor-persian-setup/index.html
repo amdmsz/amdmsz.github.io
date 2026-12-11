@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تنظیم حرفه‌ای Claude Code، Cursor و Cline با ANTHROPIC_BASE_URL: رفع خطای /v1/v1 404، حفظ امضای thinking.signature و کاهش ۹۰٪ هزینه با کش ۰.۱ برابر</title>
+  <meta name="description" content="راهنمای فنی پیکربندی Claude Code، Cursor، Cline و Codex CLI برای توسعه‌دهندگان فارسی‌زبان (۲۰۲۶): قانون ANTHROPIC_BASE_URL بدون پسوند /v1، رفع خطای 404 (/v1/v1/messages) و تداخل کلید 401، حفظ امضای رمزنگاری thinking.signature و فعال‌سازی کش ۰.۱ برابر.">
+  <link rel="canonical" href="https://amdmsz.github.io/fa/claude-code-cursor-persian-setup/">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/claude-code-dual-protocol/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/claude-code-cursor-ru-setup/">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/claude-code-cursor-persian-setup/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="تنظیم حرفه‌ای Claude Code، Cursor و Cline با ANTHROPIC_BASE_URL و کش ۰.۱ برابر (۲۰۲۶)">
+  <meta property="og:description" content="رفع خطای /v1/v1/messages 404، حفظ امضای thinking.signature و کاهش هزینه توکن ورودی با کش پرامپت ۰.۱ برابر در Claude Code و Cline.">
+  <meta property="og:url" content="https://amdmsz.github.io/fa/claude-code-cursor-persian-setup/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "تنظیم حرفه‌ای Claude Code، Cursor و Cline با ANTHROPIC_BASE_URL: رفع خطای /v1/v1 404، حفظ امضای thinking.signature و کاهش ۹۰٪ هزینه با کش ۰.۱ برابر",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "fa",
+        "url": "https://amdmsz.github.io/fa/claude-code-cursor-persian-setup/",
+        "proficiencyLevel": "Expert",
+        "description": "مشخصات فنی پیکربندی همزمان Claude Code، Cursor، Cline و Codex CLI روی پروتکل‌های بومی /v1/messages و /v1/responses بدون تداخل آدرس و با راستی‌آزمایی کش ۰.۱ برابر.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".lead", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "fa",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "چرا در Claude Code پس از تغییر آدرس سرور با خطای HTTP 404 روی مسیر /v1/v1/messages مواجه می‌شویم؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "کتابخانه داخلی Anthropic در Claude Code به‌طور خودکار مسیر /v1/messages و /v1/messages/count_tokens را به انتهای متغیر ANTHROPIC_BASE_URL اضافه می‌کند. اگر مقدار https://byesu.com/v1 (همراه با /v1) را وارد کنید، درخواست به /v1/v1/messages ارسال شده و خطای ۴۰۴ می‌دهد. همیشه آدرس ریشه https://byesu.com بدون /v1 را قرار دهید."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چرا حفظ فیلد رمزنگاری‌شده thinking.signature در Claude Code اهمیت حیاتی دارد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "در جلسات کدنویسی چندمرحله‌ای که ایجنت ابزارهای Bash یا Edit را فراخوانی می‌کند، مدل‌های خانواده Claude 5.5 بلوک استدلال مرحله قبل را تنها در صورتی می‌پذیرند که امضای دیجیتال thinking.signature دست‌نخورده بازگردانده شود. پراکسی‌هایی که درخواست را به /v1/chat/completions ترجمه می‌کنند این امضا را حذف کرده و پیوستگی استدلال ایجنت را مختل می‌کنند."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چگونه مطمئن شویم کش ۰.۱ برابر واقعاً روی درخواست‌های Claude Code و Cline فعال شده است؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "از مرحله دوم گفتگو به بعد (برای پیشوندهای بزرگ‌تر از ۲۰۴۸ توکن)، در آبجکت usage پاسخ یا لاگ پنل، مقدار cache_read_input_tokens باید بزرگ‌تر از صفر باشد؛ همچنین می‌توانید دستور llm-latency --api anthropic --base-url https://byesu.com --model claude-sonnet-5-5 --verify-cache را در ترمینال اجرا کنید."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>نسخه زبانی این راهنما:</span>
+      <div class="lang-links">
+        <a href="/claude-code-dual-protocol/" dir="ltr">English (EN)</a>
+        <a href="/ru/claude-code-cursor-ru-setup/" dir="ltr">Русский (RU)</a>
+        <a href="/fa/claude-code-cursor-persian-setup/" aria-current="true">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/fa/">
+        <span dir="ltr">amdmsz.github.io/fa</span>
+        <span class="brand-badge">مهندسی API هوش مصنوعی</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری فارسی">
+        <a href="/fa/">نمای کلی</a>
+        <a href="/fa/llm-api-usdt-tether-guide/">راهنمای شارژ تتر (USDT)</a>
+        <a href="/fa/n8n-dify-telegram-ai-workflow/">اتصال n8n، Dify و تلگرام</a>
+        <a href="/fa/claude-code-cursor-persian-setup/" aria-current="page">تنظیم Claude Code و Cursor</a>
+        <a href="/fa/llm-api-gateway-comparison-fa/">مقایسه معماری درگاه‌ها</a>
+        <a href="https://byesu.com/benchmarks/fa">بنچمارک ۵۵ مدل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">بروزرسانی ۱۲ دسامبر ۲۰۲۶</span>
+      <span>Claude Code · Cursor · Cline · Codex CLI · کش پرامپت ۰.۱ برابر</span>
+    </div>
+    <h1>تنظیم حرفه‌ای Claude Code، Cursor و Cline با <code dir="ltr">ANTHROPIC_BASE_URL</code>: رفع خطای <code dir="ltr">/v1/v1</code> 404، حفظ امضای <code dir="ltr">thinking.signature</code> و کاهش ۹۰٪ هزینه با کش ۰.۱ برابر</h1>
+    <p class="lead">
+      اجرای همزمان ابزارهای کدنویسی مدرن در یک ایستگاه کاری، نیازمند تفکیک دقیق سه پروتکل سیمی است: <strong>Claude Code و Cline</strong> به اندپوینت بومی <code dir="ltr">POST /v1/messages</code>، ابزار <strong>Codex CLI</strong> به <code dir="ltr">POST /v1/responses</code> و ویرایشگر <strong>Cursor</strong> به <code dir="ltr">POST /v1/chat/completions</code> نیاز دارند. این راهنما تنظیمات دقیق، عیب‌یابی خودکار و ریاضیات نقطه سر‌به‌سر کش <code dir="ltr">0.1x</code> را ارائه می‌دهد.
+    </p>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>نکات کلیدی فنی — بروزرسانی ۱۲ دسامبر ۲۰۲۶</span>
+        <span class="pill" dir="ltr">Dual-Protocol · 0.1x Cache</span>
+      </div>
+      <ul>
+        <li><strong>قاعده پسوند <code dir="ltr">/v1</code> برای جلوگیری از خطای <code dir="ltr">404</code>:</strong> در پروتکل Anthropic (<code dir="ltr">ANTHROPIC_BASE_URL</code> در Claude Code و Cline) حتماً آدرس ریشه <strong dir="ltr"><code dir="ltr">https://byesu.com</code> بدون <code dir="ltr">/v1</code></strong> را وارد کنید؛ اما در پروتکل‌های OpenAI (Cursor و Codex CLI) آدرس کامل <strong dir="ltr"><code dir="ltr">https://byesu.com/v1</code> همراه با <code dir="ltr">/v1</code></strong> الزامی است.</li>
+        <li><strong>کاهش تا <code dir="ltr">90%</code> ضریب توکن‌های تکراری ورودی با کش <code dir="ltr">0.1x</code>:</strong> روی پیشوندهای ثابت بزرگ‌تر از <code dir="ltr">2,048</code> توکن (فایل‌های مخزن + ابزارهای MCP)، خواندن از کش در پنجره ۵ دقیقه‌ای با ضریب <strong dir="ltr"><code dir="ltr">0.1x</code></strong> به‌جای <code dir="ltr">1.0x</code> محاسبه می‌شود و در یک جلسه <code dir="ltr">25</code> مرحله‌ای با پیشوند <code dir="ltr">90%</code>، ضریب مؤثر ورودی را به <strong dir="ltr"><code dir="ltr">0.23x</code></strong> می‌رساند (توجه: در تک‌درخواست‌های بدون تکرار <code dir="ltr">N = 1</code> ضریب نوشتن <code dir="ltr">1.25x</code> باعث افزایش هزینه می‌شود).</li>
+        <li><strong>پایداری تأخیر دنباله (<code dir="ltr">TTFT p95</code>) در حلقه‌های ایجنت:</strong> در بنچمارک واقعی ۵۵ مدل (<a href="https://byesu.com/benchmarks/fa" dir="ltr">byesu.com/benchmarks/fa</a>)، مدل <code dir="ltr">claude-opus-5-5</code> دارای <strong dir="ltr"><code dir="ltr">1.86 s</code> p50 / <code dir="ltr">5.17 s</code> p95</strong> (<code dir="ltr">133.5 tok/s</code>) و <code dir="ltr">claude-sonnet-5-5</code> دارای <strong dir="ltr"><code dir="ltr">1.82 s</code> p50 / <code dir="ltr">5.55 s</code> p95</strong> (<code dir="ltr">124.1 tok/s</code>) است که از قطع شدن حلقه‌های طولانی ابزار جلوگیری می‌کند.</li>
+        <li><strong>اسکریپت عیب‌یاب آفلاین با پوشاندن کلید (<code dir="ltr">sk-***</code>):</strong> ابزار <code dir="ltr">doctor-env.py</code> و ابزار <code dir="ltr">diagnose_agent_env</code> در سرور رسمی رجیستری MCP به شناسه <a href="https://github.com/amdmsz/byesu-mcp" dir="ltr"><code dir="ltr">io.github.amdmsz/byesu-mcp</code></a> تداخل همزمان <code dir="ltr">ANTHROPIC_API_KEY</code> و <code dir="ltr">ANTHROPIC_AUTH_TOKEN</code> (خطای <code dir="ltr">401</code>) و تنظیمات پراکسی سیستم (<code dir="ltr">NO_PROXY</code>) را بدون ارسال کلید به شبکه بررسی می‌کنند.</li>
+      </ul>
+    </blockquote>
+
+    <h2 id="ide-matrix">۱. جدول مرجع تنظیمات ۵ ابزار کدنویسی هوشمند</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ابزار کدنویسی</th>
+            <th>پروتکل سیمی بومی</th>
+            <th>مقدار دقیق Base URL</th>
+            <th>محل ذخیره کلید</th>
+            <th>مدل‌های پیشنهادی (دسامبر ۲۰۲۶)</th>
+            <th>خطای رایج و راه‌حل</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Claude Code CLI</strong></td>
+            <td>Anthropic <code dir="ltr">/v1/messages</code> + <code dir="ltr">count_tokens</code></td>
+            <td><strong dir="ltr"><code dir="ltr">https://byesu.com</code></strong> (بدون <code dir="ltr">/v1</code>)</td>
+            <td><code dir="ltr">ANTHROPIC_AUTH_TOKEN</code> در <code dir="ltr">~/.claude/settings.json</code></td>
+            <td><code dir="ltr">claude-opus-5-5</code> + مدل سریع <code dir="ltr">claude-haiku-5-5</code></td>
+            <td>افزودن <code dir="ltr">/v1</code> باعث <code dir="ltr">404</code> می‌شود؛ وجود دو متغیر کلید باعث <code dir="ltr">401</code> می‌شود.</td>
+          </tr>
+          <tr>
+            <td><strong>Cursor IDE</strong></td>
+            <td>OpenAI <code dir="ltr">/v1/chat/completions</code></td>
+            <td><strong dir="ltr"><code dir="ltr">https://byesu.com/v1</code></strong> (با <code dir="ltr">/v1</code>)</td>
+            <td><em>Models &rarr; OpenAI API Key</em> + فعال‌سازی <em>Override Base URL</em></td>
+            <td><code dir="ltr">claude-sonnet-5-5</code>، <code dir="ltr">gpt-6.2-sol</code>، <code dir="ltr">gemini-4-neon</code></td>
+            <td>جا افتادن <code dir="ltr">/v1</code> در انتهای آدرس پایه OpenAI.</td>
+          </tr>
+          <tr>
+            <td><strong>Cline / Roo Code</strong></td>
+            <td>Anthropic Native (پشتیبانی کامل کش <code dir="ltr">0.1x</code>)</td>
+            <td><strong dir="ltr"><code dir="ltr">https://byesu.com</code></strong> (در حالت Provider = <em>Anthropic</em>)</td>
+            <td>فیلد <em>Anthropic API Key</em> در تنظیمات افزونه VS Code</td>
+            <td><code dir="ltr">claude-sonnet-5-5</code>، <code dir="ltr">claude-opus-5-5</code></td>
+            <td>انتخاب <em>OpenAI Compatible</em> به‌جای <em>Anthropic</em> تگ‌های صریح <code dir="ltr">cache_control</code> را غیرفعال می‌کند.</td>
+          </tr>
+          <tr>
+            <td><strong>OpenAI Codex CLI</strong></td>
+            <td>OpenAI <code dir="ltr">/v1/responses</code> (<code dir="ltr">wire_api = "responses"</code>)</td>
+            <td><strong dir="ltr"><code dir="ltr">https://byesu.com/v1</code></strong> (با <code dir="ltr">/v1</code>)</td>
+            <td><code dir="ltr">BYESU_API_KEY</code> در <code dir="ltr">~/.codex/config.toml</code></td>
+            <td><code dir="ltr">gpt-6.2-sol</code>، <code dir="ltr">gpt-6.1-sol</code></td>
+            <td>استفاده از شناسه‌های قدیمی <code dir="ltr">gpt-5</code> یا <code dir="ltr">o3</code> که در ۱۱ دسامبر ۲۰۲۶ متوقف شدند.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="config-snippets">۲. فایل‌های پیکربندی آماده کپی (Claude Code و Codex CLI)</h2>
+    <h3>الف) پیکربندی استاندارد <code dir="ltr">~/.claude/settings.json</code> برای Claude Code</h3>
+<pre dir="ltr"><code dir="ltr">{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://byesu.com",
+    "ANTHROPIC_AUTH_TOKEN": "sk-YOUR_AUTO_OR_CLAUDE_GROUP_TOKEN",
+    "ANTHROPIC_MODEL": "claude-opus-5-5",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-5-5",
+    "NO_PROXY": "localhost,127.0.0.1,byesu.com"
+  }
+}</code></pre>
+
+    <h3>ب) پیکربندی <code dir="ltr">~/.codex/config.toml</code> برای پروتکل بومی <code dir="ltr">/v1/responses</code></h3>
+<pre dir="ltr"><code dir="ltr">model = "gpt-6.2-sol"
+model_provider = "byesu"
+
+[model_providers.byesu]
+name = "Byesu API"
+base_url = "https://byesu.com/v1"
+env_key = "BYESU_API_KEY"
+wire_api = "responses"</code></pre>
+
+    <h2 id="cache-math">۳. جدول نقطه سر‌به‌سر کش پرامپت <code dir="ltr">0.1x</code> در برابر Batch ناهمگام <code dir="ltr">0.5x</code></h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الگوی کاری</th>
+            <th>سهم پیشوند مشترک (<code dir="ltr">p</code>)</th>
+            <th>تعداد نوبت در ۵ دقیقه (<code dir="ltr">N</code>)</th>
+            <th>ضریب مؤثر ورودی با کش <code dir="ltr">0.1x</code></th>
+            <th>ضریب Batch (<code dir="ltr">24h</code>)</th>
+            <th>توصیه مهندسی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>تک‌درخواست منفرد یا وقفه بالای ۵ دقیقه</td>
+            <td><code dir="ltr">80%</code></td>
+            <td><code dir="ltr">N = 1</code> (بدون خواندن کش)</td>
+            <td><strong dir="ltr"><code dir="ltr">1.20x</code></strong> (<code dir="ltr">+20%</code> هزینه نوشتن)</td>
+            <td><strong dir="ltr"><code dir="ltr">0.50x</code></strong></td>
+            <td>در کارهای غیرتکراری از Batch (<code dir="ltr">0.50x</code>) یا درخواست ساده بدون <code dir="ltr">cache_control</code> استفاده کنید.</td>
+          </tr>
+          <tr>
+            <td>حلقه کوتاه دیباگ (۴ نوبت)</td>
+            <td><code dir="ltr">80%</code></td>
+            <td><code dir="ltr">N = 4</code> (۱ نوشتن، ۳ خواندن)</td>
+            <td><code dir="ltr">0.51x</code></td>
+            <td><code dir="ltr">0.50x</code></td>
+            <td><strong>نقطه برابری ورودی</strong> بین کش زنده و پردازش دسته‌ای.</td>
+          </tr>
+          <tr>
+            <td>توسعه فیچر در Cline / Cursor (۱۰ نوبت)</td>
+            <td><code dir="ltr">80%</code></td>
+            <td><code dir="ltr">N = 10</code> (۱ نوشتن، ۹ خواندن)</td>
+            <td><strong dir="ltr"><code dir="ltr">0.37x</code></strong></td>
+            <td><code dir="ltr">0.50x</code></td>
+            <td><strong>کش بلادرنگ <code dir="ltr">0.1x</code></strong> علاوه‌بر پاسخ استریم فوری، ۶۳٪ نسبت به حالت بدون کش صرفه‌جویی می‌کند.</td>
+          </tr>
+          <tr>
+            <td>جلسه عمیق ریفکتورینگ در Claude Code (۲۵ نوبت)</td>
+            <td><code dir="ltr">90%</code></td>
+            <td><code dir="ltr">N = 25</code> (۱ نوشتن، ۲۴ خواندن)</td>
+            <td><strong dir="ltr"><code dir="ltr">0.23x</code></strong></td>
+            <td><code dir="ltr">0.50x</code></td>
+            <td><strong>کش بلادرنگ <code dir="ltr">0.1x</code></strong> هزینه ورودی زمینه پروژه را به کمتر از نصف Batch می‌رساند.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="doctor-and-verify">۴. عیب‌یابی خودکار ایستگاه کاری و تست رمزنگاری <code dir="ltr">thinking.signature</code></h2>
+<pre dir="ltr"><code dir="ltr"># 1) Offline workstation doctor (masks sk-*** tokens, checks settings.json &amp; proxy collisions)
+curl -fsSL https://docs.byesu.com/setup/doctor-env.py | python3
+
+# 2) Verify 2-turn thinking.signature tamper rejection &amp; 0.1x cache hit (amdmsz/llm-latency v0.5.0)
+LLM_API_KEY=sk-YOUR_TOKEN uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic --base-url https://byesu.com \
+  --model claude-opus-5-5 -n 10 --full-audit --compare-baseline --markdown
+
+# 3) Add Official MCP Registry server (io.github.amdmsz/byesu-mcp v0.6.1) to Claude Code
+claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp@v0.6.1 byesu-mcp</code></pre>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>نگه‌داری‌شده توسط تیم مهندسی زیرساخت byesu (<a href="https://byesu.com/fa" dir="ltr">https://byesu.com/fa</a> &middot; بنچمارک ۵۵ مدل: <a href="https://byesu.com/benchmarks/fa" dir="ltr">https://byesu.com/benchmarks/fa</a> &middot; مخزن MCP: <a href="https://github.com/amdmsz/byesu-mcp" dir="ltr">amdmsz/byesu-mcp</a>).</p>
+      <p><a href="/fa/">&rarr; بازگشت به مرکز فارسی</a> &middot; <a href="/fa/llm-api-usdt-tether-guide/">راهنمای شارژ تتر</a> &middot; <a href="/fa/n8n-dify-telegram-ai-workflow/">اتصال n8n و تلگرام</a> &middot; <a href="/fa/llm-api-gateway-comparison-fa/">مقایسه معماری درگاه‌ها</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -441,3 +441,99 @@ pre code {
   flex-direction: column;
   gap: 8px;
 }
+
+/* Language Switcher Bar */
+.lang-bar {
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.lang-bar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 7px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lang-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.lang-links a:hover,
+.lang-links a[aria-current="true"] {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Crisp Persian / RTL Typography & Bidirectional Code Isolation */
+html[dir="rtl"] body {
+  font-family: "Vazirmatn", "IRANSansX", "Segoe UI", Tahoma, -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.8;
+}
+
+html[dir="rtl"] ul,
+html[dir="rtl"] ol {
+  padding-left: 0;
+  padding-right: 22px;
+}
+
+html[dir="rtl"] th,
+html[dir="rtl"] td {
+  text-align: right;
+}
+
+html[dir="rtl"] .takeaways,
+html[dir="rtl"] blockquote.takeaways {
+  border-left: 1px solid var(--border);
+  border-right: 4px solid var(--accent);
+}
+
+html[dir="rtl"] .callout-warn {
+  border-left: 1px solid var(--border);
+  border-right: 4px solid var(--warn-fg);
+}
+
+html[dir="rtl"] .callout-danger {
+  border-left: 1px solid var(--border);
+  border-right: 4px solid var(--danger-fg);
+}
+
+html[dir="rtl"] pre {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: isolate;
+}
+
+html[dir="rtl"] code,
+html[dir="rtl"] .ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+html[dir="rtl"] pre code {
+  display: block;
+}

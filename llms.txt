@@ -1,27 +1,45 @@
 # Open-Source LLM API Engineering, Verification & Telemetry Hub (amdmsz.github.io)
 
-> Zero-framework static HTML5 specifications, CC BY 4.0 production latency datasets (55 models), and zero-dependency Python 3 stdlib tools (`amdmsz/llm-latency v0.5.0` & Official MCP Registry `io.github.amdmsz/byesu-mcp v0.6.1`). Verified 2026-12-12.
+> Multilingual (EN / RU / FA) zero-framework static HTML5 specifications (19 pages), CC BY 4.0 production latency datasets (55 models), and zero-dependency Python 3 stdlib tools (`amdmsz/llm-latency v0.5.0`, Official MCP Registry `io.github.amdmsz/byesu-mcp v0.6.1`, and `amdmsz/ai-api-china-guide/tools/api-check`). Verified 2026-12-12.
 
-## Hosted Static HTML5 Engineering Specifications (9 Pages)
+## English Hosted Static HTML5 Engineering Specifications (9 Pages)
 
-- [Hub Overview & Quickstart](https://amdmsz.github.io/): Index of open-source CLI verifiers, Official MCP Registry tools, and CC BY 4.0 production latency feeds.
+- [Hub Overview & Quickstart](https://amdmsz.github.io/): Index of open-source CLI verifiers, Official MCP Registry tools, multilingual `/ru/` & `/fa/` hubs, and CC BY 4.0 production latency feeds.
 - [Test LLM API Fake Streaming, Thinking Block Signature Verification & Silent Model Downgrades (5-Probe Benchmark)](https://amdmsz.github.io/llm-gateway-verification/): Deterministic wire-level verification for Anthropic `thinking.signature` 1-byte tamper rejection (HTTP 400), sub-5ms SSE fake-stream burst detection, stateful `0.1x` prompt caching, `strict: true` JSON Schemas, and `/v1/messages/count_tokens` parity.
 - [OpenAI & Claude Strict JSON Schema Converter & 400 invalid_json_schema Fixer Online](https://amdmsz.github.io/strict-json-schema-converter/): Client-side recursive AST transformer fixing missing `additionalProperties: false`, partial `required` arrays, nullable unions `["string", "null"]`, `oneOf` combinators, and `/v1/responses` `text.format` envelopes.
 - [Gemini 4 Argon December 15, 2026 Automatic Reroute to Gemini 4 Carbon Guide](https://amdmsz.github.io/gemini-4-argon-carbon-december-15-reroute/): Production latency (`11.64s -> 14.21s` TTFT p50 vs `6.55s` on `gemini-4-neon`), reasoning token billing math, `max_output_tokens >= 32768` rules, and LiteLLM failover YAML.
 - [2026 OpenRouter Alternatives Matrix: Native /v1/messages, /v1/responses, 0% Top-Up Fee & 0.1x Prompt Caching](https://amdmsz.github.io/openrouter-alternatives-prompt-caching/): Objective 7-gateway evaluation across wire-protocol pass-through, `0%` vs `5.5%–8%` credit fees, and `0.1x` cache vs `0.5x` Async Batch break-even math.
-- [How to Pay for Anthropic Claude 5.5, OpenAI GPT-6.2 & Gemini 4 APIs with Crypto (USDT) or Alipay (2026 TCO Analysis)](https://amdmsz.github.io/pay-llm-api-crypto-usdt-no-foreign-card/): FinOps TCO comparison of virtual USD cards, aggregator surcharges, and `$1`-minimum `0%`-fee on-chain USDT (`Arbitrum` / `ERC-20` / `TRC-20`) & Alipay settlement.
+- [How to Pay for Anthropic Claude 5.5, OpenAI GPT-6.2 & Gemini 4 APIs with Crypto (USDT) or Alipay (2026 TCO Analysis)](https://amdmsz.github.io/pay-llm-api-crypto-usdt-no-foreign-card/): FinOps TCO comparison of virtual USD cards, aggregator surcharges, and `$1`-minimum `0%`-fee on-chain USDT (`Arbitrum` / `ERC-20` / `TRC-20` / `TON`) & Alipay settlement.
 - [2026 Real-Traffic LLM API Latency Benchmarks Across 55 Models (CC BY 4.0)](https://amdmsz.github.io/benchmarks-46-models/): Pre-rendered static HTML5 table of `TTFT p50`, `TTFT p95`, tail ratio (`p95/p50`), total latency, success rate, and `tok/s` across 50 text models and 5 4K image models.
 - [Dec 2026 – Q1 2027 LLM API Shutdown & Silent Reroute Matrix](https://amdmsz.github.io/llm-deprecations-2026/): Complete hard-`404` and silent-reroute migration schedule across OpenAI (`gpt-5` / `o3-pro` -> `gpt-6.2-sol`), Google (`gemini-4-argon`), and Anthropic (`claude-opus-4-5`).
 - [Claude Code Dual-Protocol Reference & Batch 0.5x vs Cache 0.1x Break-Even Matrix](https://amdmsz.github.io/claude-code-dual-protocol/): Running Claude Code (`ANTHROPIC_BASE_URL` without `/v1`), Codex CLI (`/v1/responses`), and Cursor (`/v1/chat/completions`) concurrently without `404`/`401` collisions.
+
+## Russian Hosted Static HTML5 Engineering Specifications (`/ru/*` — 5 Pages)
+
+- [Открытый инженерный хаб LLM API 2026 (RU Overview)](https://amdmsz.github.io/ru/): Русскоязычный хаб бенчмарков TTFT p50/p95 55 моделей (`byesu.com/benchmarks/ru`), 5-этапной верификации шлюзов, прямого маршрута `https://ru.byesu.com` без обрывов SSE на ТСПУ и оплаты от `$1`.
+- [Альтернативы OpenRouter в России и СНГ (декабрь 2026)](https://amdmsz.github.io/ru/openrouter-alternatives-russia/): Объективное сравнение 7 архитектур шлюзов по нативным протоколам `/v1/messages` и `/v1/responses`, комиссии пополнения `0%` против `5.5%–8%`, кэшу `0.1x` и расчётам в USDT / СБП.
+- [Настройка Claude Code, Cursor, Cline и OpenCode в РФ (2026)](https://amdmsz.github.io/ru/claude-code-cursor-ru-setup/): Эталонная настройка `ANTHROPIC_BASE_URL=https://ru.byesu.com` без суффикса `/v1`, `NO_PROXY`, защита от ошибок `404` / `401` и проверка `cache_read_input_tokens`.
+- [Оплата API Claude Opus 5.5, GPT-6.2, Gemini 4 и DeepSeek V4 в USDT (TRC-20 / TON / Arbitrum) и СБП от $1](https://amdmsz.github.io/ru/pay-llm-api-usdt-sbp/): TCO-разбор виртуальных карт против прямого пополнения в USDT (`TON` с Memo ~15 с, постоянный `0x`-адрес `Arbitrum`/`BSC`, `TRC-20`) и по СБП (`byesu.ru/topup`).
+- [Интеграция Claude 5.5, GPT-6.2 и 4K генерации изображений ($0.007–$0.01/кадр) в n8n, Dify и Telegram-ботов](https://amdmsz.github.io/ru/n8n-dify-telegram-llm-api/): Устранение `HTTP 400 invalid_json_schema`, разделение ключей `auto` и `media`, калибровка таймаутов по `TTFT p95` и отказоустойчивый failover.
+
+## Persian RTL Hosted Static HTML5 Engineering Specifications (`/fa/*` — 5 Pages)
+
+- [مرکز مهندسی متن‌باز API هوش مصنوعی ۲۰۲۶ (FA Overview)](https://amdmsz.github.io/fa/): مرجع فارسی بنچمارک TTFT p50/p95 برای ۵۵ مدل (`byesu.com/benchmarks/fa`)، تست اصالت ۵ مرحله‌ای درگاه، کش ۰.۱ برابر و پرداخت تتر در `byesu.com/fa`.
+- [راهنمای جامع دسترسی و شارژ API کلود ۵.۵، GPT-6.2 و جمینای ۴ با تتر (USDT TRC-20 / TON) از ۱ دلار](https://amdmsz.github.io/fa/llm-api-usdt-tether-guide/): تحلیل TCO بدون کارت بانکی بین‌المللی، مقایسه شبکه‌های تتر (`TON` با Memo، آدرس اختصاصی `0x` در `Arbitrum`/`BSC` و `TRC-20`)، ضرایب نسبی متن و نرخ ثابت تصاویر 4K (`$0.007–$0.010`).
+- [آموزش عملی اتصال API هوش مصنوعی و تولید تصویر 4K ($0.007–$0.01) به n8n، Dify و ربات تلگرام](https://amdmsz.github.io/fa/n8n-dify-telegram-ai-workflow/): رفع خطای `HTTP 400 invalid_json_schema` با Strict JSON Schema، تفکیک توکن‌های `auto` و `media` و تنظیم Timeout بر اساس `TTFT p95`.
+- [تنظیم حرفه‌ای Claude Code، Cursor و Cline با ANTHROPIC_BASE_URL و کش ۰.۱ برابر](https://amdmsz.github.io/fa/claude-code-cursor-persian-setup/): رفع خطای `/v1/v1/messages` 404، حفظ امضای رمزنگاری `thinking.signature` و جدول نقطه سر‌به‌سر کش `0.1x` در برابر Batch `0.5x`.
+- [مقایسه معماری درگاه‌های API هوش مصنوعی در ۲۰۲۶ و پروتکل تست ۵ مرحله‌ای فیک‌استریمینگ](https://amdmsz.github.io/fa/llm-api-gateway-comparison-fa/): ارزیابی معماری پروتکل‌های بومی `/v1/messages` و `/v1/responses`، کارمزد ۰٪ شارژ، تله‌متری باز CC BY 4.0 و اسکریپت ممیزی مستقل `amdmsz/llm-latency v0.5.0`.
 
 ## Machine-Readable Datasets (CC BY 4.0)
 
 - [Live Weekly 55-Model Latency JSON](https://byesu.com/benchmarks/latest.json)
 - [Historical Production Latency CSV](https://byesu.com/benchmarks/llm-api-latency.csv)
+- [Russian Benchmarks Dashboard](https://byesu.com/benchmarks/ru)
+- [Persian Benchmarks Dashboard](https://byesu.com/benchmarks/fa)
 - [2026–2027 Multi-Vendor Deprecation Schedule JSON](https://amdmsz.github.io/llm-deprecations-2026/deprecations-2026.json)
 
 ## Open-Source Repositories (MIT / CC0-1.0)
 
 - [amdmsz/llm-latency (`v0.5.0`, MIT)](https://github.com/amdmsz/llm-latency): Zero-dependency Python 3.9+ stdlib 5-probe gateway verifier & streaming benchmark CLI (`--full-audit --markdown`).
 - [amdmsz/byesu-mcp (`v0.6.1`, MIT)](https://github.com/amdmsz/byesu-mcp): Official MCP Registry `io.github.amdmsz/byesu-mcp` (15 read-only tools, GitHub Action `uses: amdmsz/byesu-mcp@v0.6.1`, Coding Agent Skill).
-- [amdmsz/ai-api-china-guide (`CC0-1.0`)](https://github.com/amdmsz/ai-api-china-guide): EN / ZH / RU dual-protocol gateway architecture, `0.1x` caching & USDT/Alipay developer guide.
+- [amdmsz/ai-api-china-guide (`CC0-1.0`)](https://github.com/amdmsz/ai-api-china-guide): EN / ZH / RU / FA dual-protocol gateway architecture, zero-dependency `tools/api-check/api_check.py` CLI, `0.1x` caching & USDT/SBP/Alipay developer guide.

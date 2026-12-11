@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Настройка Claude Code, Cursor, Cline и OpenCode в РФ (2026): ANTHROPIC_BASE_URL, прямой маршрут ru.byesu.com без потерь ТСПУ и проверка 0.1x кэша</title>
+  <meta name="description" content="Практическая инструкция по настройке Claude Code, Cursor, Cline, OpenCode и Codex CLI в России (декабрь 2026): ANTHROPIC_BASE_URL=https://ru.byesu.com без суффикса /v1, устранение ошибок 404 (/v1/v1/messages) и 401, работа без VPN и обрывов SSE на ТСПУ, проверка 0.1x кэша.">
+  <link rel="canonical" href="https://amdmsz.github.io/ru/claude-code-cursor-ru-setup/">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/claude-code-dual-protocol/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/claude-code-cursor-ru-setup/">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/claude-code-cursor-persian-setup/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Настройка Claude Code, Cursor, Cline и OpenCode в РФ (2026): ANTHROPIC_BASE_URL, ru.byesu.com и кэш 0.1x">
+  <meta property="og:description" content="Конфигурации без конфликтов /v1/v1 404 и dual-auth 401 для Claude Code, Cursor, Cline, OpenCode и Codex CLI через прямой маршрут ru.byesu.com.">
+  <meta property="og:url" content="https://amdmsz.github.io/ru/claude-code-cursor-ru-setup/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Настройка Claude Code, Cursor, Cline и OpenCode в РФ (2026): ANTHROPIC_BASE_URL, прямой маршрут ru.byesu.com без потерь ТСПУ и проверка 0.1x кэша",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "ru",
+        "url": "https://amdmsz.github.io/ru/claude-code-cursor-ru-setup/",
+        "proficiencyLevel": "Expert",
+        "description": "Пошаговая спецификация настройки терминальных и IDE-агентов (Claude Code, Cursor, Cline, OpenCode, Codex CLI) из РФ через двупротокольный узел ru.byesu.com с проверкой thinking.signature и кэша 0.1x.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".lead", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "ru",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Почему в Claude Code возникает ошибка HTTP 404 на /v1/v1/messages при указании собственного Base URL?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Anthropic SDK внутри Claude Code автоматически дописывает путь /v1/messages и /v1/messages/count_tokens к значению ANTHROPIC_BASE_URL. Если указать https://ru.byesu.com/v1 с суффиксом /v1, итоговый запрос уходит на /v1/v1/messages и возвращает 404. Указывайте строго корневой адрес https://ru.byesu.com без /v1."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Из-за чего Claude Code выдаёт ошибку 401 Auth conflict или зависает при включённом системном прокси/VPN?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Если одновременно заданы переменные ANTHROPIC_API_KEY в окружении шелла и ANTHROPIC_AUTH_TOKEN в ~/.claude/settings.json, CLI фиксирует конфликт авторизации. Оставьте только ANTHROPIC_AUTH_TOKEN в settings.json, а при использовании локального HTTP_PROXY/HTTPS_PROXY обязательно добавьте ru.byesu.com,byesu.com в переменную NO_PROXY, чтобы прямой маршрут шёл мимо перегруженного туннеля."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как убедиться, что в Claude Code и Cline реально работает кэширование промптов 0.1x?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Начиная со второго шага диалога при контексте от 2 048 токенов проверьте поле usage в ответе /v1/messages или логи консоли: счётчик cache_read_input_tokens должен быть больше нуля, либо запустите команду llm-latency --api anthropic --base-url https://ru.byesu.com --model claude-sonnet-5-5 --verify-cache."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>Язык спецификации:</span>
+      <div class="lang-links">
+        <a href="/claude-code-dual-protocol/">English (EN)</a>
+        <a href="/ru/claude-code-cursor-ru-setup/" aria-current="true">Русский (RU)</a>
+        <a href="/fa/claude-code-cursor-persian-setup/" dir="rtl">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/ru/">
+        <span>amdmsz.github.io/ru</span>
+        <span class="brand-badge">LLM API Инженерия</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация RU">
+        <a href="/ru/">Обзор RU</a>
+        <a href="/ru/openrouter-alternatives-russia/">Альтернативы OpenRouter</a>
+        <a href="/ru/claude-code-cursor-ru-setup/" aria-current="page">Claude Code и Cursor</a>
+        <a href="/ru/pay-llm-api-usdt-sbp/">Оплата USDT и СБП</a>
+        <a href="/ru/n8n-dify-telegram-llm-api/">n8n, Dify и Telegram</a>
+        <a href="/benchmarks-46-models/">Бенчмарки (55)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">Проверено 12.12.2026</span>
+      <span>Claude Code · Cursor · Cline · OpenCode · Codex CLI · Прямой узел ru.byesu.com</span>
+    </div>
+    <h1>Настройка Claude Code, Cursor, Cline и OpenCode в РФ (2026): <code>ANTHROPIC_BASE_URL</code>, прямой маршрут <code>ru.byesu.com</code> без потерь ТСПУ и проверка <code>0.1x</code> кэша</h1>
+    <p class="lead">
+      Разработчики в России регулярно сталкиваются с тремя техническими сбоями при запуске современных IDE-агентов: обрывами длинных SSE-стримов через бытовые VPN и фильтры ТСПУ, ошибкой <code>HTTP 404</code> на дублированном пути <code>/v1/v1/messages</code> и потерей кэша промптов <code>0.1x</code> при проксировании через несовместимые адаптеры. Ниже приведена эталонная конфигурация всех 5 инструментов на прямом узле <a href="https://ru.byesu.com"><code>https://ru.byesu.com</code></a>.
+    </p>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>Ключевые факты — проверено 12 декабря 2026</span>
+        <span class="pill">5 IDE-агентов · 3 протокола</span>
+      </div>
+      <ul>
+        <li><strong>Строгое разделение суффикса <code>/v1</code>:</strong> для нативного протокола Anthropic (Claude Code, Cline в режиме Anthropic) указывается корень <strong><code>https://ru.byesu.com</code> без <code>/v1</code></strong>; для OpenAI Responses (Codex CLI) и Chat Completions (Cursor, OpenCode) указывается <strong><code>https://ru.byesu.com/v1</code> с <code>/v1</code></strong>.</li>
+        <li><strong>Стабильная хвостовая задержка для агентных циклов:</strong> в <code>12</code>-шаговом цикле правки кода при таймауте <code>30 с</code> даже <code>5%</code> сбоев на шаг дают <code>1 - 0.95^12 = 46.0%</code> вероятности обрыва задачи; на <a href="https://byesu.com/benchmarks/ru">живом срезе 55 моделей</a> <code>claude-opus-5-5</code> держит <strong><code>1.86 с</code> TTFT p50 / <code>5.17 с</code> p95</strong> (<code>2.8x</code> хвост, <code>133.5 tok/s</code>), а <code>claude-sonnet-5-5</code> — <strong><code>1.82 с</code> p50 / <code>5.55 с</code> p95</strong>.</li>
+        <li><strong>Прямой маршрут в обход перегруженных прокси (<code>NO_PROXY</code>):</strong> добавление <code>NO_PROXY="localhost,127.0.0.1,ru.byesu.com,byesu.com"</code> исключает двойное туннелирование SSE-потоков через локальный системный прокси и сохраняет естественный интервал генерации GPU <code>14–60 мс</code> между чанками.</li>
+        <li><strong>Снижение расхода входных токенов до <code>90%</code> на чтении кэша (<code>0.1x</code>):</strong> при префиксе <code>&gt;= 2 048</code> токенов (системный промпт + дерево репозитория + инструменты MCP) повторные шаги внутри <code>5</code>-минутного окна TTL тарифицируются по мультипликатору <strong><code>0.1x</code></strong> вместо <code>1.0x</code> (эффективный вход <strong><code>0.23x</code></strong> за <code>25</code> ходов).</li>
+      </ul>
+    </blockquote>
+
+    <h2 id="client-matrix">1. Сводная таблица эндпоинтов и параметров для 5 популярных клиентов</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Инструмент / IDE</th>
+            <th>Нативный протокол</th>
+            <th>Точный Base URL (РФ / СНГ)</th>
+            <th>Переменная ключа / Заголовок</th>
+            <th>Рекомендуемые модели (2026-12)</th>
+            <th>Типичная ошибка при настройке</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Claude Code CLI</strong></td>
+            <td>Anthropic <code>/v1/messages</code> + <code>count_tokens</code></td>
+            <td><strong><code>https://ru.byesu.com</code></strong> (БЕЗ <code>/v1</code>)</td>
+            <td><code>ANTHROPIC_AUTH_TOKEN</code> в <code>~/.claude/settings.json</code></td>
+            <td><code>claude-opus-5-5</code> + фон <code>claude-haiku-5-5</code></td>
+            <td>Добавление <code>/v1</code> вызывает <code>404 /v1/v1/messages</code>; двойной ключ в шелле вызывает <code>401</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>Cursor IDE</strong></td>
+            <td>OpenAI <code>/v1/chat/completions</code></td>
+            <td><strong><code>https://ru.byesu.com/v1</code></strong> (С <code>/v1</code>)</td>
+            <td><em>OpenAI API Key</em> + тумблер <em>Override OpenAI Base URL</em></td>
+            <td><code>claude-sonnet-5-5</code>, <code>gpt-6.2-sol</code>, <code>gemini-4-neon</code></td>
+            <td>Забыт слэш/путь <code>/v1</code> или одновременно включены несовместимые флаги ключа Anthropic.</td>
+          </tr>
+          <tr>
+            <td><strong>Cline / Roo Code (VS Code)</strong></td>
+            <td>Anthropic-compatible (нативный кэш <code>0.1x</code>)</td>
+            <td><strong><code>https://ru.byesu.com</code></strong> (провайдер <em>Anthropic</em>, Custom Base URL)</td>
+            <td>Поле <em>Anthropic API Key</em> (<code>sk-...</code>)</td>
+            <td><code>claude-sonnet-5-5</code>, <code>claude-opus-5-5</code></td>
+            <td>Выбор провайдера <em>OpenAI Compatible</em> вместо <em>Anthropic</em> отключает явные точки <code>cache_control</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>OpenCode CLI</strong></td>
+            <td>Anthropic SDK / OpenAI SDK</td>
+            <td><code>https://ru.byesu.com/v1</code> (OpenAI) или <code>https://ru.byesu.com</code> (Anthropic)</td>
+            <td><code>~/.config/opencode/opencode.json</code></td>
+            <td><code>claude-opus-5-5</code>, <code>gpt-6.2-sol</code>, <code>deepseek-v4-pro</code></td>
+            <td>Указание устаревших ID (<code>gpt-5</code>, <code>o3</code>), отключённых 11 декабря 2026 г.</td>
+          </tr>
+          <tr>
+            <td><strong>OpenAI Codex CLI</strong></td>
+            <td>OpenAI <code>/v1/responses</code> (<code>wire_api = "responses"</code>)</td>
+            <td><strong><code>https://ru.byesu.com/v1</code></strong> (С <code>/v1</code>)</td>
+            <td><code>BYESU_API_KEY</code> в <code>~/.codex/config.toml</code></td>
+            <td><code>gpt-6.2-sol</code>, <code>gpt-6.1-sol</code></td>
+            <td>Использование старого режима <code>chat</code> вместо <code>responses</code> теряет reasoning-блоки.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="configs">2. Готовые конфигурационные файлы (Copy-Paste)</h2>
+    <h3>A. Claude Code (<code>~/.claude/settings.json</code>) с обходом локального прокси</h3>
+<pre><code>{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://ru.byesu.com",
+    "ANTHROPIC_AUTH_TOKEN": "sk-ВАШ_ТОКЕН_ГРУППЫ_AUTO_ИЛИ_CLAUDE",
+    "ANTHROPIC_MODEL": "claude-opus-5-5",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-5",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-haiku-5-5",
+    "NO_PROXY": "localhost,127.0.0.1,ru.byesu.com,byesu.com"
+  }
+}</code></pre>
+    <p>
+      Если ранее в <code>~/.zshrc</code> или <code>~/.bashrc</code> экспортировался старый <code>ANTHROPIC_API_KEY</code>, выполните <code>unset ANTHROPIC_API_KEY</code> перед запуском <code>claude</code>, либо запустите автоматический скрипт настройки <a href="https://docs.byesu.com/ru/">из русской документации</a>:
+    </p>
+<pre><code># Офлайн-проверка окружения без отправки ключей по сети (маскирует sk-***)
+curl -fsSL https://docs.byesu.com/setup/doctor-env.py | python3</code></pre>
+
+    <h3>B. OpenCode (<code>~/.config/opencode/opencode.json</code>) и Codex CLI (<code>~/.codex/config.toml</code>)</h3>
+<pre><code># ~/.codex/config.toml
+model = "gpt-6.2-sol"
+model_provider = "byesu_ru"
+
+[model_providers.byesu_ru]
+name = "Byesu RU Direct"
+base_url = "https://ru.byesu.com/v1"
+env_key = "BYESU_API_KEY"
+wire_api = "responses"</code></pre>
+
+    <h2 id="verify-cache-signature">3. Инструментальная проверка кэша <code>0.1x</code> и подписи <code>thinking.signature</code></h2>
+    <p>
+      Чтобы убедиться, что ваш провайдер связи в РФ не буферизует SSE-поток, а шлюз действительно возвращает криптоподпись блока рассуждений <code>thinking.signature</code> и засчитывает чтение кэша по <code>0.1x</code>, выполните два открытых теста:
+    </p>
+<pre><code>export LLM_API_KEY="sk-ВАШ_ТОКЕН"
+
+# 1) Полный 5-этапный аудит через amdmsz/llm-latency v0.5.0
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic --base-url https://ru.byesu.com \
+  --model claude-sonnet-5-5 -n 10 --full-audit --compare-baseline --markdown
+
+# 2) Локальный smoke-тест без зависимостей api_check.py из amdmsz/ai-api-china-guide
+curl -fsSL https://raw.githubusercontent.com/amdmsz/ai-api-china-guide/main/tools/api-check/api_check.py -o api_check.py
+OPENAI_API_KEY="$LLM_API_KEY" python3 api_check.py \
+  --base-url https://ru.byesu.com/v1 --model claude-sonnet-5-5 --mode stream --run</code></pre>
+
+    <h2 id="mcp-integration">4. Подключение read-only MCP-сервера диагностики внутри Claude Code и Cursor</h2>
+    <p>
+      Официальный пакет MCP Registry <a href="https://github.com/amdmsz/byesu-mcp"><code>io.github.amdmsz/byesu-mcp</code></a> (<code>v0.6.1</code>) работает без API-ключей и добавляет в вашего агента <code>15</code> справочных инструментов: живые бенчмарки <code>get_llm_benchmarks</code>, диагностику конфигов <code>diagnose_agent_env</code>, анализатор логов кэша <code>analyze_cache_trace</code> и автоисправление строгих JSON-схем <code>validate_strict_json_schema</code>:
+    </p>
+<pre><code>claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp@v0.6.1 byesu-mcp
+npx skills add amdmsz/byesu-mcp</code></pre>
+
+    <h2 id="faq">5. Часто задаваемые вопросы</h2>
+    <h3>Какую группу токена выбрать в консоли при создании ключа для IDE?</h3>
+    <p>
+      Группа по умолчанию <strong><code>auto</code></strong> подходит для одновременного доступа к Claude 5.5, GPT-6.2, Gemini 4, Grok 4.7 и DeepSeek V4 с автоматическим переключением резервных линий. Для изолированной работы исключительно с семейством Claude можно создать ключ в группе <strong><code>Claude</code></strong>, для моделей <code>glm-5.3</code> / <code>kimi-k3</code> — группы <code>Glm</code> / <code>Kimi</code>, а для генерации 4K-изображений (<code>$0.007–$0.010</code>/кадр) — отдельный ключ группы <strong><code>media</code></strong>. Подробнее — на <a href="https://byesu.com/start?lang=ru">byesu.com/start?lang=ru</a> и <a href="https://docs.byesu.com/ru/guide/groups">docs.byesu.com/ru/guide/groups</a>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Инженерные спецификации и открытые инструменты команды byesu (<a href="https://byesu.com/start?lang=ru">byesu.com/start?lang=ru</a> &middot; <a href="https://ru.byesu.com">ru.byesu.com</a> &middot; <a href="https://docs.byesu.com/ru/">docs.byesu.com/ru/</a> &middot; <a href="https://byesu.com/benchmarks/ru">byesu.com/benchmarks/ru</a>).</p>
+      <p><a href="/ru/">&larr; Обзор RU</a> &middot; <a href="/ru/openrouter-alternatives-russia/">Альтернативы OpenRouter</a> &middot; <a href="/ru/pay-llm-api-usdt-sbp/">Оплата USDT и СБП</a> &middot; <a href="/ru/n8n-dify-telegram-llm-api/">n8n, Dify и Telegram</a></p>
+    </div>
+  </footer>
+</body>
+</html>

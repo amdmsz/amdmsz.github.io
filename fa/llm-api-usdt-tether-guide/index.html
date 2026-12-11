@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>راهنمای جامع دسترسی و شارژ API کلود ۵.۵ (Claude Opus/Sonnet 5.5)، GPT-6.2 و جمینای ۴ با تتر (USDT TRC-20 / TON) از ۱ دلار بدون کارت ارزی (۲۰۲۶)</title>
+  <meta name="description" content="تحلیل فنی و FinOps شارژ API کلود ۵.۵ (/v1/messages)، GPT-6.2 (/v1/responses)، جمینای ۴ و تولید تصویر 4K با تتر (USDT روی شبکه‌های TON، TRC-20 و Arbitrum) از حداقل ۱ دلار با کارمزد ۰٪ درگاه برای توسعه‌دهندگان فارسی‌زبان.">
+  <link rel="canonical" href="https://amdmsz.github.io/fa/llm-api-usdt-tether-guide/">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/pay-llm-api-crypto-usdt-no-foreign-card/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/pay-llm-api-usdt-sbp/">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/llm-api-usdt-tether-guide/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="راهنمای جامع شارژ API کلود ۵.۵، GPT-6.2 و جمینای ۴ با تتر (USDT TRC-20 / TON) از ۱ دلار (۲۰۲۶)">
+  <meta property="og:description" content="مقایسه TCO کارت‌های مجازی ارزی، تجمیع‌کننده‌های ۵.۵٪ کارمزد و تسویه مستقیم آن‌چین تتر از ۱ دلار با کارمزد ۰٪ پلتفرم.">
+  <meta property="og:url" content="https://amdmsz.github.io/fa/llm-api-usdt-tether-guide/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "راهنمای جامع دسترسی و شارژ API کلود ۵.۵ (Claude Opus/Sonnet 5.5)، GPT-6.2 و جمینای ۴ با تتر (USDT TRC-20 / TON) از ۱ دلار بدون کارت ارزی (۲۰۲۶)",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "fa",
+        "url": "https://amdmsz.github.io/fa/llm-api-usdt-tether-guide/",
+        "proficiencyLevel": "Expert",
+        "description": "بررسی فنی هزینه کل مالکیت (TCO) برای شارژ مصرفی API مدل‌های Claude 5.5، GPT-6.2، Gemini 4 و Grok 4.7 از طریق شبکه‌های تتر TON، Arbitrum و TRC-20 بدون نیاز به کارت بانکی بین‌المللی.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".lead", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "fa",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "کدام شبکه تتر (USDT) کمترین کارمزد انتقال و سریع‌ترین تسویه را برای شارژ API دارد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "در پنل byesu.com/fa سه مسیر آن‌چین با نرخ ۱ تتر معادل ۱.۰۰ دلار و کارمزد ۰٪ پلتفرم در دسترس است: (۱) آدرس اختصاصی دائمی 0x در شبکه‌های EVM مانند Arbitrum One و BSC (کارمزد شبکه معمولاً کمتر از ۰.۱۰ دلار، بدون نیاز به Memo، واریز خودکار در ۱۵ تا ۶۰ ثانیه)، (۲) شبکه TON با درج کد شناسایی Memo (~۱۵ ثانیه تسویه خودکار از کیف‌پول‌های Tonkeeper یا MyTonWallet) و (۳) درگاه TRC-20 با واریز دقیق مبلغ اعشاری سفارش از حداقل ۱ دلار."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "اگر هنگام انتقال تتر روی شبکه TON کد Memo فراموش شود چه اتفاقی می‌افتد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "وجه شما روی بلاک‌چین محفوظ می‌ماند؛ کافی است هش تراکنش (TxID) را به پشتیبانی آنلاین پنل ارسال کنید تا به‌صورت دستی بررسی و به حساب شما منظور شود. برای حذف نیاز به Memo نیز می‌توانید از آدرس اختصاصی 0x در شبکه Arbitrum یا BSC استفاده کنید."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "تعرفه مدل‌های متنی و تولید تصویر 4K پس از شارژ حساب چگونه کسر می‌شود؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "هیچ هزینه اشتراک ماهانه وجود ندارد ($0/mo). مدل‌های متنی و کدنویسی صرفاً بر اساس توکن‌های مصرف‌شده با ضرایب نسبی یکپارچه (۱ برابر ورودی، ۵ برابر خروجی، ۰.۱ برابر خواندن کش پرامپت و ۰.۵ برابر Batch) به کسری از تعرفه رسمی شرکت‌های سازنده محاسبه می‌شوند. مدل‌های فعال تصویر 4K در گروه توکن media نرخ ثابت ۰.۰۰۷ تا ۰.۰۱۰ دلار به ازای هر تصویر دارند و درخواست‌های ناموفق تصویر عموماً هزینه‌ای کسر نمی‌کنند."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>نسخه زبانی این راهنما:</span>
+      <div class="lang-links">
+        <a href="/pay-llm-api-crypto-usdt-no-foreign-card/" dir="ltr">English (EN)</a>
+        <a href="/ru/pay-llm-api-usdt-sbp/" dir="ltr">Русский (RU)</a>
+        <a href="/fa/llm-api-usdt-tether-guide/" aria-current="true">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/fa/">
+        <span dir="ltr">amdmsz.github.io/fa</span>
+        <span class="brand-badge">مهندسی API هوش مصنوعی</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری فارسی">
+        <a href="/fa/">نمای کلی</a>
+        <a href="/fa/llm-api-usdt-tether-guide/" aria-current="page">راهنمای شارژ تتر (USDT)</a>
+        <a href="/fa/n8n-dify-telegram-ai-workflow/">اتصال n8n، Dify و تلگرام</a>
+        <a href="/fa/claude-code-cursor-persian-setup/">تنظیم Claude Code و Cursor</a>
+        <a href="/fa/llm-api-gateway-comparison-fa/">مقایسه معماری درگاه‌ها</a>
+        <a href="https://byesu.com/benchmarks/fa">بنچمارک ۵۵ مدل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">بروزرسانی ۱۲ دسامبر ۲۰۲۶</span>
+      <span>تحلیل FinOps TCO · حداقل ۱ دلار · کارمزد ۰٪ درگاه · TON · Arbitrum · TRC-20</span>
+    </div>
+    <h1>راهنمای جامع دسترسی و شارژ API کلود ۵.۵ (Claude Opus/Sonnet 5.5)، GPT-6.2 و جمینای ۴ با تتر (USDT TRC-20 / TON) از ۱ دلار بدون کارت ارزی (۲۰۲۶)</h1>
+    <p class="lead">
+      توسعه‌دهندگان و تیم‌های نرم‌افزاری فارسی‌زبان در سراسر جهان که به کارت‌های اعتباری بانکی آمریکا یا اروپا دسترسی ندارند، هنگام تهیه مستقیم اعتبار API معمولاً با هزینه‌های سنگین صدور کارت مجازی پیش‌پرداخت، رد شدن BIN کارت در درگاه Stripe یا کارمزدهای ۵.۵٪ تا ۸٪ پلتفرم‌های واسط روبه‌رو می‌شوند. در این راهنمای مهندسی، هزینه کل مالکیت (TCO) و روش شارژ آن‌چین تتر برای پروتکل‌های بومی <code dir="ltr">/v1/messages</code> و <code dir="ltr">/v1/responses</code> بررسی شده است.
+    </p>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>نکات کلیدی فنی — بروزرسانی ۱۲ دسامبر ۲۰۲۶</span>
+        <span class="pill" dir="ltr">1 USDT = $1.00 · 0% Fee</span>
+      </div>
+      <ul>
+        <li><strong>کارمزد <code dir="ltr">0%</code> شارژ پلتفرم در برابر <code dir="ltr">3.5%–12%</code> سربار پرداخت واسطه‌ها:</strong> کارت‌های مجازی ارزی معمولاً <strong dir="ltr"><code dir="ltr">$10–$25</code></strong> هزینه صدور به‌همراه <strong dir="ltr"><code dir="ltr">3.5%–8.0%</code></strong> کارمزد شارژ و تبدیل ارز دریافت می‌کنند و OpenRouter نیز در پلن Standard کارمزد <strong dir="ltr"><code dir="ltr">5.5%</code></strong> (حداقل <code dir="ltr">$0.80</code>) و در پلن Business کارمزد <strong dir="ltr"><code dir="ltr">8.0%</code></strong> کسر می‌کند؛ در مقابل، درگاه <strong>Byesu API (<a href="https://byesu.com/fa" dir="ltr">byesu.com/fa</a>)</strong> کارمزد <strong dir="ltr"><code dir="ltr">0%</code></strong> از حداقل واریز <strong dir="ltr"><code dir="ltr">$1.00</code></strong> دارد.</li>
+        <li><strong>سه مسیر استاندارد تسویه خودکار تتر (USDT):</strong> (۱) آدرس اختصاصی <code dir="ltr">0x</code> روی شبکه‌های <code dir="ltr">Arbitrum One</code> (گس کمتر از <code dir="ltr">$0.10</code>)، <code dir="ltr">BSC</code> و <code dir="ltr">ERC-20</code> بدون نیاز به Memo در <code dir="ltr">15–60</code> ثانیه، (۲) شبکه <code dir="ltr">TON</code> با درج Memo در حدود <code dir="ltr">15</code> ثانیه و (۳) درگاه آنلاین <code dir="ltr">TRC-20</code>.</li>
+        <li><strong>یک موجودی بدون تاریخ انقضا برای <code dir="ltr">55</code> مدل و <code dir="ltr">3</code> پروتکل بومی:</strong> به‌جای قفل کردن سپرده‌های جداگانه <code dir="ltr">$5+</code> با انقضای ۱۲ ماهه در چهار پنل مجزا، یک کیف‌پول مصرفی (<code dir="ltr">$0/mo</code> اشتراک) مدل‌های <code dir="ltr">claude-opus-5-5</code>، <code dir="ltr">claude-sonnet-5-5</code>، <code dir="ltr">gpt-6.2-sol</code>، <code dir="ltr">gemini-4-neon</code>، <code dir="ltr">grok-4.7</code> و <code dir="ltr">deepseek-v4-pro</code> را با ضرایب نسبی شفاف (<code dir="ltr">1x</code> ورودی · <code dir="ltr">5x</code> خروجی · <code dir="ltr">0.1x</code> کش پرامپت) و ۵ مدل تصویر 4K را با نرخ ثابت <strong dir="ltr"><code dir="ltr">$0.007–$0.010</code></strong> پوشش می‌دهد.</li>
+        <li><strong>شفافیت دامنه خدمات و قوانین مالی:</strong> اعتبار API مخصوص فراخوانی برنامه‌نویسی مدل‌ها در IDE، CLI و سرویس‌های بک‌اند است (نه رابط وب مصرفی ChatGPT Plus)؛ خطاهای تولید تصویر عموماً هزینه‌ای کسر نمی‌کنند (در صورت مغایرت با پشتیبانی آنلاین مکاتبه کنید)، اعتبارهای هدیه تبلیغاتی ارزش نقدی ندارند و درخواست‌های بازگشت موجودی به‌صورت موردی بررسی می‌شوند. پیش از استفاده در محیط تولید، صفحه <a href="https://docs.byesu.com/en/legal/supported-regions">مناطق و شرایط پشتیبانی‌شده</a> را نیز مطالعه کنید.</li>
+      </ul>
+    </blockquote>
+
+    <h2 id="tco-matrix">۱. جدول مقایسه TCO روش‌های تأمین اعتبار API بدون کارت بانکی بین‌المللی</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>روش پرداخت</th>
+            <th>هزینه صدور / آبونمان ماهانه</th>
+            <th>کارمزد شارژ و اختلاف نرخ</th>
+            <th>حداقل مبلغ ورود</th>
+            <th>پوشش پروتکل‌های بومی</th>
+            <th>ریسک عملیاتی در پروژه</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>کارت‌های مجازی پیش‌پرداخت دلاری</strong></td>
+            <td><code dir="ltr">$10–$25</code> صدور + کارمزد نگهداری</td>
+            <td><code dir="ltr">3.5%–8.0%</code> شارژ + جریمه تراکنش ناموفق</td>
+            <td><code dir="ltr">$20–$50</code></td>
+            <td>نیاز به اتصال جداگانه در پنل هر شرکت</td>
+            <td>رد شدن مکرر BIN پیش‌پرداخت در Stripe و ریسک توقف صادرکننده کارت.</td>
+          </tr>
+          <tr>
+            <td><strong>OpenRouter (پرداخت رمزارزی USDC)</strong></td>
+            <td><code dir="ltr">$0/mo</code></td>
+            <td><strong dir="ltr"><code dir="ltr">5.5%</code></strong> در Standard (حداقل <code dir="ltr">$0.80</code>) / <strong dir="ltr"><code dir="ltr">8%</code></strong> در Business</td>
+            <td><code dir="ltr">$5+</code></td>
+            <td>سازگار با OpenAI + <code dir="ltr">/api/v1/messages</code></td>
+            <td>کسر کارمزد ۵.۵٪ تا ۸٪ در ابتدای هر بار شارژ اعتبار.</td>
+          </tr>
+          <tr>
+            <td><strong>حساب‌های ابری شرکتی (AWS / GCP)</strong></td>
+            <td>قرارداد حقوقی + تعهد مصرف ماهانه</td>
+            <td><code dir="ltr">3.0%–12.0%</code> کارمزد پارتنر صورت‌حساب</td>
+            <td><code dir="ltr">$100–$500+</code></td>
+            <td>نیازمند SDK اختصاصی Bedrock / Vertex</td>
+            <td>فرآیند طولانی احراز هویت شرکتی و نیاز به تغییر کدهای کلاینت.</td>
+          </tr>
+          <tr>
+            <td><strong>Byesu API (<a href="https://byesu.com/fa" dir="ltr">byesu.com/fa</a> — تتر آن‌چین)</strong></td>
+            <td><strong dir="ltr"><code dir="ltr">$0/mo</code></strong> (کاملاً مصرفی)</td>
+            <td><strong><code dir="ltr">0%</code> کارمزد شارژ پلتفرم</strong> (فقط گس شبکه بلاک‌چین)</td>
+            <td><strong dir="ltr"><code dir="ltr">$1.00</code></strong></td>
+            <td>بومی <code dir="ltr">/v1/messages</code> + <code dir="ltr">/v1/responses</code> + <code dir="ltr">/v1/chat/completions</code> + تصویر 4K</td>
+            <td>امکان شروع با ۱ دلار شارژ آزمایشی و تست محلی ۵ مرحله‌ای پیش از مقیاس‌دهی.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="usdt-networks">۲. راهنمای انتخاب شبکه تتر (Arbitrum 0x، TON با Memo و TRC-20)</h2>
+    <p>
+      برای حفظ حریم خصوصی و کنترل کامل تراکنش، توصیه می‌شود انتقال تتر را از کیف‌پول شخصی غیرامانی (Self-Custody مانند Tonkeeper، Trust Wallet، MetaMask یا TronLink) انجام دهید و ۳ نکته فنی زیر را رعایت کنید:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>شبکه بلاک‌چین</th>
+            <th>نیاز به Memo / تگ</th>
+            <th>زمان تأیید خودکار</th>
+            <th>گس تقریبی شبکه</th>
+            <th>نکته کلیدی جلوگیری از خطای واریز</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>آدرس اختصاصی <code dir="ltr">0x</code> (Arbitrum One / BSC / ERC-20)</strong></td>
+            <td><strong>خیر</strong> (آدرس یکتا برای حساب شماست)</td>
+            <td><code dir="ltr">15–60</code> ثانیه</td>
+            <td>کمتر از <code dir="ltr">$0.10</code> در Arbitrum/BSC</td>
+            <td>فقط توکن <code dir="ltr">USDT</code> یا <code dir="ltr">USDC</code> ارسال کنید (از ارسال ETH یا BNB خام به این آدرس خودداری کنید).</td>
+          </tr>
+          <tr>
+            <td><strong>شبکه <code dir="ltr">TON</code> (The Open Network)</strong></td>
+            <td><strong>بله — الزامی</strong></td>
+            <td>حدود <code dir="ltr">15</code> ثانیه</td>
+            <td>ناچیز (کسری از سنت)</td>
+            <td>ابتدا کد <code dir="ltr">Memo / Comment</code> نمایش‌داده‌شده در پنل را کپی و در بخش Comment کیف‌پول وارد کنید.</td>
+          </tr>
+          <tr>
+            <td><strong>درگاه سفارش <code dir="ltr">TRC-20</code> (TRON)</strong></td>
+            <td>خیر (تطبیق با رقم اعشار)</td>
+            <td><code dir="ltr">1–3</code> دقیقه</td>
+            <td>گس استاندارد شبکه ترون</td>
+            <td>مبلغ ارسالی پس از کسر کارمزد برداشت کیف‌پول مبدا باید <strong>دقیقاً برابر عدد اعشاری سفارش</strong> باشد.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="image-vs-text-pricing">۳. جدول نرخ ثابت مدل‌های تصویر 4K در کنار فرمول ضرایب نسبی متن</h2>
+    <p>
+      در حالی که مدل‌های متنی و کدنویسی از فرمول ضرایب نسبی یکسان (<code dir="ltr">1x</code> ورودی · <code dir="ltr">5x</code> خروجی · <code dir="ltr">0.1x</code> خواندن کش پرامپت به کسری از لیست قیمت رسمی سازندگان؛ برای مقایسه، قیمت رسمی Anthropic برای Opus 5.5 برابر <code dir="ltr">$5/$25</code> در هر میلیون توکن و قیمت رسمی OpenAI برای خانواده Sol برابر <code dir="ltr">$5/$30</code> است) پیروی می‌کنند، مدل‌های فعال تولید تصویر در گروه توکن <code dir="ltr">media</code> دارای نرخ ثابت دلاری به ازای هر تصویر در رزولوشن‌های 1K، 2K و 4K هستند (قابل تطبیق با <a href="https://byesu.com/media/pricing-static.json" dir="ltr"><code dir="ltr">pricing-static.json</code></a>):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>شناسه مدل فعال تصویر 4K (دسامبر ۲۰۲۶)</th>
+            <th>گروه توکن مورد نیاز</th>
+            <th>نرخ ثابت هر تصویر (1K / 2K / 4K)</th>
+            <th>سیاست خطای تولید</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code dir="ltr">gemini-3.1-flash-image-ultra</code></td>
+            <td><code dir="ltr">media</code></td>
+            <td><strong dir="ltr"><code dir="ltr">$0.007</code></strong> / تصویر</td>
+            <td>درخواست‌های ناموفق تصویر عموماً محاسبه نمی‌شوند (در صورت مغایرت با پشتیبانی تماس بگیرید).</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-nano-banana-2.1-ultra</code></td>
+            <td><code dir="ltr">media</code></td>
+            <td><strong dir="ltr"><code dir="ltr">$0.008</code></strong> / تصویر</td>
+            <td>درخواست‌های ناموفق تصویر عموماً محاسبه نمی‌شوند (در صورت مغایرت با پشتیبانی تماس بگیرید).</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-image-2.6</code>، <code dir="ltr">gpt-image-2.5</code>، <code dir="ltr">gpt-image-2</code>، <code dir="ltr">gemini-3.0-pro-image-ultra</code></td>
+            <td><code dir="ltr">media</code></td>
+            <td><strong dir="ltr"><code dir="ltr">$0.009</code></strong> / تصویر</td>
+            <td>درخواست‌های ناموفق تصویر عموماً محاسبه نمی‌شوند (در صورت مغایرت با پشتیبانی تماس بگیرید).</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-nano-banana-3-ultra</code></td>
+            <td><code dir="ltr">media</code></td>
+            <td><strong dir="ltr"><code dir="ltr">$0.010</code></strong> / تصویر (تا 8K)</td>
+            <td>درخواست‌های ناموفق تصویر عموماً محاسبه نمی‌شوند (در صورت مغایرت با پشتیبانی تماس بگیرید).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="verify-after-topup">۴. تست امن اتصال پس از شارژ ۱ دلاری با <code dir="ltr">api_check.py</code> و <code dir="ltr">llm-latency</code></h2>
+    <p>
+      پس از ساخت کلید در گروه <code dir="ltr">auto</code> در پنل <a href="https://byesu.com/fa" dir="ltr">byesu.com/fa</a>، کلید را بدون نمایش روی صفحه در متغیر محیطی قرار دهید و اتصال چت و استریم را بررسی کنید:
+    </p>
+<pre dir="ltr"><code dir="ltr"># 1) Read OPENAI_API_KEY silently in terminal without saving to shell history
+printf 'API key (hidden): ' &amp;&amp; stty -echo &amp;&amp; IFS= read -r OPENAI_API_KEY &amp;&amp; stty echo &amp;&amp; printf '\n' &amp;&amp; export OPENAI_API_KEY
+
+# 2) Download &amp; run zero-dependency api_check.py (1 request, masks key &amp; response text)
+curl -fsSL https://raw.githubusercontent.com/amdmsz/ai-api-china-guide/main/tools/api-check/api_check.py -o api_check.py
+python3 api_check.py --base-url https://byesu.com/v1 --model claude-sonnet-5-5 --mode stream --run
+
+# 3) Run full 5-probe protocol &amp; cache 0.1x verification (amdmsz/llm-latency v0.5.0)
+LLM_API_KEY="$OPENAI_API_KEY" uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic --base-url https://byesu.com \
+  --model claude-sonnet-5-5 -n 10 --full-audit --compare-baseline --markdown</code></pre>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>نگه‌داری‌شده توسط تیم مهندسی زیرساخت byesu (<a href="https://byesu.com/fa" dir="ltr">https://byesu.com/fa</a> &middot; بنچمارک ۵۵ مدل: <a href="https://byesu.com/benchmarks/fa" dir="ltr">https://byesu.com/benchmarks/fa</a> &middot; ابزار تست: <a href="https://github.com/amdmsz/ai-api-china-guide/tree/main/tools/api-check" dir="ltr">tools/api-check</a>).</p>
+      <p><a href="/fa/">&rarr; بازگشت به مرکز فارسی</a> &middot; <a href="/fa/claude-code-cursor-persian-setup/">تنظیم Claude Code و Cursor</a> &middot; <a href="/fa/n8n-dify-telegram-ai-workflow/">اتصال n8n و تلگرام</a> &middot; <a href="/fa/llm-api-gateway-comparison-fa/">مقایسه معماری درگاه‌ها</a> &middot; <a href="https://github.com/amdmsz/llm-latency" dir="ltr">amdmsz/llm-latency</a> &middot; <a href="https://github.com/amdmsz/byesu-mcp" dir="ltr">amdmsz/byesu-mcp</a></p>
+    </div>
+  </footer>
+</body>
+</html>

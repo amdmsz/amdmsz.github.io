@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آموزش عملی اتصال API هوش مصنوعی و تولید تصویر 4K ($0.007–$0.01) به n8n، Dify و ربات تلگرام با خروجی ساختاریافته Strict JSON Schema</title>
+  <meta name="description" content="راهنمای گام‌به‌گام اتصال کلود ۵.۵، GPT-6.2، جمینای ۴ و تولید تصویر 4K ($0.007–$0.01) به n8n، Dify و ربات تلگرام پایتون: رفع خطای HTTP 400 invalid_json_schema، تفکیک کلیدهای auto و media و تنظیم Timeout بر اساس TTFT p95.">
+  <link rel="canonical" href="https://amdmsz.github.io/fa/n8n-dify-telegram-ai-workflow/">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/strict-json-schema-converter/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/n8n-dify-telegram-llm-api/">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/n8n-dify-telegram-ai-workflow/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="آموزش اتصال API هوش مصنوعی و تصویر 4K ($0.007–$0.01) به n8n، Dify و ربات تلگرام با Strict JSON Schema">
+  <meta property="og:description" content="رفع خطای 400 invalid_json_schema در n8n، پیکربندی تولید تصویر 4K در گروه media و مسیریابی مقاوم در برابر خطا برای ربات‌های تلگرام.">
+  <meta property="og:url" content="https://amdmsz.github.io/fa/n8n-dify-telegram-ai-workflow/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "آموزش عملی اتصال API هوش مصنوعی و تولید تصویر 4K ($0.007–$0.01) به n8n، Dify و ربات تلگرام با خروجی ساختاریافته Strict JSON Schema",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "fa",
+        "url": "https://amdmsz.github.io/fa/n8n-dify-telegram-ai-workflow/",
+        "proficiencyLevel": "Expert",
+        "description": "راهنمای معماری و کدهای آماده برای اتصال مدل‌های Claude 5.5، GPT-6.2 و تولید تصویر 4K به ورک‌فلوهای n8n، Dify و ربات‌های تلگرام با رعایت قوانین Strict JSON Schema.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".lead", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "fa",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "چرا نود Structured Output در n8n یا OpenAI SDK خطای HTTP 400 invalid_json_schema برمی‌گرداند؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "در حالت strict: true موتور اعتبارسنجی گرامر در OpenAI و Anthropic سه شرط اجباری روی تک‌تک آبجکت‌های تودرتو اعمال می‌کند: (۱) درج صریح \"additionalProperties\": false، (۲) قرار دادن نام تمام فیلدهای تعریف‌شده در آرایه \"required\" (فیلدهای اختیاری باید با نوع ترکیبی [\"string\", \"null\"] تعریف شوند) و (۳) استفاده از anyOf به‌جای oneOf. ابزار validate_strict_json_schema در سرور MCP به شناسه io.github.amdmsz/byesu-mcp اسکیمای شما را به‌صورت خودکار اصلاح می‌کند."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چگونه تولید تصویر 4K با نرخ $0.007 تا $0.010 را در n8n فراخوانی کنیم بدون اینکه خطای دسترسی بگیریم؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "مدل‌های تولید تصویر نرخ ثابت (مانند gemini-3.1-flash-image-ultra با نرخ $0.007 و gpt-image-2.6 با نرخ $0.009) در گروه توکن اختصاصی media قرار دارند. در پنل byesu.com/fa یک کلید جداگانه با گروه media بسازید و آن را در نود HTTP Request روی آدرس POST https://byesu.com/v1/images/generations تنظیم کنید."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "مقدار Timeout استاندارد برای مدل‌های استدلالی در n8n و Dify چقدر باید باشد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "طبق بنچمارک ۵۵ مدل تحت مجوز CC BY 4.0 در byesu.com/benchmarks/fa، برای مدل‌های سریع چت مانند claude-sonnet-5-5 (TTFT p95 برابر ۵.۵۵ ثانیه) و deepseek-v4.1-flash (TTFT p95 برابر ۸.۸۶ ثانیه) مقدار ۴۵ ثانیه کافی است؛ اما برای gpt-6.2-sol (پاسخ کامل p95 برابر ۱۰۰ ثانیه) حداقل ۱۲۰ ثانیه و برای gemini-4-carbon حداقل ۱۸۰ ثانیه تنظیم کنید."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>نسخه زبانی این راهنما:</span>
+      <div class="lang-links">
+        <a href="/strict-json-schema-converter/" dir="ltr">English (EN)</a>
+        <a href="/ru/n8n-dify-telegram-llm-api/" dir="ltr">Русский (RU)</a>
+        <a href="/fa/n8n-dify-telegram-ai-workflow/" aria-current="true">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/fa/">
+        <span dir="ltr">amdmsz.github.io/fa</span>
+        <span class="brand-badge">مهندسی API هوش مصنوعی</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری فارسی">
+        <a href="/fa/">نمای کلی</a>
+        <a href="/fa/llm-api-usdt-tether-guide/">راهنمای شارژ تتر (USDT)</a>
+        <a href="/fa/n8n-dify-telegram-ai-workflow/" aria-current="page">اتصال n8n، Dify و تلگرام</a>
+        <a href="/fa/claude-code-cursor-persian-setup/">تنظیم Claude Code و Cursor</a>
+        <a href="/fa/llm-api-gateway-comparison-fa/">مقایسه معماری درگاه‌ها</a>
+        <a href="https://byesu.com/benchmarks/fa">بنچمارک ۵۵ مدل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">بروزرسانی ۱۲ دسامبر ۲۰۲۶</span>
+      <span>n8n · Dify · Telegram Bot · Strict JSON Schema · تصاویر 4K ($0.007–$0.01)</span>
+    </div>
+    <h1>آموزش عملی اتصال API هوش مصنوعی و تولید تصویر 4K ($0.007–$0.01) به n8n، Dify و ربات تلگرام با خروجی ساختاریافته Strict JSON Schema</h1>
+    <p class="lead">
+      در پیاده‌سازی ورک‌فلوهای اتوماسیون با <strong>n8n</strong>، پلتفرم‌های RAG مانند <strong>Dify</strong> و ربات‌های تلگرامی، سه چالش فنی رایج باعث شکست در محیط تولید می‌شوند: خطای <code dir="ltr">HTTP 400 invalid_json_schema</code> هنگام استخراج داده ساختاریافته، قطع شدن سوکت روی مدل‌های استدلالی به‌علت Timeout پیش‌فرض ۳۰ ثانیه‌ای، و تداخل گروه توکن چت (<code dir="ltr">auto</code>) با گروه تولید تصویر (<code dir="ltr">media</code>).
+    </p>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>نکات کلیدی فنی — بروزرسانی ۱۲ دسامبر ۲۰۲۶</span>
+        <span class="pill" dir="ltr">n8n · Dify · Async Python</span>
+      </div>
+      <ul>
+        <li><strong>یک آدرس پایه واحد (<code dir="ltr">https://byesu.com/v1</code>) برای n8n و Dify:</strong> با تنظیم Base URL در Credential استاندارد OpenAI در n8n یا بخش OpenAI-API-compatible در Dify، به <code dir="ltr">50</code> مدل متنی/استدلالی و <code dir="ltr">5</code> مدل تصویر 4K با شارژ تتر از <code dir="ltr">$1</code> و کارمزد <code dir="ltr">0%</code> پلتفرم (<a href="https://byesu.com/fa" dir="ltr">byesu.com/fa</a>) متصل می‌شوید.</li>
+        <li><strong>تعرفه ثابت تولید تصویر 4K (<code dir="ltr">$0.007</code> تا <code dir="ltr">$0.010</code> به ازای هر تصویر):</strong> با کلید گروه <code dir="ltr">media</code>، مدل <code dir="ltr">gemini-3.1-flash-image-ultra</code> با نرخ <strong dir="ltr"><code dir="ltr">$0.007</code></strong>، مدل <code dir="ltr">gemini-nano-banana-2.1-ultra</code> با نرخ <strong dir="ltr"><code dir="ltr">$0.008</code></strong>، مدل‌های <code dir="ltr">gpt-image-2.6</code> / <code dir="ltr">gpt-image-2.5</code> / <code dir="ltr">gemini-3.0-pro-image-ultra</code> با نرخ <strong dir="ltr"><code dir="ltr">$0.009</code></strong> و <code dir="ltr">gemini-nano-banana-3-ultra</code> با نرخ <strong dir="ltr"><code dir="ltr">$0.010</code></strong> (تا 8K) کار می‌کنند؛ درخواست‌های ناموفق تصویر عموماً هزینه‌ای کسر نمی‌کنند.</li>
+        <li><strong>تنظیم Timeout بر پایه صدک ۹۵ تأخیر واقعی (<code dir="ltr">TTFT p95</code>):</strong> برای پاسخگویی لحظه‌ای ربات تلگرام از <code dir="ltr">claude-sonnet-5-5</code> (<code dir="ltr">1.82 s</code> p50 / <code dir="ltr">5.55 s</code> p95) یا <code dir="ltr">deepseek-v4.1-flash</code> (<code dir="ltr">204.8 tok/s</code>) استفاده کنید؛ برای تحلیل عمیق با <code dir="ltr">gpt-6.2-sol</code> (<code dir="ltr">19.59 s</code> TTFT p95 و <code dir="ltr">100.0 s</code> زمان کل p95) مقدار Timeout نود n8n را روی <strong dir="ltr"><code dir="ltr">120000 ms</code></strong> قرار دهید (<a href="https://byesu.com/benchmarks/fa">بنچمارک ۵۵ مدل</a>).</li>
+        <li><strong>۳ قانون طلایی <code dir="ltr">Strict JSON Schema</code> برای حذف خطای <code dir="ltr">400</code>:</strong> در تمام سطوح آبجکت باید <code dir="ltr">"additionalProperties": false</code> ثبت شود، تمام کلیدها داخل <code dir="ltr">"required"</code> بیایند (فیلدهای اختیاری به شکل <code dir="ltr">["string", "null"]</code>) و <code dir="ltr">oneOf</code> با <code dir="ltr">anyOf</code> جایگزین شود (<a href="/strict-json-schema-converter/">مبدل آنلاین AST</a>).</li>
+      </ul>
+    </blockquote>
+
+    <h2 id="integration-matrix">۱. ماتریس پیکربندی n8n، Dify و ربات تلگرام</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>پلتفرم / محیط اجرا</th>
+            <th>نوع اتصال (Provider)</th>
+            <th>Base URL دقیق</th>
+            <th>مدل‌های پیشنهادی چت و RAG (گروه <code dir="ltr">auto</code>)</th>
+            <th>تولید تصویر 4K (گروه <code dir="ltr">media</code>)</th>
+            <th>Timeout پیشنهادی</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>n8n (نسخه Self-Hosted / Cloud)</strong></td>
+            <td>Credential نوع <em>OpenAI API</em></td>
+            <td><code dir="ltr">https://byesu.com/v1</code></td>
+            <td><code dir="ltr">claude-sonnet-5-5</code>، <code dir="ltr">gpt-6.1-sol</code>، <code dir="ltr">deepseek-v4.1-flash</code></td>
+            <td>نود <em>HTTP Request</em> به <code dir="ltr">POST /v1/images/generations</code></td>
+            <td><code dir="ltr">45000 ms</code> چت · <code dir="ltr">120000 ms</code> استدلالی</td>
+          </tr>
+          <tr>
+            <td><strong>Dify (نسخه ۱.x / Docker)</strong></td>
+            <td>پلاگین <em>OpenAI-API-compatible</em></td>
+            <td><code dir="ltr">https://byesu.com/v1</code></td>
+            <td><code dir="ltr">claude-opus-5-5</code>، <code dir="ltr">gemini-4-neon</code> (زمینه <code dir="ltr">1M</code> برای اسناد حجیم)</td>
+            <td>تعریف به‌عنوان Custom Tool از طریق OpenAPI JSON</td>
+            <td><code dir="ltr">90–120 s</code> در متغیرهای محیطی</td>
+          </tr>
+          <tr>
+            <td><strong>ربات تلگرام Python (<code dir="ltr">aiogram</code> / <code dir="ltr">python-telegram-bot</code>)</strong></td>
+            <td>کلاینت <code dir="ltr">AsyncOpenAI</code></td>
+            <td><code dir="ltr">https://byesu.com/v1</code></td>
+            <td>استریم زنده + کش پرامپت <code dir="ltr">0.1x</code> برای دستورالعمل ثابت ربات</td>
+            <td>کلاینت دوم با متغیر <code dir="ltr">BYESU_MEDIA_KEY</code></td>
+            <td><code dir="ltr">timeout=90.0</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="strict-schema-snippet">۲. نمونه درخواست استاندارد Structured Outputs برای نود HTTP Request در n8n</h2>
+    <p>
+      نمونه زیر پیام فارسی کاربر در تلگرام یا فرم پشتیبانی را بدون خطای <code dir="ltr">400 invalid_json_schema</code> به JSON کاملاً تایپ‌شده تبدیل می‌کند (توجه کنید که فیلد اختیاری <code dir="ltr">discount_code</code> هم در آرایه <code dir="ltr">required</code> حضور دارد و با <code dir="ltr">["string", "null"]</code> تعریف شده است):
+    </p>
+<pre dir="ltr"><code dir="ltr">curl https://byesu.com/v1/chat/completions \
+  -H "Authorization: Bearer sk-YOUR_AUTO_GROUP_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "gpt-6.1-sol",
+    "max_completion_tokens": 1024,
+    "messages": [
+      {"role": "system", "content": "اطلاعات سفارش مشتری را دقیق استخراج کن."},
+      {"role": "user", "content": "سلام، ۳ عدد اشتراک سالانه پلن Pro می‌خواستم، کد تخفیف ندارم."}
+    ],
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "order_ticket",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "quantity": {"type": "integer"},
+            "plan_tier": {"type": "string", "enum": ["Basic", "Pro", "Enterprise"]},
+            "billing_cycle": {"type": "string", "enum": ["monthly", "annual"]},
+            "discount_code": {"type": ["string", "null"]}
+          },
+          "required": ["quantity", "plan_tier", "billing_cycle", "discount_code"],
+          "additionalProperties": false
+        }
+      }
+    }
+  }'</code></pre>
+
+    <h2 id="python-bot-4k">۳. کد آماده پایتون برای ربات تلگرام: پاسخ متنی با Failover خودکار + تولید تصویر 4K</h2>
+<pre dir="ltr"><code dir="ltr">import os
+from openai import AsyncOpenAI
+
+BASE_URL = "https://byesu.com/v1"
+chat_client = AsyncOpenAI(base_url=BASE_URL, api_key=os.environ["BYESU_AUTO_KEY"], timeout=60.0)
+media_client = AsyncOpenAI(base_url=BASE_URL, api_key=os.environ["BYESU_MEDIA_KEY"], timeout=90.0)
+
+async def answer_with_failover(system_rules: str, user_message: str) -&gt; str:
+    # Primary: claude-sonnet-5-5 (1.82s TTFT p50) -> Fallback: deepseek-v4.1-flash (204.8 tok/s)
+    for model_name in ("claude-sonnet-5-5", "deepseek-v4.1-flash"):
+        try:
+            res = await chat_client.chat.completions.create(
+                model=model_name,
+                messages=[
+                    {"role": "system", "content": system_rules},
+                    {"role": "user", "content": user_message},
+                ],
+                max_completion_tokens=1024,
+            )
+            return res.choices[0].message.content or ""
+        except Exception as exc:
+            last_exc = exc
+    raise RuntimeError(f"All upstream models failed: {last_exc}")
+
+async def create_poster_4k(prompt_en: str) -&gt; str:
+    # Flat-rate $0.007/image on gemini-3.1-flash-image-ultra or $0.009 on gpt-image-2.6 (requires media group token)
+    img = await media_client.images.generate(
+        model="gemini-3.1-flash-image-ultra",
+        prompt=prompt_en,
+        size="1024x1024",
+    )
+    return img.data[0].url</code></pre>
+
+    <h2 id="deprecation-audit">۴. اسکن خودکار فایل‌های JSON ورک‌فلو برای شناسه‌های متوقف‌شده دسامبر ۲۰۲۶</h2>
+    <p>
+      اگر در خروجی‌های قدیمی n8n یا Dify هنوز مدل‌های <code dir="ltr">gpt-5</code>، <code dir="ltr">o3</code> (متوقف‌شده در ۱۱ دسامبر ۲۰۲۶) یا <code dir="ltr">gemini-4-argon</code> (تغییر مسیر خودکار در ۱۵ دسامبر ۲۰۲۶ به مدل کندتر <code dir="ltr">gemini-4-carbon</code>) وجود دارد، پوشه پروژه خود را با اسکنر بدون وابستگی مخزن <a href="https://github.com/amdmsz/byesu-mcp" dir="ltr">amdmsz/byesu-mcp</a> بررسی کنید:
+    </p>
+<pre dir="ltr"><code dir="ltr">curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - ./workflows</code></pre>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>نگه‌داری‌شده توسط تیم مهندسی زیرساخت byesu (<a href="https://byesu.com/fa" dir="ltr">https://byesu.com/fa</a> &middot; بنچمارک ۵۵ مدل: <a href="https://byesu.com/benchmarks/fa" dir="ltr">https://byesu.com/benchmarks/fa</a> &middot; مبدل اسکیما: <a href="/strict-json-schema-converter/" dir="ltr">strict-json-schema-converter</a>).</p>
+      <p><a href="/fa/">&rarr; بازگشت به مرکز فارسی</a> &middot; <a href="/fa/llm-api-usdt-tether-guide/">راهنمای شارژ تتر</a> &middot; <a href="/fa/claude-code-cursor-persian-setup/">تنظیم Claude Code و Cursor</a> &middot; <a href="/fa/llm-api-gateway-comparison-fa/">مقایسه معماری درگاه‌ها</a> &middot; <a href="https://github.com/amdmsz/llm-latency" dir="ltr">amdmsz/llm-latency</a> &middot; <a href="https://github.com/amdmsz/byesu-mcp" dir="ltr">amdmsz/byesu-mcp</a></p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مقایسه معماری درگاه‌های API هوش مصنوعی در ۲۰۲۶: پروتکل بومی Anthropic /v1/messages و OpenAI /v1/responses، کارمزد ۰٪ شارژ، تست فیک‌استریمینگ و بنچمارک عمومی</title>
+  <meta name="description" content="مقایسه مهندسی و بی‌طرفانه ۵ الگوی معماری دسترسی به API هوش مصنوعی در سال ۲۰۲۶ برای تیم‌های فارسی‌زبان: API مستقیم شرکت‌ها، OpenRouter، درگاه‌های بومی‌سازی‌شده منطقه‌ای (مانند AvalAI و GapGPT)، روترهای Self-Hosted (LiteLLM) و Byesu API همراه با اسکریپت ممیزی ۵ مرحله‌ای متن‌باز.">
+  <link rel="canonical" href="https://amdmsz.github.io/fa/llm-api-gateway-comparison-fa/">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/openrouter-alternatives-prompt-caching/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/openrouter-alternatives-russia/">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/llm-api-gateway-comparison-fa/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="مقایسه معماری درگاه‌های API هوش مصنوعی در ۲۰۲۶: /v1/messages، /v1/responses، تست فیک‌استریمینگ و بنچمارک عمومی">
+  <meta property="og:description" content="چارچوب ارزیابی فنی و قابل راستی‌آزمایی درگاه‌های LLM API بر اساس وفاداری پروتکل، کش ۰.۱ برابر، تله‌متری باز CC BY 4.0 و ابزار متن‌باز llm-latency v0.5.0.">
+  <meta property="og:url" content="https://amdmsz.github.io/fa/llm-api-gateway-comparison-fa/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "مقایسه معماری درگاه‌های API هوش مصنوعی در ۲۰۲۶: پروتکل بومی Anthropic /v1/messages و OpenAI /v1/responses، کارمزد ۰٪ شارژ، تست فیک‌استریمینگ و بنچمارک عمومی",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "fa",
+        "url": "https://amdmsz.github.io/fa/llm-api-gateway-comparison-fa/",
+        "proficiencyLevel": "Expert",
+        "description": "ارزیابی معماری ۵ دسته درگاه LLM API بر پایه معیارهای قابل راستی‌آزمایی سیمی: عبور بدون دستکاری امضای thinking.signature در /v1/messages، اندپوینت /v1/responses، شمارنده کش ۰.۱ برابر، دیتاست عمومی CC BY 4.0 و تست فیک‌استریمینگ SSE.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".lead", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "fa",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "چگونه می‌توان هر درگاه API هوش مصنوعی را از نظر فیک‌استریمینگ (بافر شدن SSE) و صحت پروتکل آزمایش کرد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "با اجرای ابزار متن‌باز amdmsz/llm-latency v0.5.0 (تحت مجوز MIT و بدون وابستگی خارجی) روی اندپوینت مورد نظر، فواصل زمانی بین قطعات SSE با دقت perf_counter اندازه‌گیری می‌شود. اگر بیش از ۸۰٪ قطعات در پنجره زیر ۵ میلی‌ثانیه پس از مکث طولانی اولیه تخلیه شوند (burst_ratio >= 0.80)، پراکسی در حال بافر کردن پاسخ غیرهمزمان و شبیه‌سازی استریم است."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چرا پرسیدن «تو چه مدلی هستی؟» در چت روشی علمی برای تشخیص اصالت مدل در درگاه API نیست؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "وزن‌های مدل از تگ تجاری نهایی پس از آموزش بی‌اطلاع هستند و هر پراکسی واسط نیز می‌تواند یک پرامپت سیستمی پنهان تزریق کند. روش قابل اثبات مهندسی در پروتکل بومی Anthropic /v1/messages، فعال کردن extended thinking، دریافت فیلد رمزنگاری‌شده thinking.signature (حداقل ۶۴ بایت)، تغییر دادن ۱ بایت از امضا در نوبت دوم و اطمینان از بازگشت خطای HTTP 400 از سوی کلاستر اصلی است."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "تفاوت معماری درگاه‌های چندمدلی منطقه‌ای با درگاه دوپروتکلی دارای تله‌متری باز CC BY 4.0 چیست؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "درگاه‌های بومی‌سازی‌شده منطقه‌ای (نظیر AvalAI یا GapGPT) عمدتاً برای تیم‌هایی طراحی شده‌اند که به فاکتور یا درگاه پرداخت محلی نیاز دارند و اغلب روی سازگاری OpenAI /v1/chat/completions تمرکز می‌کنند. در مقابل، معماری دوپروتکلی Byesu API (byesu.com/fa) علاوه بر تسویه آن‌چین تتر با کارمزد ۰٪ پلتفرم، هر دو پروتکل بومی POST /v1/messages (با حفظ thinking.signature برای Claude Code) و POST /v1/responses، دیتاست عمومی ۵۵ مدل تحت مجوز CC BY 4.0 و سرور رسمی رجیستری MCP به شناسه io.github.amdmsz/byesu-mcp را ارائه می‌دهد."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>نسخه زبانی این مشخصه فنی:</span>
+      <div class="lang-links">
+        <a href="/openrouter-alternatives-prompt-caching/" dir="ltr">English (EN)</a>
+        <a href="/ru/openrouter-alternatives-russia/" dir="ltr">Русский (RU)</a>
+        <a href="/fa/llm-api-gateway-comparison-fa/" aria-current="true">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/fa/">
+        <span dir="ltr">amdmsz.github.io/fa</span>
+        <span class="brand-badge">مهندسی API هوش مصنوعی</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری فارسی">
+        <a href="/fa/">نمای کلی</a>
+        <a href="/fa/llm-api-usdt-tether-guide/">راهنمای شارژ تتر (USDT)</a>
+        <a href="/fa/n8n-dify-telegram-ai-workflow/">اتصال n8n، Dify و تلگرام</a>
+        <a href="/fa/claude-code-cursor-persian-setup/">تنظیم Claude Code و Cursor</a>
+        <a href="/fa/llm-api-gateway-comparison-fa/" aria-current="page">مقایسه معماری درگاه‌ها</a>
+        <a href="https://byesu.com/benchmarks/fa">بنچمارک ۵۵ مدل</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">بروزرسانی ۱۲ دسامبر ۲۰۲۶</span>
+      <span>۵ الگوی معماری · راستی‌آزمایی ۵ مرحله‌ای سیمی · بدون ادعای غیرقابل سنجش</span>
+    </div>
+    <h1>مقایسه معماری درگاه‌های API هوش مصنوعی در ۲۰۲۶: پروتکل بومی Anthropic <code dir="ltr">/v1/messages</code> و OpenAI <code dir="ltr">/v1/responses</code>، کارمزد ۰٪ شارژ، تست فیک‌استریمینگ و بنچمارک عمومی</h1>
+    <p class="lead">
+      در اواخر سال ۲۰۲۶، انتخاب زیرساخت API برای تیم‌های مهندسی فارسی‌زبان صرفاً به «تعداد مدل‌های فهرست‌شده در سایت» محدود نمی‌شود. پایداری ایجنت‌های چندمرحله‌ای مانند Claude Code، Codex CLI، Cursor و LangGraph مستقیماً به <strong>عبور بدون ترجمه پروتکل‌های بومی</strong>، <strong>حفظ کش <code dir="ltr">0.1x</code> در سطح نشست</strong>، <strong>شفافیت کارمزد شارژ</strong> و <strong>قابلیت ممیزی مستقل در سطح شبکه</strong> بستگی دارد.
+    </p>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>نکات کلیدی فنی — بروزرسانی ۱۲ دسامبر ۲۰۲۶</span>
+        <span class="pill" dir="ltr">5 Architectures · 5 Wire Probes</span>
+      </div>
+      <ul>
+        <li><strong>معیار اول — پروتکل‌های بومی دوگانه بدون ترجمه مخرب:</strong> ترجمه درخواست‌های <code dir="ltr">POST /v1/messages</code> یا <code dir="ltr">POST /v1/responses</code> به فرمت قدیمی <code dir="ltr">/v1/chat/completions</code> فیلدهای حیاتی مانند امضای رمزنگاری <code dir="ltr">thinking.signature</code> (حداقل <code dir="ltr">64</code> بایت)، شمارش دقیق توکن <code dir="ltr">/v1/messages/count_tokens</code> و حالت <code dir="ltr">reasoning.mode="pro"</code> در <code dir="ltr">gpt-6.2-sol</code> را از بین می‌برد.</li>
+        <li><strong>معیار دوم — کارمزد شارژ پلتفرم (<code dir="ltr">0%</code> در برابر <code dir="ltr">5.5%–8%</code>):</strong> OpenRouter در پلن Standard کارمزد <strong dir="ltr"><code dir="ltr">5.5%</code></strong> (حداقل <code dir="ltr">$0.80</code>) و در پلن Business کارمزد <strong dir="ltr"><code dir="ltr">8.0%</code></strong> دریافت می‌کند؛ در حالی که روترهای متن‌باز و <strong>Byesu API (<a href="https://byesu.com/fa" dir="ltr">byesu.com/fa</a>)</strong> کارمزد <strong dir="ltr"><code dir="ltr">0%</code></strong> شارژ از حداقل <strong dir="ltr"><code dir="ltr">$1.00</code></strong> تتر اعمال می‌کنند.</li>
+        <li><strong>معیار سوم — تشخیص علمی فیک‌استریمینگ (<code dir="ltr">burst_ratio &gt;= 0.80</code>):</strong> پراکسی‌هایی که پاسخ کامل را بافر کرده و یکجا ارسال می‌کنند باعث قفل شدن رابط IDE و خطای Timeout ۳۰ ثانیه‌ای می‌شوند؛ ابزار متن‌باز <a href="https://github.com/amdmsz/llm-latency" dir="ltr"><code dir="ltr">amdmsz/llm-latency v0.5.0</code></a> فاصله بین قطعات استریم (<code dir="ltr">14–60 ms</code> طبیعی در برابر <code dir="ltr">&lt; 5 ms</code> بافرشده) را اندازه‌گیری می‌کند.</li>
+        <li><strong>معیار چهارم — تله‌متری باز CC BY 4.0 و رجیستری رسمی MCP:</strong> انتشار هفتگی داده‌های واقعی <code dir="ltr">TTFT p50/p95</code> برای <code dir="ltr">55</code> مدل (حداقل <code dir="ltr">500</code> درخواست در هر مدل، مانند <code dir="ltr">1.86 s</code> p50 برای <code dir="ltr">claude-opus-5-5</code> در <a href="https://byesu.com/benchmarks/fa" dir="ltr">byesu.com/benchmarks/fa</a>) و ثبت رسمی بسته <code dir="ltr">io.github.amdmsz/byesu-mcp v0.6.1</code> (<code dir="ltr">15</code> ابزار خواندنی) امکان اعتبارسنجی مستمر را فراهم می‌کند.</li>
+      </ul>
+    </blockquote>
+
+    <h2 id="architecture-comparison">۱. ماتریس مقایسه ۵ الگوی معماری دسترسی به LLM API (فقط ویژگی‌های قابل راستی‌آزمایی فنی)</h2>
+    <p>
+      جدول زیر بدون حدس و گمان درباره تعرفه‌های متغیر روزانه سرویس‌های دیگر، صرفاً قابلیت‌های معماری، پروتکلی و ابزارهای ممیزی عمومی را در ۵ الگوی رایج مقایسه می‌کند (برای هر سرویسی که استفاده می‌کنید، اسکریپت بخش ۲ را مستقیماً روی اندپوینت همان سرویس اجرا کنید):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>بعد معماری و پروتکلی</th>
+            <th>۱. API مستقیم شرکت‌ها (Anthropic / OpenAI / Google)</th>
+            <th>۲. تجمیع‌کننده بین‌المللی (OpenRouter)</th>
+            <th>۳. درگاه‌های چندمدلی با پنل فارسی (مانند AvalAI / GapGPT)</th>
+            <th>۴. روترهای سازمانی Self-Hosted (<code dir="ltr">LiteLLM</code> / <code dir="ltr">New-API</code>)</th>
+            <th>۵. درگاه دوپروتکلی Byesu API (<code dir="ltr">byesu.com/fa</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>پروتکل بومی Anthropic <code dir="ltr">/v1/messages</code> + <code dir="ltr">count_tokens</code></strong></td>
+            <td>فقط برای مدل‌های کلود در کنسول Anthropic</td>
+            <td>مسیر <code dir="ltr">/api/v1/messages</code> فعال است</td>
+            <td>بسته به پیاده‌سازی هر سرویس (پیش از اتصال Claude Code با تست <code dir="ltr">--verify-signature</code> بررسی شود)</td>
+            <td>پشتیبانی کامل در صورت اتصال به آپ‌استریم بومی Anthropic</td>
+            <td><strong>بومی در ریشه <code dir="ltr">https://byesu.com</code></strong> با حفظ کامل <code dir="ltr">thinking.signature</code></td>
+          </tr>
+          <tr>
+            <td><strong>پروتکل بومی OpenAI <code dir="ltr">/v1/responses</code> (مورد نیاز Codex CLI)</strong></td>
+            <td>فقط برای مدل‌های OpenAI</td>
+            <td>پشتیبانی از مسیریابی Responses</td>
+            <td>تمرکز اصلی مستندات عموماً روی <code dir="ltr">/v1/chat/completions</code> است (با <code dir="ltr">--api responses</code> تست شود)</td>
+            <td>پشتیبانی در نسخه‌های جدید روی کلید اصلی OpenAI</td>
+            <td><strong>بومی در <code dir="ltr">https://byesu.com/v1</code></strong> (شامل <code dir="ltr">gpt-6.2-sol</code> در حالت استدلالی)</td>
+          </tr>
+          <tr>
+            <td><strong>روش تسویه و کارمزد پلتفرم</strong></td>
+            <td>کارت بانکی بین‌المللی · کارمزد <code dir="ltr">0%</code> (انقضای اعتبار ۱۲ ماهه)</td>
+            <td>کارت بین‌المللی و کریپتو · <strong>کارمزد <code dir="ltr">5.5%</code> تا <code dir="ltr">8%</code></strong> در زمان شارژ</td>
+            <td>درگاه پرداخت ریالی و پنل کاربری بومی</td>
+            <td>نرم‌افزار متن‌باز رایگان (نیازمند سرور، دیتابیس و تأمین آپ‌استریم)</td>
+            <td><strong>تتر آن‌چین (<code dir="ltr">TON</code> / <code dir="ltr">Arbitrum</code> / <code dir="ltr">TRC-20</code>) از <code dir="ltr">$1</code> با کارمزد <code dir="ltr">0%</code> پلتفرم</strong></td>
+          </tr>
+          <tr>
+            <td><strong>مدل قیمت‌گذاری کش پرامپت (<code dir="ltr">0.1x</code>)</strong></td>
+            <td>قواعد متفاوت در هر شرکت سازنده</td>
+            <td>وابسته به Sub-provider انتخاب‌شده در هر درخواست</td>
+            <td>وابسته به جدول تعرفه داخلی هر پلتفرم (با شمارنده <code dir="ltr">cached_tokens</code> در پاسخ بررسی شود)</td>
+            <td>بدون کارمزد اضافی؛ تابع حساب آپ‌استریم متصل‌شده</td>
+            <td><strong>فرمول یکپارچه نسبی:</strong> <code dir="ltr">1x</code> ورودی · <code dir="ltr">5x</code> خروجی · <strong dir="ltr"><code dir="ltr">0.1x</code> خواندن کش</strong> · <code dir="ltr">0.5x</code> Batch</td>
+          </tr>
+          <tr>
+            <td><strong>دیتاست عمومی ترافیک واقعی (JSON / CSV)</strong></td>
+            <td>فقط صفحه وضعیت باینری (Up/Down)</td>
+            <td>نمودارهای وب در صفحه هر مدل</td>
+            <td>داشبورد وضعیت سرویس (خروجی خام هفتگی CC BY 4.0 منتشر نمی‌شود)</td>
+            <td>مانیتورینگ خصوصی داخلی (Prometheus / Grafana)</td>
+            <td>دیتاست هفتگی <strong>۵۵ مدل</strong> تحت مجوز <strong>CC BY 4.0</strong> (<a href="https://byesu.com/benchmarks/fa" dir="ltr">benchmarks/fa</a> + فایل <code dir="ltr">latest.json</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>ابزار رسمی در رجیستری MCP</strong></td>
+            <td>ندارد</td>
+            <td>ندارد (کامیونیتی)</td>
+            <td>ندارد</td>
+            <td>پشتیبانی از پروکسی MCP در سطح سرور داخلی</td>
+            <td>ثبت‌شده در رجیستری رسمی: <strong dir="ltr"><code dir="ltr">io.github.amdmsz/byesu-mcp v0.6.1</code></strong> (<code dir="ltr">15</code> ابزار + GitHub Action)</td>
+          </tr>
+          <tr>
+            <td><strong>بهترین سناریوی استفاده مهندسی</strong></td>
+            <td>قرارداد حقوقی مستقیم سازمانی (Enterprise BAA)</td>
+            <td>تست مدل‌های متن‌باز دنباله‌دار (۶۰۰+ مدل)</td>
+            <td>تیم‌هایی که الزام حسابداری به پرداخت ریالی داخلی دارند</td>
+            <td>مدیریت کلید داخلی پرسنل و سهمیه‌بندی دپارتمان‌ها در VPC</td>
+            <td><strong>Claude Code، Codex CLI، Cursor، اتوماسیون n8n و آپ‌استریم مستقیم <code dir="ltr">LiteLLM</code></strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="five-probes">۲. پروتکل ۵ تست اصالت سیمی: خودتان هر درگاهی را در ۶۰ ثانیه ممیزی کنید</h2>
+    <p>
+      به‌جای تکیه بر تبلیغات هر سرویس‌دهنده، ابزار متن‌باز <a href="https://github.com/amdmsz/llm-latency" dir="ltr"><code dir="ltr">amdmsz/llm-latency v0.5.0</code></a> پنج آزمون قطعی زیر را با کتابخانه استاندارد Python 3 روی هر آدرس دلخواه اجرا کرده و کارت امتیازی Markdown تولید می‌کند:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>شماره تست</th>
+            <th>فلگ CLI</th>
+            <th>مکانیزم بررسی روی سیم (Wire Criterion)</th>
+            <th>چه خطایی را افشا می‌کند؟</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>۱. تأخیر و حسابداری توکن</strong></td>
+            <td><code dir="ltr">-n 20 --compare-baseline</code></td>
+            <td>اندازه‌گیری <code dir="ltr">TTFT p50/p95</code> با <code dir="ltr">time.perf_counter()</code> و کنترل فیلد <code dir="ltr">usage</code></td>
+            <td>نوسان شدید دنباله تأخیر (<code dir="ltr">p95</code>) و حذف متادیتای مصرف توکن.</td>
+          </tr>
+          <tr>
+            <td><strong>۲. تشخیص فیک‌استریمینگ SSE</strong></td>
+            <td><code dir="ltr">--detect-fake-stream</code></td>
+            <td>بررسی فاصله بین چانک‌ها (<code dir="ltr">Δt_i</code>)؛ هشدار در صورت <code dir="ltr">TTFT &gt;= 0.80s</code> و <code dir="ltr">burst_ratio &gt;= 0.80</code> زیر <code dir="ltr">5ms</code></td>
+            <td>پراکسی‌های سنکرون که پاسخ کامل را بافر کرده و در یک لحظه به‌شکل استریم جعلی خالی می‌کنند.</td>
+          </tr>
+          <tr>
+            <td><strong>۳. صحت کش پرامپت <code dir="ltr">0.1x</code></strong></td>
+            <td><code dir="ltr">--verify-cache</code></td>
+            <td>ارسال ۲ نوبت پیاپی با پیشوند <code dir="ltr">~2,400</code> توکن و بررسی <code dir="ltr">cache_read_input_tokens &gt; 0</code></td>
+            <td>درگاه‌هایی که تگ <code dir="ltr">cache_control</code> را دور می‌ریزند و تمام نوبت‌ها را با نرخ کامل <code dir="ltr">1.0x</code> محاسبه می‌کنند.</td>
+          </tr>
+          <tr>
+            <td><strong>۴. گرامر Strict JSON Schema</strong></td>
+            <td><code dir="ltr">--verify-schema</code></td>
+            <td>ارسال اسکیمای تودرتوی <code dir="ltr">strict: true</code> و اعتبارسنجی ساختار خروجی</td>
+            <td>تبدیل‌گرهای ناقصی که پارامتر <code dir="ltr">response_format</code> را نادیده می‌گیرند.</td>
+          </tr>
+          <tr>
+            <td><strong>۵. دستکاری امضای <code dir="ltr">thinking.signature</code></strong></td>
+            <td><code dir="ltr">--verify-signature</code></td>
+            <td>تغییر ۱ بایت از امضای نوبت اول در نوبت دوم <code dir="ltr">/v1/messages</code> و انتظار دریافت <strong dir="ltr"><code dir="ltr">HTTP 400</code></strong></td>
+            <td>پراکسی‌های ترجمه‌گر که بلوک استدلال را حذف کرده و به‌اشتباه کد <code dir="ltr">HTTP 200</code> برمی‌گردانند.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+<pre dir="ltr"><code dir="ltr">export LLM_API_KEY="sk-YOUR_GATEWAY_KEY"
+
+# Run all 5 wire probes against ANY candidate gateway supporting Anthropic /v1/messages
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic --base-url https://byesu.com \
+  --model claude-opus-5-5 -n 15 --full-audit --compare-baseline --markdown
+
+# Or test any OpenAI-compatible gateway endpoint (/v1/chat/completions) for fake SSE buffering
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api openai --base-url https://YOUR_CANDIDATE_GATEWAY/v1 \
+  --model gpt-6.2-sol -n 15 --detect-fake-stream --verify-schema --markdown</code></pre>
+
+    <h2 id="hybrid-topology">۳. الگوی ترکیبی سازمانی: روتر داخلی <code dir="ltr">LiteLLM</code> + آپ‌استریم دوپروتکلی</h2>
+    <p>
+      بسیاری از تیم‌های نرم‌افزاری برای مدیریت کلیدهای داخلی توسعه‌دهندگان، سقف بودجه هر سرویس و ثبت لاگ در سرور خودشان از <code dir="ltr">LiteLLM</code> یا <code dir="ltr">New-API</code> استفاده می‌کنند و <a href="https://byesu.com/fa" dir="ltr">byesu.com</a> را به‌عنوان دو کانال آپ‌استریم مجزا (<code dir="ltr">anthropic/*</code> روی ریشه <code dir="ltr">https://byesu.com</code> و <code dir="ltr">openai/*</code> روی <code dir="ltr">https://byesu.com/v1</code>) متصل می‌کنند. با ابزار <code dir="ltr">generate_upstream_peering_config</code> در بسته <a href="https://github.com/amdmsz/byesu-mcp" dir="ltr"><code dir="ltr">amdmsz/byesu-mcp v0.6.1</code></a> می‌توانید فایل پیکربندی آماده را تولید کنید.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>نگه‌داری‌شده توسط تیم مهندسی زیرساخت byesu (<a href="https://byesu.com/fa" dir="ltr">https://byesu.com/fa</a> &middot; بنچمارک ۵۵ مدل: <a href="https://byesu.com/benchmarks/fa" dir="ltr">https://byesu.com/benchmarks/fa</a> &middot; ابزار تست ۵ مرحله‌ای: <a href="https://github.com/amdmsz/llm-latency" dir="ltr">amdmsz/llm-latency</a>).</p>
+      <p><a href="/fa/">&rarr; بازگشت به مرکز فارسی</a> &middot; <a href="/fa/llm-api-usdt-tether-guide/">راهنمای شارژ تتر</a> &middot; <a href="/fa/n8n-dify-telegram-ai-workflow/">اتصال n8n و تلگرام</a> &middot; <a href="/fa/claude-code-cursor-persian-setup/">تنظیم Claude Code و Cursor</a></p>
+    </div>
+  </footer>
+</body>
+</html>

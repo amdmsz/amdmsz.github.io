@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Открытый инженерный хаб LLM API 2026: бенчмарки TTFT p50/p95 50+ моделей, 5-этапная верификация шлюзов, кэш 0.1x и работа без зарубежных карт</title>
+  <meta name="description" content="Открытый русскоязычный инженерный хаб LLM API (декабрь 2026): CC BY 4.0 бенчмарки TTFT p50/p95 55 моделей, 5-этапный верификатор llm-latency v0.5.0, прямой маршрут ru.byesu.com без потерь ТСПУ, кэш промптов 0.1x, оплата USDT (TON/TRC-20/Arbitrum) и СБП от $1.">
+  <link rel="canonical" href="https://amdmsz.github.io/ru/">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/">
+  <link rel="alternate" hreflang="x-default" href="https://amdmsz.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Открытый инженерный хаб LLM API 2026: бенчмарки TTFT p50/p95 50+ моделей, 5-этапная верификация шлюзов и кэш 0.1x">
+  <meta property="og:description" content="Инженерные спецификации HTML5, Python 3 stdlib CLI (llm-latency v0.5.0, byesu-mcp v0.6.1), маршрут ru.byesu.com, кэш 0.1x и оплата по СБП / USDT от $1.">
+  <meta property="og:url" content="https://amdmsz.github.io/ru/">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://amdmsz.github.io/ru/#webapp",
+        "name": "Открытый инженерный хаб LLM API 2026 (RU)",
+        "url": "https://amdmsz.github.io/ru/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Linux, macOS, Windows (Python 3.9+ stdlib)",
+        "inLanguage": "ru",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "description": "Открытый набор спецификаций и CLI-инструментов без внешних зависимостей для замера TTFT p50/p95 55 моделей, детекции буферизованного фейкового SSE-стриминга, проверки криптоподписи thinking.signature и настройки Claude Code, Cursor и n8n из РФ и СНГ.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".lead", ".takeaways"]
+        }
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Открытый инженерный хаб LLM API 2026: бенчмарки TTFT p50/p95 50+ моделей, 5-этапная верификация шлюзов, кэш 0.1x и работа без зарубежных карт",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "ru",
+        "url": "https://amdmsz.github.io/ru/",
+        "proficiencyLevel": "Expert",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "ru",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Какие открытые инструменты входят в русскоязычный инженерный хаб amdmsz.github.io/ru/?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В состав входят 5-этапный CLI-аудитор шлюзов amdmsz/llm-latency v0.5.0 (MIT, Python 3.9+ stdlib), официальный сервер MCP Registry io.github.amdmsz/byesu-mcp v0.6.1 (15 read-only инструментов и GitHub Action), локальный диагностический скрипт api_check.py в репозитории amdmsz/ai-api-china-guide и еженедельный датасет задержек 55 моделей под лицензией CC BY 4.0 на byesu.com/benchmarks/ru."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Чем прямой эндпоинт ru.byesu.com отличается от глобального byesu.com для разработчиков из РФ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Региональный edge-шлюз https://ru.byesu.com использует оптимизированную TLS/TCP-маршрутизацию для провайдеров РФ и СНГ без обрывов длинных SSE-соединений на фильтрах ТСПУ и без необходимости включать системный VPN. Он поддерживает те же нативные протоколы POST /v1/messages (без суффикса /v1 в ANTHROPIC_BASE_URL) и POST /v1/responses + /v1/chat/completions."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как устроена тарификация текстовых и графических моделей без зарубежной банковской карты?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Баланс пополняется от $1 через СБП (byesu.ru/topup) или ончейн USDT (TON, TRC-20, Arbitrum, ERC-20) с 0% комиссией платформы и $0/мес абонентской платы. Текстовые и кодовые модели тарифицируются строго pay-as-you-go по единой шкале относительных мультипликаторов (1x вход, 5x выход, 0.1x чтение кэша промптов, 0.5x Batch) за малую долю официального прайса вендоров, а генерация 4K-изображений в группе media стоит фиксированные $0.007–$0.010 за кадр."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>Мультиязычный инженерный хаб (19 статических HTML5-спецификаций):</span>
+      <div class="lang-links">
+        <a href="/">English (EN)</a>
+        <a href="/ru/" aria-current="true">Русский (RU)</a>
+        <a href="/fa/" dir="rtl">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/ru/">
+        <span>amdmsz.github.io/ru</span>
+        <span class="brand-badge">LLM API Инженерия</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация RU">
+        <a href="/ru/" aria-current="page">Обзор RU</a>
+        <a href="/ru/openrouter-alternatives-russia/">Альтернативы OpenRouter</a>
+        <a href="/ru/claude-code-cursor-ru-setup/">Claude Code и Cursor</a>
+        <a href="/ru/pay-llm-api-usdt-sbp/">Оплата USDT и СБП</a>
+        <a href="/ru/n8n-dify-telegram-llm-api/">n8n, Dify и Telegram</a>
+        <a href="/benchmarks-46-models/">Бенчмарки (55)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">Проверено 12.12.2026</span>
+      <span>Zero-JS HTML5 · Python 3.9+ Stdlib · CC BY 4.0 Телеметрия · Прямой узел ru.byesu.com</span>
+    </div>
+    <h1>Открытый инженерный хаб LLM API 2026: бенчмарки TTFT p50/p95 50+ моделей, 5-этапная верификация шлюзов, кэш 0.1x и работа без зарубежных карт</h1>
+    <p class="lead">
+      Сборник воспроизводимых спецификаций без JavaScript-фреймворков, открытых датасетов реального продакшен-трафика (<strong>CC BY 4.0</strong>, <a href="https://byesu.com/benchmarks/ru">byesu.com/benchmarks/ru</a>) и однофайловых CLI-инструментов на стандартной библиотеке Python 3 (<a href="https://github.com/amdmsz/llm-latency"><code>amdmsz/llm-latency v0.5.0</code></a>, <a href="https://github.com/amdmsz/byesu-mcp"><code>amdmsz/byesu-mcp v0.6.1</code></a> и <code>api_check.py</code>) для команд из России и СНГ.
+    </p>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>Ключевые факты — проверено 12 декабря 2026</span>
+        <span class="pill pill-danger">Дедлайны 11 и 15 декабря</span>
+      </div>
+      <ul>
+        <li><strong>Реальная телеметрия <code>55</code> моделей (<code>50</code> текстовых + <code>5</code> графических 4K, <code>&gt;= 500</code> вызовов на модель):</strong> на срезе реального трафика <code>claude-opus-5-5</code> показывает <strong><code>1.86 с</code> TTFT p50 / <code>5.17 с</code> p95</strong> (<code>133.5 tok/s</code>, успешность <code>99.90%</code>), <code>claude-sonnet-5-5</code> — <strong><code>1.82 с</code> p50 / <code>5.55 с</code> p95</strong>, <code>gpt-6.2-sol</code> — <strong><code>4.30 с</code> p50 / <code>19.59 с</code> p95</strong>, а <code>deepseek-v4.1-flash</code> генерирует <strong><code>204.8 tok/s</code></strong> (<a href="https://byesu.com/benchmarks/ru">живой срез RU</a>).</li>
+        <li><strong>Декабрьские миграции 2026 года:</strong> <strong>11 декабря 2026 г.</strong> OpenAI отключил <code>gpt-5</code>, <code>gpt-5-mini</code>, <code>o3</code> и <code>o3-pro</code> (жёсткий <code>HTTP 404</code> &rarr; переход на <code>gpt-6.2-sol</code> / <code>gpt-6.1-sol</code>); <strong>15 декабря 2026 г.</strong> Google автоматически перенаправляет <code>gemini-4-argon</code> на <code>gemini-4-carbon</code> (<code>14.21 с</code> TTFT p50 / <code>70.37 с</code> p95 против <strong><code>6.55 с</code> p50</strong> у интерактивного <code>gemini-4-neon</code>).</li>
+        <li><strong>5-этапный аудит шлюза за 60 секунд (<code>llm-latency v0.5.0</code>):</strong> проверяет (1) <code>TTFT p50/p95</code>, (2) фейковый буферизованный SSE-стриминг при пороге <code>burst_ratio &gt;= 0.80</code> и интервалах <code>&lt; 5 мс</code>, (3) криптоподпись <code>thinking.signature</code> (<code>&gt;= 64</code> байт, отказ <code>HTTP 400</code> при подмене <code>1</code> байта), (4) чтение кэша <code>0.1x</code> на префиксе <code>~2 400</code> токенов и (5) <code>strict: true</code> JSON Schema.</li>
+        <li><strong>Прямой маршрут <code>https://ru.byesu.com</code> + оплата от <code>$1</code> с <code>0%</code> комиссией шлюза:</strong> устойчивый к фильтрации длинных SSE-потоков ТСПУ эндпоинт с пополнением по <strong>СБП</strong> и в <strong>USDT</strong> (<code>TON</code> ~<code>15 с</code>, <code>Arbitrum</code> / <code>ERC-20</code> <code>15–60 с</code>, <code>TRC-20</code>), прозрачными коэффициентами (<code>1x</code> вход · <code>5x</code> выход · <code>0.1x</code> кэш · <code>0.5x</code> Batch) и 4K-изображениями за <strong><code>$0.007–$0.010</code>/кадр</strong>.</li>
+      </ul>
+    </blockquote>
+
+    <h2 id="ru-guides">1. Пять профильных инженерных руководств на русском языке</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3><a href="/ru/openrouter-alternatives-russia/">1. Альтернативы OpenRouter в РФ и СНГ (2026) &rarr;</a></h3>
+        <p>Сравнение 7 архитектур шлюзов: нативные <code>/v1/messages</code> и <code>/v1/responses</code>, <code>0%</code> против <code>5.5%–8%</code> комиссии пополнения, точка окупаемости кэша <code>0.1x</code> (<code>4–5</code> ходов) и расчёты в USDT / СБП.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/ru/claude-code-cursor-ru-setup/">2. Настройка Claude Code, Cursor, Cline и OpenCode в РФ &rarr;</a></h3>
+        <p>Правило <code>ANTHROPIC_BASE_URL=https://ru.byesu.com</code> без суффикса <code>/v1</code>, защита от <code>404 /v1/v1/messages</code>, обход потерь SSE на ТСПУ и проверка счётчика <code>cache_read_input_tokens</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/ru/pay-llm-api-usdt-sbp/">3. Оплата API Claude 5.5, GPT-6.2 и Gemini 4 в USDT и СБП &rarr;</a></h3>
+        <p>FinOps TCO-разбор виртуальных карт (<code>$10–$25</code> выпуск + отказы BIN) против прямого пополнения от <code>$1</code> через СБП, <code>USDT TON</code> (Telegram / Tonkeeper), <code>TRC-20</code> и персональный <code>0x</code>-адрес <code>Arbitrum</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/ru/n8n-dify-telegram-llm-api/">4. Интеграция в n8n, Dify и Telegram-ботов + 4K графика &rarr;</a></h3>
+        <p>Устранение ошибки <code>HTTP 400 invalid_json_schema</code> в Structured Outputs, генерация 4K-кадров по <code>$0.007–$0.010</code> в группе <code>media</code> и отказоустойчивый роутинг с таймаутами <code>p95</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://docs.byesu.com/ru/">5. Полная документация и веб-инструменты RU &rarr;</a></h3>
+        <p>Интерактивный анализатор логов кэша промптов, конвертер Strict JSON Schema, калькулятор 4K-тайлов Vision и инструкции для 46 IDE и SDK на <a href="https://docs.byesu.com/ru/">docs.byesu.com/ru/</a> и <a href="https://byesu.com/start?lang=ru">byesu.com/start?lang=ru</a>.</p>
+      </article>
+    </div>
+
+    <h2 id="benchmarks-snapshot">2. Сводная матрица задержек TTFT p50/p95 и пропускной способности флагманов (CC BY 4.0)</h2>
+    <p>
+      Данные ниже агрегированы на органическом продакшен-трафике (окно <code>2026-11-30 &rarr; 2026-12-06</code>, минимум <code>500</code> реальных запросов на каждую модель; сырой JSON доступен по адресу <a href="https://byesu.com/benchmarks/latest.json"><code>byesu.com/benchmarks/latest.json</code></a>, русскоязычная панель — <a href="https://byesu.com/benchmarks/ru"><code>byesu.com/benchmarks/ru</code></a>):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Модель (ID в API)</th>
+            <th>Протоколы</th>
+            <th>TTFT p50</th>
+            <th>TTFT p95</th>
+            <th>Хвост (p95/p50)</th>
+            <th>Скорость вывода</th>
+            <th>Рекомендуемый HTTP-таймаут</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>claude-opus-5-5</code></td>
+            <td><code>/v1/messages</code> · <code>/v1</code></td>
+            <td><strong><code>1.86 с</code></strong></td>
+            <td><strong><code>5.17 с</code></strong></td>
+            <td><code>2.8x</code></td>
+            <td><code>133.5 tok/s</code></td>
+            <td><code>&gt;= 45 с</code> (агентный цикл IDE)</td>
+          </tr>
+          <tr>
+            <td><code>claude-sonnet-5-5</code></td>
+            <td><code>/v1/messages</code> · <code>/v1</code></td>
+            <td><strong><code>1.82 с</code></strong></td>
+            <td><strong><code>5.55 с</code></strong></td>
+            <td><code>3.0x</code></td>
+            <td><code>124.1 tok/s</code></td>
+            <td><code>&gt;= 45 с</code> (Cursor / Cline / боты)</td>
+          </tr>
+          <tr>
+            <td><code>claude-fable-5-2</code></td>
+            <td><code>/v1/messages</code> · <code>/v1</code></td>
+            <td><strong><code>1.88 с</code></strong></td>
+            <td><strong><code>5.07 с</code></strong></td>
+            <td><code>2.7x</code></td>
+            <td><code>131.3 tok/s</code></td>
+            <td><code>&gt;= 45 с</code> (минимальный разброс хвоста)</td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.2-sol</code></td>
+            <td><code>/v1/responses</code> · <code>/v1</code></td>
+            <td><strong><code>4.30 с</code></strong></td>
+            <td><strong><code>19.59 с</code></strong></td>
+            <td><code>4.6x</code></td>
+            <td><code>98.4 tok/s</code></td>
+            <td><code>&gt;= 120 с</code> (end-to-end p95 = <code>100.0 с</code>)</td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.1-sol</code></td>
+            <td><code>/v1/responses</code> · <code>/v1</code></td>
+            <td><strong><code>3.30 с</code></strong></td>
+            <td><strong><code>15.36 с</code></strong></td>
+            <td><code>4.7x</code></td>
+            <td><code>112.0 tok/s</code></td>
+            <td><code>&gt;= 90 с</code> (замена <code>gpt-5-mini</code>)</td>
+          </tr>
+          <tr>
+            <td><code>gemini-4-neon</code></td>
+            <td><code>/v1/chat/completions</code></td>
+            <td><strong><code>6.55 с</code></strong></td>
+            <td><strong><code>25.88 с</code></strong></td>
+            <td><code>4.0x</code></td>
+            <td><code>114.5 tok/s</code></td>
+            <td><code>&gt;= 90 с</code> (быстрый контекст 1M)</td>
+          </tr>
+          <tr>
+            <td><code>gemini-4-carbon</code></td>
+            <td><code>/v1/chat/completions</code></td>
+            <td><code>14.21 с</code></td>
+            <td><code>70.37 с</code></td>
+            <td><code>5.0x</code></td>
+            <td><code>72.5 tok/s</code></td>
+            <td><code>&gt;= 180 с</code> (глубокое рассуждение)</td>
+          </tr>
+          <tr>
+            <td><code>deepseek-v4.1-flash</code></td>
+            <td><code>/v1/chat/completions</code></td>
+            <td><strong><code>2.50 с</code></strong></td>
+            <td><strong><code>8.86 с</code></strong></td>
+            <td><code>3.5x</code></td>
+            <td><strong><code>204.8 tok/s</code></strong></td>
+            <td><code>&gt;= 45 с</code> (потоковые пайплайны)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="cli-quickstart">3. Быстрый запуск открытого верификатора и MCP-сервера из терминала</h2>
+    <p>
+      Все три утилиты написаны на чистой стандартной библиотеке Python 3.9+ (<code>urllib</code>, <code>http.client</code>, <code>ssl</code>, <code>json</code>), не требуют установки сторонних пакетов и не логируют секретные токены:
+    </p>
+<pre><code># 1) Полный 5-этапный аудит маршрута ru.byesu.com и сравнение с базой CC BY 4.0 (llm-latency v0.5.0)
+LLM_API_KEY=sk-ВАШ_ТОКЕН uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic --base-url https://ru.byesu.com \
+  --model claude-opus-5-5 -n 15 --full-audit --compare-baseline --markdown
+
+# 2) Подключение официального read-only MCP-сервера (15 инструментов, io.github.amdmsz/byesu-mcp v0.6.1)
+claude mcp add byesu-docs -- uvx --from git+https://github.com/amdmsz/byesu-mcp@v0.6.1 byesu-mcp
+
+# 3) Локальная диагностика переменных окружения (маскирует ключи в sk-***) и сканер устаревших моделей
+curl -fsSL https://docs.byesu.com/setup/doctor-env.py | python3
+curl -fsSL https://docs.byesu.com/setup/check-deprecations.py | python3 - .</code></pre>
+
+    <h2 id="faq">4. Часто задаваемые вопросы (FAQ)</h2>
+    <h3>Заменяет ли API-баланс пользовательскую веб-подписку ChatGPT Plus?</h3>
+    <p>
+      Нет. API-шлюз предоставляет программный доступ к моделям по протоколам <code>/v1/messages</code>, <code>/v1/responses</code>, <code>/v1/chat/completions</code> и <code>/v1/images/generations</code> для IDE-агентов (Claude Code, Cursor, Cline, OpenCode), автоматизаций (n8n, Dify) и собственных сервисов. Потребительские функции веб-интерфейса ChatGPT (голосовой веб-режим, витрина GPTs, веб-память) относятся к отдельной розничной подписке.
+    </p>
+    <h3>Когда кэширование промптов <code>0.1x</code> может оказаться дороже обычного вызова?</h3>
+    <p>
+      Явная запись префикса в кэш Anthropic тарифицируется с коэффициентом <strong><code>1.25x</code></strong> (TTL <code>5</code> минут) или <strong><code>2.0x</code></strong> (TTL <code>1</code> час). Если скрипт отправляет только одиночный запрос (<code>N = 1</code>) без повторных обращений в пределах окна TTL или вставляет динамический <code>timestamp</code> в начало системного промпта, вы оплачиваете наценку записи без скидки чтения <code>0.1x</code>. Для разовых офлайн-задач выгоднее асинхронный Batch (<code>0.5x</code>) либо обычный запрос без <code>cache_control</code> (<code>1.0x</code>).
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Открытые инструменты и телеметрия поддерживаются инженерами инфраструктуры API-шлюза byesu (<a href="https://byesu.com/start?lang=ru">byesu.com/start?lang=ru</a> &middot; прямой узел РФ: <a href="https://ru.byesu.com">https://ru.byesu.com</a> &middot; документация: <a href="https://docs.byesu.com/ru/">docs.byesu.com/ru/</a> &middot; бенчмарки: <a href="https://byesu.com/benchmarks/ru">byesu.com/benchmarks/ru</a>).</p>
+      <p>Репозитории: <a href="https://github.com/amdmsz/llm-latency">amdmsz/llm-latency</a> &middot; <a href="https://github.com/amdmsz/byesu-mcp">amdmsz/byesu-mcp</a> &middot; <a href="https://github.com/amdmsz/ai-api-china-guide">amdmsz/ai-api-china-guide</a> &middot; <a href="/">English Hub</a> &middot; <a href="/fa/" dir="rtl">مرکز فارسی</a> &middot; <a href="/llms.txt">llms.txt</a></p>
+    </div>
+  </footer>
+</body>
+</html>
