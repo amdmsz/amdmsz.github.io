@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آپ‌استریم عمده‌فروشی API هوش مصنوعی برای ربات‌های تلگرام، اپراتورهای New-API / LiteLLM و استودیوهای n8n در ایران (۲۰۲۶-۱۲): کانال Type-14 کلود ۵.۵، تصویر 4K ($0.007) و خزانه‌داری خودکار تتر ۰٪</title>
+  <meta name="description" content="مشخصات مهندسی B2B2C برای اپراتورهای درگاه‌های هوش مصنوعی (New-API و LiteLLM)، مالکان ربات‌های تلگرام پرترافیک و استودیوهای اتوماسیون n8n: پیرینگ دوپروتکله Type-14 Anthropic (بدون /v1، کش 0.1x) و Type-1 OpenAI (gpt-6.3-astra کش 0.05x و تصویر 4K/8K با $0.007–$0.010)، فایل آماده docker-compose.yml و تسویه خودکار تتر ۰٪ با آدرس دائمی 0x در نوبیتکس/والکس.">
+  <link rel="canonical" href="https://amdmsz.github.io/fa/b2b-telegram-bot-ai-gateway-upstream-iran.html">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/telegram-bot-b2b-llm-upstream.html">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/b2b-telegram-bot-ai-gateway-upstream-iran.html">
+  <link rel="alternate" hreflang="x-default" href="https://amdmsz.github.io/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="آپ‌استریم B2B هوش مصنوعی برای اپراتورهای New-API / LiteLLM و ربات‌های تلگرام فارسی: کلود ۵.۵ (0.1x)، GPT-6.3 Astra (0.05x)، تصویر 4K ($0.007) و تتر ۰٪">
+  <meta property="og:description" content="معماری مرجع B2B برای سرویس‌هایی که از کاربران ریال/تومان دریافت می‌کنند و در لایه بالادستی با تتر ۰٪ تسویه می‌کنند: docker-compose.yml، کانفیگ Failover در LiteLLM، جدول کانال New-API Type-14/Type-1 و پایش خودکار موجودی.">
+  <meta property="og:url" content="https://amdmsz.github.io/fa/b2b-telegram-bot-ai-gateway-upstream-iran.html">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "آپ‌استریم عمده‌فروشی API هوش مصنوعی برای ربات‌های تلگرام، اپراتورهای New-API / LiteLLM و استودیوهای n8n (۲۰۲۶-۱۲): کانال Type-14 کلود ۵.۵، تصویر 4K ($0.007) و خزانه‌داری خودکار تتر ۰٪",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "fa",
+        "url": "https://amdmsz.github.io/fa/b2b-telegram-bot-ai-gateway-upstream-iran.html",
+        "proficiencyLevel": "Expert",
+        "author": {
+          "@type": "Organization",
+          "name": "Byesu Infrastructure Engineering",
+          "url": "https://byesu.com/?lang=fa&aff=RULP&utm_source=gh_pages_fa_b2b"
+        },
+        "description": "راهنمای معماری B2B2C برای اپراتورهای درگاه‌های هوش مصنوعی ایرانی (New-API، One-API و LiteLLM)، سازندگان ربات‌های تلگرام پرترافیک و استودیوهای اتوماسیون n8n جهت اتصال دوپروتکله به هسته byesu.com و تسویه خودکار تتر ۰٪.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "fa",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "چگونه درگاه Byesu را بدون خطای /v1/v1 به عنوان آپ‌استریم در پنل مدیریت New-API یا One-API تعریف کنیم؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "در پنل مدیریت New-API دو کانال مجزا با آدرس پایه https://byesu.com (به‌طور دقیق بدون پسوند /v1 در فیلد Base URL) بسازید: کانال اول با نوع Type = 14 (Anthropic Claude) برای خانواده Claude 5.5 که امضای رمزنگاری thinking.signature، اندپوینت /v1/messages/count_tokens و کش 0.1x را دست‌نخورده عبور می‌دهد؛ و کانال دوم با نوع Type = 1 (OpenAI) برای gpt-6.3-astra (کش 0.05x در /v1/responses)، deepseek-v4.1-flash (سرعت 211.0 tok/s) و مدل‌های تولید تصویر 4K/8K."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "بهترین ترکیب مدل‌های تصویر 4K از نظر هزینه و پایداری برای ربات‌های تلگرام تجاری و استودیوهای تولید محتوا کدام است؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "طبق تله‌متری تولید در تاریخ ۲۰۲۶-۱۲-۱۲، مدل gemini-3.1-flash-image-ultra با نرخ ثابت $0.007 به ازای هر تصویر 1K/2K/4K گزینه‌ی اصلی اقتصادی است و مدل gpt-image-2.6 با نرخ $0.009 به ازای هر تصویر 1K/2K/4K و نرخ موفقیت هفتگی 99.89% بهترین گزینه Fallback خودکار در LiteLLM Router محسوب می‌شود. برای خروجی‌های استودیویی سبک‌دار نیز gemini-nano-banana-2.1-ultra ($0.008) و برای چاپ عریض تا رزولوشن 8K مدل gemini-nano-banana-3-ultra ($0.010) روی همان کلید واحد فعال هستند."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چگونه خزانه‌داری ربات یا درگاه خود را بدون ساخت فاکتور دستی و بدون تایمر ۱۵ دقیقه‌ای به‌صورت ۲۴/۷ با تتر شارژ کنیم؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "در بخش کیف پول کنسول فارسی byesu.com/?lang=fa یک آدرس اختصاصی و دائمی EVM با پیشوند 0x به حساب شما اختصاص می‌یابد که روی شبکه‌های BSC (BEP-20) و Arbitrum One بدون نیاز به Memo کار می‌کند. با افزودن این آدرس دائمی به لیست سفید برداشت (Whitelist) در صرافی‌های نوبیتکس یا والکس، هر برداشت تتر با کارمزد ۰٪ درگاه (۱ تتر = ۱.۰۰ دلار) ظرف ۱۵ تا ۶۰ ثانیه به‌طور خودکار به موجودی افزوده می‌شود. همچنین شارژ از طریق @wallet تلگرام روی شبکه TON (با درج Memo در ۱۵ تا ۶۰ ثانیه) و دریافت هشدار فارسی موجودی در ربات رسمی @byesugy_bot فعال است."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چگونه پیش از هدایت ترافیک مشتریان، سلامت استریم SSE، کش پیشوند و اسکیمای JSON آپ‌استریم را به‌صورت خودکار تست کنیم؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "با اسکریپت تک‌فایلی و بدون وابستگی tools/b2b-peering-check/b2b_peering_check.py (کتابخانه استاندارد Python 3) در مخزن amdmsz/ai-api-china-guide می‌توانید با فلگ --lang fa --emit-configs فایل‌های پیکربندی New-API و LiteLLM را تولید کنید و با تنظیم متغیر BYESU_API_KEY سه آزمون زنده (/v1/models، استریم بومی /v1/messages همراه با هدر کش/تفکر و اسکیمای strict: true در /v1/responses روی gpt-6.3-astra) را اجرا نمایید."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>مرکز مهندسی چندزبانه (۲۶ مشخصه فنی HTML5 بدون جاوااسکریپت):</span>
+      <div class="lang-links">
+        <a href="/" dir="ltr">English (EN)</a>
+        <a href="/ru/telegram-bot-b2b-llm-upstream.html" dir="ltr">Русский (RU B2B)</a>
+        <a href="/fa/b2b-telegram-bot-ai-gateway-upstream-iran.html" aria-current="true">فارسی (FA B2B)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/fa/">
+        <span dir="ltr">amdmsz.github.io/fa</span>
+        <span class="brand-badge">مهندسی API هوش مصنوعی</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری فارسی">
+        <a href="/fa/">نمای کلی</a>
+        <a href="/fa/gpt-6-3-astra-iran-api.html">GPT-6.3 Astra</a>
+        <a href="/fa/iran-ai-api-gateways-comparison-2026.html">مقایسه درگاه‌های ایران</a>
+        <a href="/fa/b2b-telegram-bot-ai-gateway-upstream-iran.html" aria-current="page">آپ‌استریم B2B و ربات‌ها</a>
+        <a href="/fa/n8n-persian-telegram-ai-bot.html">ربات تلگرام n8n + 4K</a>
+        <a href="/fa/claude-code-cursor-persian-setup/">Claude Code و Cursor</a>
+        <a href="/fa/llm-api-usdt-tether-guide/">شارژ تتر ۰٪</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">کیت پیرینگ B2B2C · ۲۰۲۶-۱۲-۱۲</span>
+      <span>اپراتورهای <code dir="ltr">New-API</code> / <code dir="ltr">LiteLLM</code> · ربات‌های تلگرام 4K (<code dir="ltr">$0.007</code>) · استودیوهای <code dir="ltr">n8n</code> · خزانه‌داری تتر <code dir="ltr">0%</code></span>
+    </div>
+    <h1>معماری آپ‌استریم B2B هوش مصنوعی برای اپراتورهای درگاه (<code dir="ltr">New-API</code> / <code dir="ltr">LiteLLM</code>)، ربات‌های تلگرام پرترافیک و استودیوهای <code dir="ltr">n8n</code> در ایران: کانال بومی <code dir="ltr">Type-14</code> کلود ۵.۵، تصویر 4K/8K (<code dir="ltr">$0.007–$0.010</code>) و خزانه‌داری خودکار تتر ۰٪</h1>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>نکات کلیدی (۲۰۲۶-۱۲-۱۲)</span>
+        <span class="pill pill-ok" dir="ltr">B2B Upstream &middot; 0% USDT Fee</span>
+      </div>
+      <ul>
+        <li><strong>حفظ حاشیه سود سرویس‌های تومانی با حذف مارکاپ <code dir="ltr">+15%–30%</code> واسطه‌ها و کارمزد <code dir="ltr">5.5%</code> OpenRouter:</strong> تیم‌هایی که از کاربران نهایی ریال/تومان دریافت می‌کنند، با اتصال مستقیم لایه بالادستی (Upstream) به هسته دوپروتکله <a href="https://byesu.com/?lang=fa&amp;aff=RULP&amp;utm_source=gh_pages_fa_b2b" dir="ltr"><code>byesu.com/?lang=fa</code></a> و تسویه مستقیم تتر با کارمزد درگاه <strong><code dir="ltr">0%</code></strong>، علاوه بر حذف کارمزد واسطه‌گری، کش پرامپت سیستم ربات‌ها را با ضریب <strong><code dir="ltr">0.1x</code></strong> در کلود ۵.۵ و <strong><code dir="ltr">0.05x</code></strong> در <a href="/fa/gpt-6-3-astra-iran-api.html"><code dir="ltr">gpt-6.3-astra</code></a> حفظ می‌کنند.</li>
+        <li><strong>پیرینگ دوپروتکله بدون دستکاری بایت برای <code dir="ltr">New-API</code> و <code dir="ltr">LiteLLM</code>:</strong> تفکیک کانال <strong><code dir="ltr">Type-14</code></strong> (پروتکل بومی Anthropic در ریشه <code dir="ltr">https://byesu.com</code> بدون <code dir="ltr">/v1</code>، حفظ کامل <code dir="ltr">thinking.signature</code> و دسترس‌پذیری ۷ روزه <strong><code dir="ltr">99.97%</code></strong> با <code dir="ltr">1.86 s</code> TTFT p50 در <code dir="ltr">claude-opus-5-5</code>) و کانال <strong><code dir="ltr">Type-1</code></strong> (پروتکل بومی OpenAI <code dir="ltr">https://byesu.com/v1</code> برای Day-1 <code dir="ltr">gpt-6.3-astra</code> با کانتکست <code dir="ltr">1.05M</code> و استریم پرسرعت <code dir="ltr">deepseek-v4.1-flash</code> با نرخ <strong><code dir="ltr">211.0 tok/s</code></strong>) خطاهای <code dir="ltr">HTTP 400</code> مشتریان Claude Code و Codex CLI را ریشه‌کن می‌کند.</li>
+        <li><strong>موجودی واحد برای متن، کد و رندر تصویر 4K/8K با تعرفه ثابت <code dir="ltr">$0.007–$0.010</code>:</strong> اتصال همزمان <code dir="ltr">gemini-3.1-flash-image-ultra</code> (<strong><code dir="ltr">$0.007</code></strong>)، <code dir="ltr">gemini-nano-banana-2.1-ultra</code> (<strong><code dir="ltr">$0.008</code></strong> 4K)، <code dir="ltr">gpt-image-2.6</code> (<strong><code dir="ltr">$0.009</code></strong> با نرخ موفقیت هفتگی <strong><code dir="ltr">99.89%</code></strong>) و <code dir="ltr">gemini-nano-banana-3-ultra</code> (<strong><code dir="ltr">$0.010</code></strong> تا رزولوشن <strong>8K</strong>) روی یک کلید، هزینه تولید ۱۰٬۰۰۰ تصویر 4K فروشگاهی یا تلگرامی را در بازه <code dir="ltr">$70–$90</code> نگه می‌دارد.</li>
+        <li><strong>خزانه‌داری ۲۴/۷ خودکار با لیست سفید نوبیتکس / والکس + کنسول فارسی بومی ۷٬۸۱۹ رشته‌ای:</strong> افزودن آدرس اختصاصی دائمی <code dir="ltr">0x</code> در شبکه‌های <code dir="ltr">BSC (BEP-20)</code> یا <code dir="ltr">Arbitrum</code> (بدون Memo و بدون ساخت فاکتور دستی) یا شارژ از طریق <code dir="ltr">@wallet</code> شبکه <code dir="ltr">TON</code> (تسویه خودکار <code dir="ltr">15–60 s</code>)، همراه با هشدارهای فارسی موجودی در <code dir="ltr">@byesugy_bot</code> و مدیریت کلیدهای فرعی در <a href="https://byesu.com/fa#b2b" dir="ltr"><code>byesu.com/fa#b2b</code></a>.</li>
+      </ul>
+    </blockquote>
+
+    <p class="lead">
+      این مشخصه مهندسی برای سه گروه از تیم‌های زیرساخت در اکوسیستم فارسی طراحی شده است: (۱) اپراتورهای پلتفرم‌های API داخلی که روی <strong>New-API</strong>، <strong>One-API</strong> یا <strong>LiteLLM</strong> به توسعه‌دهندگان سرویس می‌دهند، (۲) مالکان ربات‌های تلگرام چندمدلی و ربات‌های طراحی تصویر 4K با صدها هزار کاربر، و (۳) استودیوهای اتوماسیون سازمانی <strong>n8n / Dify</strong> که درآمد خود را به ریال یا تومان دریافت می‌کنند و نیازمند یک آپ‌استریم پایدار، شفاف و قابل ممیزی با تسویه خودکار تتر هستند.
+    </p>
+
+    <h2 id="dual-protocol-architecture">۱. معماری پیرینگ دوپروتکله و جدول پیکربندی کانال‌ها در <code dir="ltr">New-API</code> / <code dir="ltr">One-API</code></h2>
+    <p>
+      شایع‌ترین خطای معماری در راه‌اندازی درگاه‌های محلی، عبور دادن ترافیک <strong>Claude Code</strong> از یک کانال سازگار با OpenAI (<code dir="ltr">/v1/chat/completions</code>) است. این ترجمه لایه‌ای باعث حذف فیلد رمزنگاری‌شده <code dir="ltr">thinking.signature</code> در نوبت دوم ابزارخوانی (خطای <code dir="ltr">HTTP 400 invalid_request_error</code>) و از کار افتادن شمارنده کش <code dir="ltr">cache_read_input_tokens</code> با ضریب <code dir="ltr">0.1x</code> می‌شود. به همین ترتیب، کاربران <strong>Codex CLI</strong> و ایجنت‌های مبتنی بر <code dir="ltr">gpt-6.3-astra</code> به اندپوینت بومی <code dir="ltr">POST /v1/responses</code> با کش خودکار <code dir="ltr">0.05x</code> نیاز دارند.
+    </p>
+    <p>
+      برای پشتیبانی همزمان و بدون افت پروتکل از هر دو اکوسیستم، در پنل مدیریت <code dir="ltr">New-API</code> یا <code dir="ltr">One-API</code> دو کانال مجزا روی کلیدهای اختصاصی B2B خود از کنسول <a href="https://byesu.com/?lang=fa&amp;aff=RULP&amp;utm_source=gh_pages_fa_b2b" dir="ltr">byesu.com/?lang=fa</a> ایجاد کنید:
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>پارامتر کانال در پنل مدیریت <code dir="ltr">New-API</code></th>
+            <th>کانال الف: پروتکل بومی Anthropic (<code dir="ltr">Type = 14</code>)</th>
+            <th>کانال ب: پروتکل بومی OpenAI + Responses + 4K/8K (<code dir="ltr">Type = 1</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>نوع کانال (<code dir="ltr">Channel Type</code>)</strong></td>
+            <td><code dir="ltr">14</code> (<em>Anthropic Claude</em>)</td>
+            <td><code dir="ltr">1</code> (<em>OpenAI</em>)</td>
+          </tr>
+          <tr>
+            <td><strong>مقدار فیلد <code dir="ltr">Base URL</code> در ادمین <code dir="ltr">New-API</code></strong></td>
+            <td><code dir="ltr">https://byesu.com</code> (<strong>اکیداً بدون پسوند <code dir="ltr">/v1</code></strong>؛ جلوگیری از خطای <code dir="ltr">/v1/v1/messages 404</code>)</td>
+            <td><code dir="ltr">https://byesu.com</code> (در پنل ادمین <code dir="ltr">New-API</code> <strong>بدون <code dir="ltr">/v1</code></strong> وارد شود چون روتر <code dir="ltr">New-API</code> خودش <code dir="ltr">/v1/*</code> را الحاق می‌کند؛ در SDK مستقیم یا <code dir="ltr">LiteLLM</code> از <code dir="ltr">https://byesu.com/v1</code> استفاده کنید)</td>
+          </tr>
+          <tr>
+            <td><strong>رشته پیشنهادی فیلد <code dir="ltr">Models</code></strong></td>
+            <td><code dir="ltr">claude-opus-5-5,claude-sonnet-5-5,claude-fable-5-2,claude-haiku-5-5,claude-sonnet-5,claude-opus-5</code></td>
+            <td><code dir="ltr">gpt-6.3-astra,gpt-6.2-sol,gpt-6.2-astra,gpt-6.1-sol,gpt-6-luna,gemini-4-neon,gemini-4-hydrogen-xhigh,grok-4.7,kimi-k3,glm-5.3,deepseek-v4-pro,deepseek-v4.1-flash,gemini-3.1-flash-image-ultra,gemini-nano-banana-2.1-ultra,gpt-image-2.6,gemini-3.0-pro-image-ultra,gemini-nano-banana-3-ultra</code></td>
+          </tr>
+          <tr>
+            <td><strong>اندپوینت‌های عبوری بدون ترجمه مخرب</strong></td>
+            <td><code dir="ltr">POST /v1/messages</code> و <code dir="ltr">POST /v1/messages/count_tokens</code> همراه با حفظ بایت‌به‌بایت <code dir="ltr">thinking.signature</code></td>
+            <td><code dir="ltr">POST /v1/responses</code>، <code dir="ltr">POST /v1/chat/completions</code> و <code dir="ltr">POST /v1/images/generations</code></td>
+          </tr>
+          <tr>
+            <td><strong>مزیت مالی در لایه آپ‌استریم</strong></td>
+            <td>خواندن کش صریح <code dir="ltr">cache_read_input_tokens</code> با ضریب <strong><code dir="ltr">0.1x</code></strong> (کاهش چشمگیر مصرف در نشست‌های چندنوبته ایجنت)</td>
+            <td>خواندن کش پیشوند خودکار <code dir="ltr">gpt-6.3-astra</code> با ضریب <strong><code dir="ltr">0.05x</code></strong> + نرخ ثابت دلاری هر تصویر 4K/8K (<code dir="ltr">$0.007–$0.010</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>تنظیم پیشنهادی Timeout پروکسی معکوس (Nginx / Caddy)</strong></td>
+            <td><code dir="ltr">proxy_read_timeout 300s;</code> و <code dir="ltr">proxy_buffering off;</code> برای استریم بی‌وقفه SSE</td>
+            <td><code dir="ltr">proxy_read_timeout 300s;</code> (پاسخ‌های استدلالی عمیق و رندرهای 4K/8K بین <code dir="ltr">27s</code> تا <code dir="ltr">80s</code> زمان می‌برند)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="b2b-economics">۲. معادله اقتصادی B2B: چرا کش بومی <code dir="ltr">0.1x</code> / <code dir="ltr">0.05x</code> و شارژ تتر <code dir="ltr">0%</code> حاشیه سود ربات و درگاه شما را تعیین می‌کند؟</h2>
+    <p>
+      برای اپراتورهایی که بسته اشتراک ماهانه یا اعتبار پیام ربات تلگرام را به تومان می‌فروشند، هزینه تمام‌شده بالادستی (COGS) از ضرب دو عامل به دست می‌آید: <strong>ضریب هزینه تأمین اعتبار دلاری</strong> و <strong>ضریب مصرف واحد توکن پس از کش</strong>. در یک ربات تلگرام پشتیبانی فروشگاهی یا دستیار کدنویسی با پرامپت سیستم، کاتالوگ کالا و دستورالعمل ثابت <code dir="ltr">40,000</code> توکنی و پیام کاربر <code dir="ltr">2,000</code> توکنی طی ۲۰ پیام متوالی در بازه TTL کش:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>مدل تأمین آپ‌استریم توسط اپراتور</th>
+            <th>کارمزد شارژ / مارکاپ پایه</th>
+            <th>وضعیت کش پیشوند ۴۰ هزار توکنی</th>
+            <th>واحد معادل مصرف‌شده در ۲۰ پیام</th>
+            <th>نسبت هزینه تمام‌شده به حالت بهینه</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>زنجیره واسطه تومانی بدون کش پیشوند</strong> (<code dir="ltr">+25%</code> مارکاپ واسطه)</td>
+            <td><code dir="ltr">+15%–30%</code> + اسپرِد تبدیل</td>
+            <td>غیرفعال (<code dir="ltr">1.0x</code> کامل در هر نوبت)</td>
+            <td><code dir="ltr">20 × 42,000 × 1.25 = 1,050,000</code> واحد</td>
+            <td><strong><code dir="ltr">6.7x</code> برابر گران‌تر</strong></td>
+          </tr>
+          <tr>
+            <td><strong>تجمیع‌کننده OpenRouter</strong> (بدون کش فعال در زیرتأمین‌کننده چرخشی)</td>
+            <td><code dir="ltr">5.5%</code> کارمزد شارژ کریپتو/کارت</td>
+            <td>ناپایدار در چرخش Sub-provider</td>
+            <td><code dir="ltr">20 × 42,000 × 1.055 = 886,200</code> واحد</td>
+            <td><strong><code dir="ltr">5.6x</code> برابر گران‌تر</strong></td>
+          </tr>
+          <tr>
+            <td><strong>آپ‌استریم مستقیم Byesu — کانال بومی <code dir="ltr">Type-14</code> کلود ۵.۵</strong></td>
+            <td><strong><code dir="ltr">0%</code> کارمزد واریز تتر</strong></td>
+            <td>نوبت ۱ نوشتن <code dir="ltr">1.25x</code> + ۱۹ نوبت خواندن <strong><code dir="ltr">0.1x</code></strong></td>
+            <td><code dir="ltr">(50k + 2k) + 19 × (4k + 2k) = 166,000</code> واحد</td>
+            <td><strong>کاهش <code dir="ltr">84.2%</code> مصرف پایه</strong></td>
+          </tr>
+          <tr>
+            <td><strong>آپ‌استریم مستقیم Byesu — کانال <code dir="ltr">/v1/responses</code> مدل <code dir="ltr">gpt-6.3-astra</code></strong></td>
+            <td><strong><code dir="ltr">0%</code> کارمزد واریز تتر</strong></td>
+            <td>نوبت ۱ عادی <code dir="ltr">1.0x</code> + ۱۹ نوبت کش خودکار <strong><code dir="ltr">0.05x</code></strong></td>
+            <td><code dir="ltr">(40k + 2k) + 19 × (2k + 2k) = 118,000</code> واحد</td>
+            <td><strong>کاهش <code dir="ltr">88.7%</code> مصرف پایه</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      علاوه بر کش پیشوند، در کنسول <a href="https://byesu.com/?lang=fa&amp;aff=RULP&amp;utm_source=gh_pages_fa_b2b" dir="ltr">byesu.com/?lang=fa</a> مدل‌های متنی و کدنویسی صرفاً بر اساس جدول ضرایب شفاف محاسبه می‌شوند (از جمله مسیرهای اقتصادی با ضریب پایه تا <code dir="ltr">0.015x</code> برای پردازش‌های سبک پس‌زمینه و Batch ناهمگام با ضریب <code dir="ltr">0.5x</code>) بدون هیچ‌گونه اشتراک ماهانه (<code dir="ltr">$0</code>) و بدون انقضای موجودی شارژشده.
+    </p>
+
+    <h2 id="docker-litellm-stack">۳. استقرار عملیاتی: فایل آماده <code dir="ltr">docker-compose.yml</code> و کانفیگ Failover در <code dir="ltr">LiteLLM</code></h2>
+    <p>
+      پشته زیر یک گره کامل B2B شامل پنل مدیریت مشتری و سهمیه‌بندی <strong>New-API</strong> (پورت <code dir="ltr">3000</code>) به همراه پروکسی هوشمند <strong>LiteLLM</strong> (پورت <code dir="ltr">4000</code>) برای مدیریت Fallback خودکار مدل‌های تصویر 4K را روی سرور لینوکسی شما بالا می‌آورد. حتماً آن را روی VPS خارج از شبکه فیلترینگ (مانند دیتاسنترهای آلمان، فنلاند، هلند یا امارات) مستقر کنید تا ارتباط سرور شما با هر دو سمت Telegram Bot API و <code dir="ltr">https://byesu.com</code> کمترین تأخیر شبکه (<code dir="ltr">RTT &lt; 25 ms</code>) را داشته باشد.
+    </p>
+
+    <h3>الف) فایل <code dir="ltr">docker-compose.yml</code> آماده استقرار سازمانی</h3>
+<pre dir="ltr"><code dir="ltr">services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: newapi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: newapi
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U newapi"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+
+  new-api:
+    image: calciumion/new-api:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    ports:
+      - "127.0.0.1:3000:3000"
+    environment:
+      SQL_DSN: postgres://newapi:${POSTGRES_PASSWORD}@postgres:5432/newapi?sslmode=disable
+      REDIS_CONN_STRING: redis://redis:6379
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env}
+      CRYPTO_SECRET: ${CRYPTO_SECRET:?Set CRYPTO_SECRET in .env}
+      TZ: Asia/Tehran
+      STREAMING_TIMEOUT: "300"
+
+  litellm-router:
+    image: ghcr.io/berriai/litellm:main-latest
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:4000:4000"
+    environment:
+      BYESU_API_KEY: ${BYESU_API_KEY:?Set BYESU_API_KEY in .env}
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?Set LITELLM_MASTER_KEY in .env}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    command: ["--config", "/app/config.yaml", "--port", "4000", "--num_workers", "4"]
+
+volumes:
+  pg_data:
+  redis_data:</code></pre>
+
+    <h3>ب) فایل <code dir="ltr">config.yaml</code> پروکسی <code dir="ltr">LiteLLM</code> (مسیر بومی Anthropic + کش <code dir="ltr">0.05x</code> GPT-6.3 Astra + خط لوله Failover تصویر 4K)</h3>
+    <p>
+      در ترافیک واقعی تولید، فیلترهای ایمنی محتوای گوگل گاهی پرامپت‌های تبلیغاتی یا چهره را رد می‌کنند (نرخ موفقیت هفتگی <code dir="ltr">gemini-3.1-flash-image-ultra</code> برابر <code dir="ltr">81.80%</code> است و درخواست‌های ناموفق تصویر عموماً هزینه‌ای از حساب کسر نمی‌کنند). پیکربندی زیر به‌طور خودکار در صورت خطای فیلتر، درخواست تصویر 4K را بدون متوجه شدن کاربر تلگرام به <code dir="ltr">gpt-image-2.6</code> (<code dir="ltr">$0.009</code> با نرخ موفقیت هفتگی <strong><code dir="ltr">99.89%</code></strong>) منتقل می‌کند:
+    </p>
+<pre dir="ltr"><code dir="ltr">model_list:
+  # 1) پرچم‌داران بومی کلود ۵.۵ روی مسیر بدون /v1 (حفظ کامل thinking.signature و کش 0.1x)
+  - model_name: claude-opus-5-5
+    litellm_params:
+      model: anthropic/claude-opus-5-5
+      api_base: https://byesu.com
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 240
+      stream_timeout: 45
+
+  - model_name: claude-sonnet-5-5
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_base: https://byesu.com
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 180
+      stream_timeout: 45
+
+  # 2) پرچم‌دار Day-1 مدل OpenAI GPT-6.3 Astra (کانتکست 1.05M، کش خودکار 0.05x و strict JSON Schema)
+  - model_name: gpt-6.3-astra
+    litellm_params:
+      model: openai/gpt-6.3-astra
+      api_base: https://byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 240
+
+  # 3) خط استریم فوق‌سریع برای چت انبوه ربات‌های تلگرام (211.0 tok/s در تله‌متری 2026-12-12)
+  - model_name: deepseek-v4.1-flash
+    litellm_params:
+      model: openai/deepseek-v4.1-flash
+      api_base: https://byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 90
+
+  # 4) خط لوله هوشمند تصویر 4K/8K: $0.007 اصلی -> $0.009 پشتیبان High-SLA (99.89% موفقیت هفتگی)
+  - model_name: bot-image-4k
+    litellm_params:
+      model: openai/gemini-3.1-flash-image-ultra
+      api_base: https://byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 100
+
+  - model_name: bot-image-4k-fallback
+    litellm_params:
+      model: openai/gpt-image-2.6
+      api_base: https://byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 100
+
+  - model_name: studio-image-4k-stylized
+    litellm_params:
+      model: openai/gemini-nano-banana-2.1-ultra
+      api_base: https://byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 100
+
+  - model_name: studio-image-8k-print
+    litellm_params:
+      model: openai/gemini-nano-banana-3-ultra
+      api_base: https://byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 120
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  allowed_fails: 2
+  cooldown_time: 30
+  fallbacks:
+    - {"bot-image-4k": ["bot-image-4k-fallback"]}
+    - {"claude-opus-5-5": ["claude-sonnet-5-5"]}
+
+litellm_settings:
+  drop_params: false
+  modify_params: false</code></pre>
+
+    <h2 id="production-telemetry">۴. ماتریس تله‌متری تولید و تعرفه ثابت مدل‌های تصویر 4K/8K در <code dir="ltr">2026-12-12</code></h2>
+    <p>
+      ارقام زیر از دیتاست باز <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/benchmarks/fa</a> (مجوز <strong>CC BY 4.0</strong>، بروزرسانی <code dir="ltr">2026-12-12</code>) استخراج شده‌اند تا اپراتورهای B2B بتوانند SLA، Timeout و قیمت‌گذاری بسته‌های تومانی ربات خود را بر پایه داده واقعی تنظیم کنند:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>شناسه مدل در API</th>
+            <th>نقش پیشنهادی در پشته B2B / ربات تلگرام</th>
+            <th>پایش ۷ روزه / نرخ موفقیت هفتگی</th>
+            <th>میانه <code dir="ltr">TTFT p50</code> / زمان رندر</th>
+            <th>ظرفیت خروجی / تعرفه تصویر</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code dir="ltr">claude-opus-5-5</code></td>
+            <td>پلن VIP کدنویسی، معماری نرم‌افزار و ایجنت پیچیده (کش <code dir="ltr">0.1x</code>)</td>
+            <td><strong dir="ltr"><code dir="ltr">99.97%</code></strong> (7d) / <code dir="ltr">99.90%</code> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">1.86 s</code></strong> (<code dir="ltr">p95 = 5.17 s</code>)</td>
+            <td><code dir="ltr">133.5 tok/s</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">claude-sonnet-5-5</code></td>
+            <td>موتور پیش‌فرض دستیارهای کدنویسی و ایجنت ابزارخوان (کش <code dir="ltr">0.1x</code>)</td>
+            <td><strong dir="ltr"><code dir="ltr">99.90%</code></strong> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">1.82 s</code></strong> (<code dir="ltr">p95 = 5.55 s</code>)</td>
+            <td><code dir="ltr">124.1 tok/s</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-6.3-astra</code></td>
+            <td>پرچم‌دار روز اول استدلال، خروجی ساختاریافته JSON و Codex (کش <code dir="ltr">0.05x</code>)</td>
+            <td>فعال Day-1 در گروه پیش‌فرض <code dir="ltr">auto</code></td>
+            <td>بومی <code dir="ltr">/v1/responses</code></td>
+            <td>پنجره کانتکست <strong dir="ltr"><code dir="ltr">1.05M</code></strong> توکن</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">deepseek-v4.1-flash</code></td>
+            <td>پاسخ‌گویی بلادرنگ چت انبوه ربات‌های تلگرام و خلاصه‌سازی سریع</td>
+            <td><code dir="ltr">98.65%</code> (7d) / <code dir="ltr">96.36%</code> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">2.10 s</code></strong> (<code dir="ltr">p95 = 5.66 s</code>)</td>
+            <td><strong dir="ltr"><code dir="ltr">211.0 tok/s</code></strong></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-6.2-sol</code></td>
+            <td>استخراج دقیق فاکتور و سفارش در <code dir="ltr">n8n</code> با <code dir="ltr">strict: true</code></td>
+            <td><code dir="ltr">98.82%</code> (7d) / <code dir="ltr">99.39%</code> (wk)</td>
+            <td><code dir="ltr">4.30 s</code> (<code dir="ltr">p95 = 19.59 s</code>)</td>
+            <td><code dir="ltr">25.4 tok/s</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-3.1-flash-image-ultra</code></td>
+            <td>موتور اول تولید عکس محصول و بنر 4K در ربات‌های تلگرام</td>
+            <td><code dir="ltr">81.80%</code> (wk)</td>
+            <td><code dir="ltr">29.0 s</code> کل رندر <code dir="ltr">p50</code></td>
+            <td><strong><code dir="ltr">$0.007</code></strong> (نرخ واحد 1K / 2K / 4K)</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-nano-banana-2.1-ultra</code></td>
+            <td>تولید صحنه‌های تبلیغاتی سبک‌دار و رندر فروشگاهی 4K</td>
+            <td>فعال در کلید واحد <code dir="ltr">auto</code></td>
+            <td>پاسخ استاندارد <code dir="ltr">&lt;= 45 s</code></td>
+            <td><strong><code dir="ltr">$0.008</code></strong> (نرخ واحد 1K / 2K / 4K)</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-image-2.6</code></td>
+            <td>موتور High-SLA، تایپوگرافی دقیق روی تصویر و Fallback خودکار</td>
+            <td><code dir="ltr">97.04%</code> (7d) / <strong dir="ltr"><code dir="ltr">99.89%</code></strong> (wk)</td>
+            <td><code dir="ltr">27.0 s</code> کل رندر <code dir="ltr">p50</code></td>
+            <td><strong><code dir="ltr">$0.009</code></strong> (نرخ واحد 1K / 2K / 4K)</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-nano-banana-3-ultra</code></td>
+            <td>خروجی فوق‌عریض چاپی و استودیویی با جزئیات بالا</td>
+            <td>فعال در کلید واحد <code dir="ltr">auto</code></td>
+            <td>پاسخ استاندارد <code dir="ltr">&lt;= 60 s</code></td>
+            <td><strong><code dir="ltr">$0.010</code></strong> (1K / 2K / 4K و تا <strong>8K</strong>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="usdt-treasury-workflow">۵. گردش‌کار خزانه‌داری خودکار تتر <code dir="ltr">0%</code> (نوبیتکس / والکس / <code dir="ltr">@wallet</code>) + هشدار فارسی <code dir="ltr">@byesugy_bot</code></h2>
+    <p>
+      یکی از بزرگ‌ترین چالش‌های عملیاتی اپراتورهای ربات تلگرام و درگاه‌های B2B، تمام شدن ناگهانی اعتبار بالادستی در ساعات نیمه‌شب یا تعطیلات و قفل شدن روی صفحات پرداخت ۱۵ دقیقه‌ای است. در کنسول فارسی بومی <a href="https://byesu.com/?lang=fa&amp;aff=RULP&amp;utm_source=gh_pages_fa_b2b" dir="ltr">byesu.com/?lang=fa</a> (بومی‌سازی کامل راست‌به‌چپ با <strong>۷٬۸۱۹ رشته ترجمه‌شده</strong>، بدون نیاز به افزونه ترجمه مرورگر) و بخش سازمانی <a href="https://byesu.com/fa#b2b" dir="ltr">byesu.com/fa#b2b</a>، خزانه‌داری به شکل کاملاً رویدادمحور طراحی شده است:
+    </p>
+    <ol>
+      <li><strong>دریافت آدرس اختصاصی و دائمی <code dir="ltr">0x</code> بدون Memo:</strong> پس از ورود به بخش <strong>«کیف پول»</strong> در <a href="https://byesu.com/?lang=fa&amp;aff=RULP&amp;utm_source=gh_pages_fa_b2b" dir="ltr">کنسول فارسی Byesu</a>، یک آدرس اختصاصی دائمی EVM (<code dir="ltr">0x...</code>) به حساب شما متصل می‌شود که روی شبکه‌های کم‌کارمزد <strong><code dir="ltr">BSC (BEP-20)</code></strong> و <strong><code dir="ltr">Arbitrum One</code></strong> (و همچنین <code dir="ltr">Polygon</code>، <code dir="ltr">Base</code> و <code dir="ltr">Ethereum</code>) معتبر است. این آدرس منقضی نمی‌شود و به ساخت فاکتور قبل از واریز نیازی ندارد.</li>
+      <li><strong>افزودن به لیست سفید برداشت (Address Whitelist) در نوبیتکس یا والکس:</strong> آدرس دائمی <code dir="ltr">0x</code> خود را یک بار در دفترچه آدرس‌های امن صرافی <strong>نوبیتکس (Nobitex)</strong>، <strong>والکس (Wallex)</strong> یا کیف پول سخت‌افزاری خزانه‌داری ثبت کنید. هر زمان که تتر روی شبکه <code dir="ltr">BSC (BEP-20)</code> یا <code dir="ltr">Arbitrum</code> به این آدرس ارسال شود، با <strong>کارمزد درگاه <code dir="ltr">0%</code></strong> (<code dir="ltr">1 USDT = $1.00</code>، حداقل از <code dir="ltr">$1</code>) ظرف <strong><code dir="ltr">15–60</code> ثانیه</strong> به‌طور خودکار در موجودی شما می‌نشیند.</li>
+      <li><strong>مسیر جایگزین تلگرامی با <code dir="ltr">@wallet</code> روی شبکه <code dir="ltr">TON</code>:</strong> اگر درآمد ربات خود را مستقیماً در زیست‌بوم تلگرام جمع‌آوری می‌کنید، می‌توانید از گزینه شارژ تتر شبکه <strong><code dir="ltr">TON</code></strong> (با درج Memo نمایش‌داده‌شده در کنسول) استفاده کنید که ظرف <code dir="ltr">15–60</code> ثانیه به‌صورت خودکار تسویه می‌شود.</li>
+      <li><strong>اتصال ربات رسمی <code dir="ltr">@byesugy_bot</code> و تفکیک بودجه هر ربات/مشتری:</strong> اکانت خود را به ربات تلگرام رسمی <strong><code dir="ltr">@byesugy_bot</code></strong> متصل کنید تا رسید آنی هر شارژ تتر و هشدارهای کاهش موجودی را به زبان فارسی دریافت نمایید. در منوی <strong>«توکن‌ها»</strong> نیز برای هر ربات تلگرام، هر ورک‌فلو <code dir="ltr">n8n</code> (مانند <a href="/fa/n8n-persian-telegram-ai-bot.html">قالب آماده ربات تلگرام فارسی 4K</a>) یا هر مشتری سازمانی، یک کلید مجزا با سقف مصرف دلاری مشخص صادر کنید.</li>
+    </ol>
+
+    <h3>اسکریپت پایشگر خودکار موجودی در <code dir="ltr">cron</code> + ممیزی ۳ نقطه‌ای پیرینگ B2B</h3>
+    <p>
+      اسکریپت استاندارد زیر (بدون نیاز به نصب پکیج خارجی) را روی سرور خود در <code dir="ltr">cron</code> (<code dir="ltr">*/5 * * * *</code>) قرار دهید تا در صورت عبور باقیمانده سهمیه کلید B2B از آستانه هشدار، پیام فارسی حاوی آدرس دائمی <code dir="ltr">0x</code> را به گروه DevOps تلگرام شما ارسال کند:
+    </p>
+<pre dir="ltr"><code dir="ltr">#!/usr/bin/env python3
+"""پایشگر خودکار سهمیه کلید B2B Byesu با ارسال هشدار فارسی به گروه تلگرام DevOps (Python 3 stdlib)."""
+import json
+import os
+import urllib.request
+
+BYESU_BASE = os.environ.get("BYESU_BASE_URL", "https://byesu.com").rstrip("/")
+BYESU_TOKEN = os.environ["BYESU_API_KEY"]
+ALERT_USD_THRESHOLD = float(os.environ.get("ALERT_USD_THRESHOLD", "50.0"))
+TG_BOT_TOKEN = os.environ["OPS_TG_BOT_TOKEN"]
+TG_CHAT_ID = os.environ["OPS_TG_CHAT_ID"]
+TREASURY_0X = os.environ.get("BYESU_TREASURY_0X", "0xYOUR_PERMANENT_BSC_ARBITRUM_ADDRESS")
+
+
+def fetch_remaining_usd() -> float:
+    headers = {"Authorization": f"Bearer {BYESU_TOKEN}"}
+    req_sub = urllib.request.Request(f"{BYESU_BASE}/v1/dashboard/billing/subscription", headers=headers)
+    with urllib.request.urlopen(req_sub, timeout=10) as r1:
+        sub = json.loads(r1.read().decode("utf-8"))
+    req_usage = urllib.request.Request(f"{BYESU_BASE}/v1/dashboard/billing/usage", headers=headers)
+    with urllib.request.urlopen(req_usage, timeout=10) as r2:
+        usage = json.loads(r2.read().decode("utf-8"))
+    return max(0.0, float(sub.get("hard_limit_usd", 0.0)) - float(usage.get("total_usage", 0.0)) / 100.0)
+
+
+if __name__ == "__main__":
+    rem = fetch_remaining_usd()
+    if rem &lt; ALERT_USD_THRESHOLD:
+        text = (
+            f"⚠️ [هشدار خزانه‌داری B2B] باقیمانده سهمیه کلید آپ‌استریم: ${rem:.2f} "
+            f"(آستانه مجاز: ${ALERT_USD_THRESHOLD:.2f}).\n"
+            f"واریز مستقیم تتر ۰٪ (شبکه BSC یا Arbitrum بدون Memo): {TREASURY_0X}"
+        )
+        req = urllib.request.Request(
+            f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage",
+            data=json.dumps({"chat_id": TG_CHAT_ID, "text": text}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        urllib.request.urlopen(req, timeout=10).read()</code></pre>
+
+    <p>
+      همچنین پیش از اتصال پروداکشن، با ابزار خط فرمان متن‌باز <strong><code dir="ltr">b2b_peering_check.py</code></strong> (کتابخانه استاندارد پایتون ۳، دارای خروجی بومی فارسی <code dir="ltr">--lang fa</code>) هم فایل‌های کانفیگ <code dir="ltr">New-API</code> / <code dir="ltr">LiteLLM</code> را به صورت آفلاین تولید کنید و هم تست زنده ۳ نقطه‌ای (<code dir="ltr">/v1/models</code>، استریم بومی <code dir="ltr">/v1/messages</code> و اسکیمای <code dir="ltr">strict: true</code> در <code dir="ltr">/v1/responses</code> روی <code dir="ltr">gpt-6.3-astra</code>) را اجرا نمایید:
+    </p>
+<pre dir="ltr"><code dir="ltr"># 1) دانلود ابزار ممیزی پیرینگ B2B و تولیدکننده کانفیگ (صفر وابستگی خارجی)
+curl -fsSL https://raw.githubusercontent.com/amdmsz/ai-api-china-guide/main/tools/b2b-peering-check/b2b_peering_check.py -o b2b_peering_check.py
+
+# 2) تولید آفلاین جدول کانال‌های New-API (Type-14 + Type-1) و فایل config.yaml آماده LiteLLM بدون نیاز به کلید
+python3 b2b_peering_check.py --lang fa --offline-config-only
+
+# 3) اجرای ممیزی زنده ۳ نقطه‌ای آپ‌استریم همراه با خروجی فارسی (کلید در خروجی ماسک می‌شود)
+BYESU_API_KEY="sk-YOUR_B2B_TOKEN" python3 b2b_peering_check.py --lang fa --emit-configs</code></pre>
+
+    <h2 id="faq-compliance">۶. پرسش‌های متداول مهندسی و یادآوری انطباق حقوقی</h2>
+    <h3>آیا پرامپت‌ها و تصاویر تولیدی کاربران نهایی ربات تلگرام در لایه درگاه ذخیره می‌شوند؟</h3>
+    <p>
+      درگاه تنها متادیتای حسابداری مصرف توکن، زمان پاسخ و کد وضعیت HTTP را برای گزارش‌گیری پنل ثبت می‌کند و متن پیام‌ها یا محتوای تصاویر کاربران نهایی برای آموزش مدل ذخیره یا بازاستفاده نمی‌شود. اپراتورهای B2B می‌توانند از طریق کلیدهای تفکیک‌شده در <a href="https://byesu.com/?lang=fa&amp;aff=RULP&amp;utm_source=gh_pages_fa_b2b" dir="ltr">کنسول فارسی</a> مصرف هر سرویس فرعی را بدون دسترسی متقابل ایزوله کنند.
+    </p>
+    <h3>چرا در استودیوهای <code dir="ltr">n8n</code> گاهی فراخوانی خروجی ساختاریافته با خطای <code dir="ltr">HTTP 400 invalid_json_schema</code> مواجه می‌شود؟</h3>
+    <p>
+      موتورهای <code dir="ltr">strict: true</code> در <code dir="ltr">gpt-6.3-astra</code> و کلود ۵.۵ الزام می‌کنند که در تمام سطوح تودرتوی شیء JSON، ویژگی <code dir="ltr">"additionalProperties": false</code> ثبت شده باشد و تمام کلیدهای موجود در <code dir="ltr">properties</code> داخل آرایه <code dir="ltr">required</code> فهرست شوند. برای تبدیل خودکار اسکیماهای قدیمی از ابزار بدون سرور <a href="/strict-json-schema-converter/">Strict JSON Schema Converter</a> یا قالب آماده <a href="/fa/n8n-persian-telegram-ai-bot.html">ربات تلگرام فارسی n8n + تصویر 4K</a> استفاده کنید.
+    </p>
+    <div class="callout-warn">
+      <strong>یادآوری انطباق حقوقی و مناطق پشتیبانی‌شده:</strong>
+      معماری شرح‌داده‌شده در این سند صرفاً مشخصات فنی استاندارد پروتکل‌های HTTP/SSE و روترهای متن‌باز <code dir="ltr">New-API</code> و <code dir="ltr">LiteLLM</code> است. پیش از استقرار سرورها و بهره‌برداری تجاری، حتماً محل استقرار زیرساخت ابری و کاربری سرویس خود را با شرایط رسمی <a href="https://docs.byesu.com/en/legal/supported-regions" dir="ltr">Supported Regions (docs.byesu.com/en/legal/supported-regions)</a> و <a href="https://docs.byesu.com/en/legal/terms-of-service" dir="ltr">Terms of Service</a> بررسی و منطبق نمایید.
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>مشخصات مهندسی تیم زیرساخت byesu: <a href="https://byesu.com/?lang=fa&amp;aff=RULP&amp;utm_source=gh_pages_fa_b2b" dir="ltr">کنسول فارسی راست‌به‌چپ (byesu.com/?lang=fa)</a> &middot; <a href="https://byesu.com/fa#b2b" dir="ltr">پرتال B2B فارسی (byesu.com/fa#b2b)</a> &middot; <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr">بنچمارک زنده (benchmarks/fa)</a> &middot; <a href="https://docs.byesu.com/en/legal/supported-regions" dir="ltr">مناطق پشتیبانی‌شده</a>.</p>
+      <p><a href="/fa/">&rarr; نمای کلی فارسی</a> &middot; <a href="/fa/gpt-6-3-astra-iran-api.html">راهنمای GPT-6.3 Astra</a> &middot; <a href="/fa/iran-ai-api-gateways-comparison-2026.html">مقایسه درگاه‌های ایران</a> &middot; <a href="/fa/n8n-persian-telegram-ai-bot.html">ربات تلگرام n8n + 4K</a> &middot; <a href="/ru/telegram-bot-b2b-llm-upstream.html" dir="ltr">B2B Апстрим (RU)</a></p>
+    </div>
+  </footer>
+</body>
+</html>
