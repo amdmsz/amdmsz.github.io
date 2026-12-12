@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open-Source LLM API Engineering Hub: 55-Model TTFT Benchmarks, 5-Probe Gateway Verifier, Strict JSON Schema Fixer &amp; Migration Specs (2026)</title>
-  <meta name="description" content="19-page multilingual (EN / RU / FA) zero-framework static HTML5 engineering hub: CC BY 4.0 55-model LLM API TTFT p50/p95 benchmarks, 5-probe fake-streaming &amp; thinking.signature verifier (llm-latency v0.5.0), strict JSON Schema 400 fixer, Gemini 4 Dec 15 reroute, OpenRouter alternatives 0.1x cache matrix, and byesu-mcp v0.6.1.">
+  <meta name="description" content="25-page multilingual (EN / RU / FA) zero-framework static HTML5 engineering hub: Day-1 GPT-6.3 Astra (0.05x cache, 1.05M context) guides, CC BY 4.0 LLM API TTFT p50/p95 benchmarks, 5-probe fake-streaming &amp; thinking.signature verifier (llm-latency v0.5.0), RU/IR gateway comparison matrices, n8n 4K Telegram bot JSON, and byesu-mcp v0.6.1.">
   <link rel="canonical" href="https://amdmsz.github.io/">
   <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/">
   <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/">
@@ -76,7 +76,7 @@
             "name": "What open-source tools are included in the amdmsz LLM API Engineering Suite?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The suite includes amdmsz/llm-latency v0.5.0 (MIT 5-probe streaming benchmark & fake-SSE/thinking.signature verifier), amdmsz/byesu-mcp v0.6.1 (Official MCP Registry server io.github.amdmsz/byesu-mcp with 15 read-only tools & CI GitHub Action), amdmsz/ai-api-china-guide (CC0-1.0 EN/ZH/RU/FA dual-protocol guide + zero-dependency api_check.py), and 19 static HTML5 engineering references across English (/), Russian (/ru/), and Persian RTL (/fa/) on amdmsz.github.io."
+              "text": "The suite includes amdmsz/llm-latency v0.5.0 (MIT 5-probe streaming benchmark & fake-SSE/thinking.signature verifier), amdmsz/byesu-mcp v0.6.1 (Official MCP Registry server io.github.amdmsz/byesu-mcp with 15 read-only tools & CI GitHub Action), amdmsz/ai-api-china-guide (CC0-1.0 EN/ZH/RU/FA dual-protocol guide, n8n Persian Telegram 4K bot JSON + zero-dependency api_check.py), and 25 static HTML5 engineering references across English (/), Russian (/ru/), and Persian RTL (/fa/) on amdmsz.github.io."
             }
           }
         ]
@@ -88,11 +88,11 @@
 <body>
   <div class="lang-bar">
     <div class="lang-bar-inner">
-      <span>Multilingual Engineering Hub (19 Zero-JS Static HTML5 Specs):</span>
+      <span>Multilingual Engineering Hub (25 Zero-JS Static HTML5 Specs):</span>
       <div class="lang-links">
         <a href="/" aria-current="true">English (9 Pages)</a>
-        <a href="/ru/">Русский · /ru/ (5 стр.)</a>
-        <a href="/fa/" dir="rtl">فارسی · /fa/ (۵ صفحه)</a>
+        <a href="/ru/">Русский · /ru/ (8 стр.)</a>
+        <a href="/fa/" dir="rtl">فارسی · /fa/ (۸ صفحه)</a>
       </div>
     </div>
   </div>
@@ -121,7 +121,7 @@
   <main>
     <div class="eyebrow">
       <span class="pill pill-ok">Verified 2026-12-12</span>
-      <span>19 Static HTML5 Specs (EN · RU · FA) &middot; Python 3 Stdlib CLIs &middot; CC BY 4.0 Telemetry</span>
+      <span>25 Static HTML5 Specs (EN · RU · FA) &middot; Day-1 GPT-6.3 Astra &middot; Python 3 Stdlib CLIs &middot; CC BY 4.0 Telemetry</span>
     </div>
     <h1>Open-Source LLM API Engineering Hub: Telemetry, 5-Probe Gateway Verification &amp; 2026–2027 Migration Suite</h1>
     <p class="lead">
@@ -137,7 +137,7 @@
         <li><strong>Dec 11 Hard <code>404</code> &amp; Dec 15 Silent <code>HTTP 200</code> Reroute:</strong> OpenAI retired <code>gpt-5</code>, <code>gpt-5-mini</code>, <code>o3</code>, and <code>o3-pro</code> on <strong>2026-12-11</strong> (&rarr; <code>gpt-6.2-sol</code> / <code>gpt-6.1-sol</code>); Google removes <code>gemini-4-argon</code> from AI Studio on <strong>2026-12-15</strong> and auto-routes to <code>gemini-4-carbon</code> (<code>14.21 s</code> TTFT p50 vs <strong><code>6.55 s</code></strong> on <code>gemini-4-neon</code>, <a href="/gemini-4-argon-carbon-december-15-reroute/">migration runbook</a>).</li>
         <li><strong>Complete 5-Probe Gateway Verifier (<code>llm-latency v0.5.0</code>):</strong> Single-file Python stdlib CLI testing <code>TTFT p50/p95</code>, sub-<code>5 ms</code> fake-SSE burst detection (<code>&gt;= 0.80</code> threshold), 2-turn <code>~2,400</code>-token <code>0.1x</code> cache counters, nested <code>strict: true</code> JSON Schemas, and 1-byte <code>thinking.signature</code> tamper rejection (<a href="/llm-gateway-verification/">5-probe spec</a>).</li>
         <li><strong>15-Tool Official MCP Registry Server (<code>io.github.amdmsz/byesu-mcp v0.6.1</code>):</strong> Zero-key MCP server, Composite GitHub Action (<code>uses: amdmsz/byesu-mcp@v0.6.1</code>), and Coding Agent Skill adding <code>simulate_batch_vs_cache_roi</code> (<code>0.50x</code> Batch vs <code>0.10x</code> Cache crossover at <code>4–5</code> turns) and <code>diagnose_agent_env</code> (<code>sk-***</code> masked).</li>
-        <li><strong>55-Model Real-Traffic Baseline (CC BY 4.0, <code>&gt;= 500</code> calls/model):</strong> Pre-rendered static HTML5 table across <code>50</code> text models and <code>5</code> 4K image models (<a href="/benchmarks-46-models/">/benchmarks-46-models/</a>): <code>claude-opus-5-5</code> at <strong><code>1.86 s</code> p50 / <code>5.17 s</code> p95</strong> (<code>133.5 tok/s</code>) and <code>deepseek-v4.1-flash</code> at <strong><code>204.8 tok/s</code></strong>.</li>
+        <li><strong>Real-Traffic Production Baseline (CC BY 4.0, 2026-12-12) &amp; Day-1 <code>gpt-6.3-astra</code> (<code>0.05x</code> Cache):</strong> Pre-rendered static HTML5 tables across frontier text models and 4K image models (<a href="/benchmarks-46-models/">/benchmarks-46-models/</a> · <a href="https://byesu.com/benchmarks/ru">benchmarks/ru</a> · <a href="https://byesu.com/benchmarks/fa">benchmarks/fa</a>): <code>claude-opus-5-5</code> at <strong><code>1.86 s</code> p50 / <code>5.17 s</code> p95</strong> (<code>99.97%</code> 7d uptime, <code>133.5 tok/s</code>), <code>deepseek-v4.1-flash</code> at <strong><code>211.0 tok/s</code></strong>, and Day-1 <code>gpt-6.3-astra</code> (<code>1.05M</code> context, <code>0.05x</code> cached input reads).</li>
       </ul>
     </blockquote>
 
@@ -177,19 +177,19 @@
       </article>
       <article class="card">
         <h3><a href="/llms.txt">9. Machine-Readable Discovery Index (<code>/llms.txt</code> &amp; <code>/sitemap.xml</code>) &rarr;</a></h3>
-        <p>Structured plain-text index of all 19 EN/RU/FA engineering specs, CC BY 4.0 JSON/CSV feeds, Official MCP Registry coordinates, and zero-dependency Python 3 CLIs.</p>
+        <p>Structured plain-text index of all 25 EN/RU/FA engineering specs, CC BY 4.0 JSON/CSV feeds, Official MCP Registry coordinates, and zero-dependency Python 3 CLIs.</p>
       </article>
     </div>
 
-    <h2 id="multilingual-hubs">1B. Native Russian (<code>/ru/*</code>) &amp; Persian RTL (<code>/fa/*</code>) Engineering Hubs (10 Pages)</h2>
+    <h2 id="multilingual-hubs">1B. Native Russian (<code>/ru/*</code>) &amp; Persian RTL (<code>/fa/*</code>) Engineering Hubs (16 Pages + n8n 4K Bot JSON)</h2>
     <div class="card-grid">
       <article class="card">
-        <h3><a href="/ru/">Русский инженерный хаб LLM API (<code>/ru/</code> — 5 спецификаций) &rarr;</a></h3>
-        <p>Прямой маршрут <a href="https://ru.byesu.com"><code>ru.byesu.com</code></a> без потерь ТСПУ, <a href="/ru/openrouter-alternatives-russia/">альтернативы OpenRouter в РФ</a>, <a href="/ru/claude-code-cursor-ru-setup/">настройка Claude Code и Cursor</a>, <a href="/ru/pay-llm-api-usdt-sbp/">оплата USDT (TON / TRC-20 / Arbitrum) и СБП от $1</a>, <a href="/ru/n8n-dify-telegram-llm-api/">интеграция в n8n, Dify и Telegram + 4K графика</a>.</p>
+        <h3><a href="/ru/">Русский инженерный хаб LLM API (<code>/ru/</code> — 8 спецификаций) &rarr;</a></h3>
+        <p>Прямой L4 SNI-маршрут <a href="https://ru.byesu.com/?aff=RULP&amp;lang=ru"><code>ru.byesu.com</code></a> (телеметрия <a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru"><code>benchmarks/ru</code></a>): <a href="/ru/gpt-6-3-astra-russia-api.html"><strong>Day-1 GPT-6.3 Astra (кэш 0.05x, 1.05M)</strong></a>, <a href="/ru/ai-api-gateways-russia-comparison-2026.html"><strong>сравнение шлюзов РФ 2026 (ProxyAPI, RouterAI, AITunnel, RuAPI, OpenRouter, Byesu)</strong></a>, <a href="/ru/telegram-bot-b2b-llm-upstream.html"><strong>B2B-апстрим для Telegram-ботов (New-API Type-14 + $0.007 4K)</strong></a>, <a href="/ru/claude-code-cursor-ru-setup/">настройка Claude Code и Cursor</a>, <a href="/ru/pay-llm-api-usdt-sbp/">оплата USDT 0% и СБП</a>.</p>
       </article>
       <article class="card" dir="rtl">
-        <h3><a href="/fa/">مرکز مهندسی متن‌باز API هوش مصنوعی (<code dir="ltr">/fa/</code> — ۵ راهنمای تخصصی فارسی) &larr;</a></h3>
-        <p>راهنمای <a href="/fa/llm-api-usdt-tether-guide/">شارژ با تتر (USDT TRC-20 / TON / Arbitrum) از ۱ دلار</a>، <a href="/fa/claude-code-cursor-persian-setup/">تنظیم Claude Code و Cursor با کش ۰.۱ برابر</a>، <a href="/fa/n8n-dify-telegram-ai-workflow/">اتصال n8n، Dify و ربات تلگرام + تصویر 4K</a> و <a href="/fa/llm-api-gateway-comparison-fa/">مقایسه معماری درگاه‌ها و تست ۵ مرحله‌ای فیک‌استریمینگ</a>.</p>
+        <h3><a href="/fa/">مرکز مهندسی متن‌باز API هوش مصنوعی (<code dir="ltr">/fa/</code> — ۸ راهنمای تخصصی فارسی) &larr;</a></h3>
+        <p>پرتال فارسی <a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr"><code>byesu.com/fa</code></a> و بنچمارک زنده <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr"><code>benchmarks/fa</code></a>: <a href="/fa/gpt-6-3-astra-iran-api.html"><strong>راهنمای Day-1 مدل GPT-6.3 Astra (کش ۰.۰۵×)</strong></a>، <a href="/fa/iran-ai-api-gateways-comparison-2026.html"><strong>مقایسه درگاه‌های ایران (AvalAI، IranRouter، 1xAi، Hormouz AI، OpenRouter و Byesu)</strong></a>، <a href="/fa/n8n-persian-telegram-ai-bot.html"><strong>ربات تلگرام n8n + تصویر 4K ($0.007) و دانلود JSON آماده</strong></a>، <a href="/fa/claude-code-cursor-persian-setup/">تنظیم Claude Code</a> و <a href="/fa/llm-api-usdt-tether-guide/">شارژ تتر ۰٪</a>.</p>
       </article>
     </div>
 

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>دسترسی به API مدل GPT-6.3 Astra در ایران بدون کارت ارزی (۲۰۲۶-۱۲): کانتکست ۱.۰۵ میلیون توکن، کش ۰.۰۵×، Codex CLI و Cursor با شارژ مستقیم تتر ۰٪</title>
+  <meta name="description" content="راهنمای مهندسی روز اول (Day-1) اتصال به مدل پرچم‌دار OpenAI GPT-6.3 Astra (gpt-6.3-astra) بدون نیاز به کارت بانکی ارزی: پروتکل بومی POST /v1/responses برای Codex CLI و Cursor، کانتکست ۱.۰۵ میلیون توکن، خواندن کش ۰.۰۵ برابر و شارژ مستقیم تتر با کارمزد ۰٪ در پنل فارسی byesu.com/fa.">
+  <link rel="canonical" href="https://amdmsz.github.io/fa/gpt-6-3-astra-iran-api.html">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/claude-code-dual-protocol/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/gpt-6-3-astra-russia-api.html">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/gpt-6-3-astra-iran-api.html">
+  <link rel="alternate" hreflang="x-default" href="https://amdmsz.github.io/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="دسترسی به API مدل GPT-6.3 Astra بدون کارت ارزی: کانتکست ۱.۰۵ میلیون توکن، کش ۰.۰۵×، Codex CLI و Cursor با تتر ۰٪">
+  <meta property="og:description" content="پیکربندی فوری gpt-6.3-astra روی پروتکل بومی /v1/responses، ضریب کش ۰.۰۵ برابر در برابر مارکاپ ۱۵ تا ۳۰ درصدی واسطه‌ها، تله‌متری ۲۰۲۶-۱۲-۱۲ و شارژ تتر از ۱ دلار.">
+  <meta property="og:url" content="https://amdmsz.github.io/fa/gpt-6-3-astra-iran-api.html">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "دسترسی به API مدل GPT-6.3 Astra در ایران بدون کارت ارزی: کانتکست ۱.۰۵ میلیون توکن، کش ۰.۰۵×، Codex CLI و Cursor با شارژ مستقیم تتر ۰٪",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "fa",
+        "url": "https://amdmsz.github.io/fa/gpt-6-3-astra-iran-api.html",
+        "proficiencyLevel": "Expert",
+        "author": {
+          "@type": "Organization",
+          "name": "Byesu Infrastructure Engineering",
+          "url": "https://byesu.com/fa?aff=RULP&lang=fa"
+        },
+        "description": "مشخصات فنی و راهنمای راه‌اندازی روز اول مدل استدلالی gpt-6.3-astra برای توسعه‌دهندگان فارسی‌زبان از طریق اندپوینت بومی https://byesu.com/v1 با کانتکست ۱٬۰۵۰٬۰۰۰ توکن، ضریب کش ۰.۰۵ برابر و شارژ مستقیم USDT با کارمزد ۰٪.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "fa",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "شناسه دقیق مدل GPT-6.3 Astra در API چیست و از چه پروتکل‌هایی پشتیبانی می‌کند؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "شناسه رسمی فعال در کلید پیش‌فرض auto برابر gpt-6.3-astra است و روی آدرس پایه https://byesu.com/v1 از هر دو پروتکل بومی POST /v1/responses (مورد نیاز Codex CLI با wire_api = responses) و POST /v1/chat/completions (مناسب Cursor، OpenCode و n8n) پشتیبانی می‌کند."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "کش ورودی ۰.۰۵ برابر در GPT-6.3 Astra چقدر هزینه نشست‌های برنامه‌نویسی را کاهش می‌دهد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "در gpt-6.3-astra توکن‌های پیشوند تکراری که از کش خوانده می‌شوند با ضریب ۰.۰۵ برابر (۹۵٪ کاهش نسبت به ورودی پایه ۱.۰ برابر) محاسبه می‌گردند. در یک نشست ۱۵ نوبته با پیشوند ثابت ۸۰٬۰۰۰ توکن و ۱۵٬۰۰۰ توکن تغییر در هر نوبت، مصرف معادل از ۱٬۷۱۰٬۰۰۰ واحد در درگاه واسط محلی بدون کش (با ۲۰٪ مارکاپ) به حدود ۲۹۶٬۰۰۰ واحد کاهش می‌یابد."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ظرفیت کانتکست gpt-6.3-astra چقدر است و قانون مرز ۲۷۲ هزار توکن چیست؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "پنجره کانتکست کامل مدل ۱٬۰۵۰٬۰۰۰ توکن (حداکثر ۹۲۲ هزار توکن ورودی و ۱۲۸ هزار توکن خروجی در هر درخواست) است. در خانواده GPT-6.x عبور ورودی از مرز ۲۷۲٬۰۰۰ توکن پله تعرفه کانتکست طولانی (۲ برابر ورودی و ۱.۵ برابر خروجی) را فعال می‌کند؛ بنابراین در ایجنت‌های کدنویسی بهتر است حجم ورودی زیر ۲۶۰٬۰۰۰ توکن فشرده‌سازی شود."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چگونه بدون کارت بانکی بین‌المللی حساب API را برای GPT-6.3 Astra شارژ کنیم؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "در پرتال فارسی و راست‌به‌چپ byesu.com/fa یک آدرس اختصاصی دائمی 0x روی شبکه‌های کم‌کارمزد BSC (BEP-20) و Arbitrum (بدون نیاز به Memo و بدون نیاز به ثبت سفارش دستی) و همچنین درگاه TON و TRC-20 در اختیار شماست. واریز تتر از ۱ دلار با کارمزد ۰٪ درگاه (۱ تتر = ۱.۰۰ دلار اعتبار بدون انقضا) ظرف ۱۵ تا ۶۰ ثانیه به‌طور خودکار شارژ می‌شود."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>مرکز مهندسی چندزبانه (۲۵ مشخصه فنی HTML5 بدون جاوااسکریپت):</span>
+      <div class="lang-links">
+        <a href="/" dir="ltr">English (EN)</a>
+        <a href="/ru/gpt-6-3-astra-russia-api.html" dir="ltr">Русский (RU)</a>
+        <a href="/fa/gpt-6-3-astra-iran-api.html" aria-current="true">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/fa/">
+        <span dir="ltr">amdmsz.github.io/fa</span>
+        <span class="brand-badge">مهندسی API هوش مصنوعی</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری فارسی">
+        <a href="/fa/">نمای کلی</a>
+        <a href="/fa/gpt-6-3-astra-iran-api.html" aria-current="page">GPT-6.3 Astra</a>
+        <a href="/fa/iran-ai-api-gateways-comparison-2026.html">مقایسه درگاه‌های ایران</a>
+        <a href="/fa/n8n-persian-telegram-ai-bot.html">ربات تلگرام n8n + 4K</a>
+        <a href="/fa/claude-code-cursor-persian-setup/">Claude Code و Cursor</a>
+        <a href="/fa/llm-api-usdt-tether-guide/">شارژ تتر ۰٪</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">انتشار روز اول (Day-1) · ۱۲ دسامبر ۲۰۲۶</span>
+      <span>مدل <code dir="ltr">gpt-6.3-astra</code> · کانتکست <code dir="ltr">1.05M</code> · کش <code dir="ltr">0.05x</code> · تتر <code dir="ltr">0%</code></span>
+    </div>
+    <h1>دسترسی به API مدل GPT-6.3 Astra در ایران بدون کارت ارزی: کانتکست ۱.۰۵ میلیون توکن، کش <code dir="ltr">0.05x</code>، Codex CLI و Cursor با شارژ مستقیم تتر ۰٪</h1>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>نکات کلیدی (۲۰۲۶-۱۲-۱۲)</span>
+        <span class="pill pill-ok" dir="ltr">Day-1 Live &middot; 0.05x Cache</span>
+      </div>
+      <ul>
+        <li><strong>فعال‌سازی روز اول (<code dir="ltr">gpt-6.3-astra</code>) روی پروتکل بومی <code dir="ltr">/v1/responses</code>:</strong> مدل استدلالی جدید OpenAI هم‌اکنون با کلید واحد <code dir="ltr">auto</code> روی آدرس استاندارد <code dir="ltr">https://byesu.com/v1</code> برای <strong>Codex CLI</strong>، <strong>Cursor</strong>، <strong>OpenCode</strong> و گردش‌کارهای <strong>n8n</strong> فعال است (در نسل ۶.۳ صرفاً نسخه پرچم‌دار <code dir="ltr">gpt-6.3-astra</code> به‌صورت رسمی منتشر شده است).</li>
+        <li><strong>پنجره کانتکست <code dir="ltr">1,050,000</code> توکن و خواندن کش <code dir="ltr">0.05x</code>:</strong> پشتیبانی از حداکثر <code dir="ltr">922K</code> توکن ورودی و <code dir="ltr">128K</code> توکن خروجی در هر فراخوانی؛ پیشوندهای کش‌شده با ضریب استثنایی <strong dir="ltr"><code dir="ltr">0.05x</code></strong> (۹۵٪ کاهش نسبت به ورودی پایه <code dir="ltr">1.0x</code>) محاسبه می‌شوند که در پروژه‌های بزرگ تفاوت چشمگیری نسبت به مارکاپ <code dir="ltr">+15%–30%</code> و اسپرِد ارزی درگاه‌های واسط محلی ایجاد می‌کند.</li>
+        <li><strong>رتبه دوم شاخص هوش جهانی و مسیریابی ترکیبی:</strong> طبق ارزیابی مستقل Artificial Analysis در تاریخ <code dir="ltr">2026-12-12</code>، مدل <code dir="ltr">GPT-6.3 Astra</code> با اختلاف تنها <code dir="ltr">1</code> امتیاز نسبت به <code dir="ltr">claude-fable-5-2</code> در رتبه دوم شاخص هوش قرار گرفته و هزینه تمام‌شده هر تسک استدلالی را حدود <code dir="ltr">4</code> برابر کاهش می‌دهد.</li>
+        <li><strong>پنل فارسی راست‌به‌چپ (<a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/fa</a>) و شارژ مستقیم تتر با کارمزد <code dir="ltr">0%</code>:</strong> شارژ خودکار از حداقل <strong dir="ltr"><code dir="ltr">$1</code></strong> بدون اشتراک ماهانه (<code dir="ltr">$0/mo</code>) از طریق آدرس اختصاصی دائمی <code dir="ltr">0x</code> روی شبکه <strong><code dir="ltr">BSC (BEP-20)</code></strong> و <strong><code dir="ltr">Arbitrum</code></strong> (قابل برداشت مستقیم از نوبیتکس، والکس، تترلند یا کیف‌پول شخصی در ۱۵ تا ۶۰ ثانیه) یا شبکه <strong><code dir="ltr">TON</code></strong> (~۱۵ ثانیه).</li>
+      </ul>
+    </blockquote>
+
+    <p class="lead">
+      یک روز پس از بازنشستگی کامل شناسه‌های قدیمی <code dir="ltr">gpt-5</code> و <code dir="ltr">o3</code> در ۱۱ دسامبر ۲۰۲۶ (خطای <code dir="ltr">HTTP 404 model_not_found</code>)، انتشار پرچم‌دار <strong><code dir="ltr">gpt-6.3-astra</code></strong> استاندارد جدیدی برای ایجنت‌های کدنویسی و استخراج ساختاریافته JSON ایجاد کرده است. در این راهنمای فنی، مشخصات پروتکلی، نمونه کدهای آماده، تله‌متری واقعی ۱۲ دسامبر ۲۰۲۶ و فرمول دقیق صرفه‌جویی کش <code dir="ltr">0.05x</code> را مرور می‌کنیم.
+    </p>
+
+    <h2 id="model-matrix">۱. مقایسه فنی <code dir="ltr">gpt-6.3-astra</code> با پرچم‌داران فعال کدنویسی و استدلال (۲۰۲۶-۱۲-۱۲)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ویژگی مهندسی</th>
+            <th><code dir="ltr">gpt-6.3-astra</code> (انتشار روز اول)</th>
+            <th><code dir="ltr">gpt-6.2-astra</code></th>
+            <th><code dir="ltr">claude-opus-5-5</code></th>
+            <th><code dir="ltr">claude-fable-5-2</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>پروتکل سیمی بومی</strong></td>
+            <td><code dir="ltr">POST /v1/responses</code> · <code dir="ltr">/v1/chat/completions</code></td>
+            <td><code dir="ltr">POST /v1/responses</code> · <code dir="ltr">/v1/chat/completions</code></td>
+            <td><code dir="ltr">POST /v1/messages</code> · <code dir="ltr">count_tokens</code></td>
+            <td><code dir="ltr">POST /v1/messages</code> · <code dir="ltr">count_tokens</code></td>
+          </tr>
+          <tr>
+            <td><strong>آدرس پایه صحیح (<code dir="ltr">Base URL</code>)</strong></td>
+            <td><code dir="ltr">https://byesu.com/v1</code> (<strong>همراه</strong> با <code dir="ltr">/v1</code>)</td>
+            <td><code dir="ltr">https://byesu.com/v1</code> (همراه با <code dir="ltr">/v1</code>)</td>
+            <td><code dir="ltr">https://byesu.com</code> (<strong>بدون</strong> <code dir="ltr">/v1</code>)</td>
+            <td><code dir="ltr">https://byesu.com</code> (<strong>بدون</strong> <code dir="ltr">/v1</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>ظرفیت کانتکست / سقف خروجی</strong></td>
+            <td><strong dir="ltr"><code dir="ltr">1,050,000</code></strong> (<code dir="ltr">922K</code> ورودی / <code dir="ltr">128K</code> خروجی)</td>
+            <td><code dir="ltr">1,050,000</code> (<code dir="ltr">922K</code> / <code dir="ltr">128K</code>)</td>
+            <td><code dir="ltr">1,000,000</code> / <code dir="ltr">128,000</code> توکن</td>
+            <td><code dir="ltr">1,000,000</code> / <code dir="ltr">128,000</code> توکن</td>
+          </tr>
+          <tr>
+            <td><strong>ضریب خواندن از کش پرامپت</strong></td>
+            <td><strong dir="ltr"><code dir="ltr">0.05x</code></strong> (کش خودکار پیشوند — ۹۵٪ تخفیف)</td>
+            <td><code dir="ltr">0.05x</code> (کش خودکار پیشوند)</td>
+            <td><strong dir="ltr"><code dir="ltr">0.10x</code></strong> (تگ <code dir="ltr">cache_control</code>، نوشتن <code dir="ltr">1.25x</code>)</td>
+            <td><strong dir="ltr"><code dir="ltr">0.10x</code></strong> (تگ <code dir="ltr">cache_control</code>، نوشتن <code dir="ltr">1.25x</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>پارامتر کنترل عمق استدلال</strong></td>
+            <td><code dir="ltr">reasoning.effort</code>: <code dir="ltr">low</code> | <code dir="ltr">medium</code> | <code dir="ltr">high</code> | <code dir="ltr">xhigh</code></td>
+            <td><code dir="ltr">reasoning.effort</code>: <code dir="ltr">low</code>..<code dir="ltr">xhigh</code></td>
+            <td>بلوک <code dir="ltr">thinking</code> + امضای <code dir="ltr">thinking.signature</code></td>
+            <td>استدلال عمیق تحلیلی + <code dir="ltr">thinking.signature</code></td>
+          </tr>
+          <tr>
+            <td><strong>بهترین نقش در معماری تیم</strong></td>
+            <td>ریفکتورهای سنگین در Codex CLI و JSON ساختاریافته</td>
+            <td>خط پشتیبان پایدار با پروفایل تأخیر شناخته‌شده</td>
+            <td>کدنویسی تعاملی سریع در Claude Code (<code dir="ltr">1.86 s</code> p50)</td>
+            <td>ممیزی قراردادها و بازبینی معماری حساس</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-warn">
+      <strong>سه قانون پارامتری مهم هنگام مهاجرت کدها به <code dir="ltr">gpt-6.3-astra</code>:</strong>
+      (۱) به جای پارامتر قدیمی <code dir="ltr">max_tokens</code> حتماً از <code dir="ltr">max_output_tokens</code> (در <code dir="ltr">/v1/responses</code>) یا <code dir="ltr">max_completion_tokens</code> (در <code dir="ltr">/v1/chat/completions</code>) استفاده کنید؛
+      (۲) مقدار <code dir="ltr">reasoning.effort = "none"</code> و <code dir="ltr">temperature != 1</code> مجاز نیست؛
+      (۳) برای جلوگیری از فعال شدن پله کانتکست طولانی <code dir="ltr">272K</code>، ورودی هر نوبت را زیر <strong><code dir="ltr">260,000</code> توکن</strong> نگه دارید.
+    </div>
+
+    <h2 id="quickstart">۲. راه‌اندازی ۶۰ ثانیه‌ای در Codex CLI، Cursor و Python SDK</h2>
+    <h3>الف) تنظیم OpenAI Codex CLI روی پروتکل بومی <code dir="ltr">/v1/responses</code></h3>
+    <p>
+      فایل <code dir="ltr">~/.codex/config.toml</code> را به شکل زیر ویرایش کنید (وجود پسوند <code dir="ltr">/v1</code> در <code dir="ltr">base_url</code> ضروری است):
+    </p>
+<pre dir="ltr"><code dir="ltr">model = "gpt-6.3-astra"
+model_provider = "byesu"
+
+[model_providers.byesu]
+name = "Byesu Dual-Protocol Gateway"
+base_url = "https://byesu.com/v1"
+env_key = "BYESU_API_KEY"
+wire_api = "responses"</code></pre>
+
+    <h3>ب) فراخوانی در Python SDK با فعال‌سازی استدلال <code dir="ltr">high</code> و بررسی شمارنده کش <code dir="ltr">0.05x</code></h3>
+<pre dir="ltr"><code dir="ltr">import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["BYESU_API_KEY"],
+    base_url="https://byesu.com/v1",
+    timeout=180.0,
+)
+
+resp = client.responses.create(
+    model="gpt-6.3-astra",
+    reasoning={"effort": "high"},
+    max_output_tokens=16384,
+    input=[
+        {
+            "role": "developer",
+            "content": "تو معمار ارشد سیستم‌های توزیع‌شده هستی. پاسخ‌ها را دقیق و همراه با تحلیل هم‌زمانی بنویس."
+        },
+        {
+            "role": "user",
+            "content": "الگوی Outbox تراکنشی را برای سرویس پرداخت با PostgreSQL و Kafka طراحی کن."
+        }
+    ],
+)
+
+print(resp.output_text)
+print("Usage &amp; 0.05x cached_tokens:", resp.usage)</code></pre>
+
+    <h3>ج) استفاده هم‌زمان در Cursor و Claude Code + راستی‌آزمایی با <code dir="ltr">llm-latency v0.5.0</code></h3>
+    <p>
+      در <strong>Cursor</strong> (بخش <em>Settings &rarr; Models</em>) شناسه <code dir="ltr">gpt-6.3-astra</code> را اضافه کرده و <em>Override OpenAI Base URL</em> را روی <code dir="ltr">https://byesu.com/v1</code> بگذارید. اگر روی همان سیستم از <strong>Claude Code</strong> استفاده می‌کنید، متغیر <code dir="ltr">ANTHROPIC_BASE_URL</code> را برابر <code dir="ltr">https://byesu.com</code> (<strong>بدون پسوند <code dir="ltr">/v1</code></strong>) تنظیم نمایید تا تداخل <code dir="ltr">/v1/v1/messages</code> رخ ندهد:
+    </p>
+<pre dir="ltr"><code dir="ltr">export LLM_API_KEY="sk-YOUR_BYESU_TOKEN"
+
+# راستی‌آزمایی استریم واقعی SSE، کارکرد کش 0.05x و گرامر strict: true JSON Schema
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api responses \
+  --base-url https://byesu.com/v1 \
+  --model gpt-6.3-astra \
+  -n 5 --detect-fake-stream --verify-cache --verify-schema --markdown
+
+# اسکریپت آفلاین عیب‌یاب متغیرهای محیطی (بدون ارسال بسته شبکه، پوشاندن خودکار sk-***)
+curl -fsSL https://docs.byesu.com/setup/doctor-env.py | python3</code></pre>
+
+    <h2 id="telemetry">۳. جدول تله‌متری واقعی تولید در تاریخ <code dir="ltr">2026-12-12</code> (مجوز باز CC BY 4.0)</h2>
+    <p>
+      داده‌های زیر مستقیماً از پایش ۷ روزه و ترافیک واقعی تولید در داشبورد فارسی <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/benchmarks/fa</a> در تاریخ <strong>۱۲ دسامبر ۲۰۲۶ (۲۱ آذر ۱۴۰۵)</strong> استخراج شده‌اند تا تصویر واقعی تاخیر و نرخ موفقیت مدل‌های مکمل در همان کلید <code dir="ltr">auto</code> مشخص باشد:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>شناسه مدل</th>
+            <th>سازنده</th>
+            <th>نقش پیشنهادی در پروژه</th>
+            <th>دسترس‌پذیری ۷ روزه / موفقیت هفتگی</th>
+            <th>میانه <code dir="ltr">TTFT p50</code> (ثانیه)</th>
+            <th>صدک ۹۵ <code dir="ltr">TTFT p95</code> (ثانیه)</th>
+            <th>سرعت خروجی (<code dir="ltr">tok/s</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code dir="ltr">gpt-6.3-astra</code></td>
+            <td>OpenAI</td>
+            <td>پرچم‌دار Day-1 روی <code dir="ltr">/v1/responses</code> (کش <code dir="ltr">0.05x</code>)</td>
+            <td>فعال در <code dir="ltr">auto</code> (پایش Day-1)</td>
+            <td>سنجش زنده با CLI</td>
+            <td>Timeout <code dir="ltr">&gt;= 180 s</code></td>
+            <td>استریم مستقیم بدون بافر</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-6.2-astra</code></td>
+            <td>OpenAI</td>
+            <td>استدلال سنگین و معماری</td>
+            <td><strong dir="ltr"><code dir="ltr">99.51%</code></strong> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">3.75</code></strong></td>
+            <td><code dir="ltr">17.09</code></td>
+            <td><code dir="ltr">52.3</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-6.2-sol</code></td>
+            <td>OpenAI</td>
+            <td>خروجی ساختاریافته <code dir="ltr">strict: true</code> در n8n</td>
+            <td><code dir="ltr">98.82%</code> (7d) / <strong dir="ltr"><code dir="ltr">99.39%</code></strong> (wk)</td>
+            <td><code dir="ltr">4.30</code></td>
+            <td><code dir="ltr">19.59</code></td>
+            <td><code dir="ltr">25.4</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-6.1-sol</code></td>
+            <td>OpenAI</td>
+            <td>سرویس‌های پایدار سازمانی</td>
+            <td><strong dir="ltr"><code dir="ltr">99.41%</code></strong> (7d) / <strong dir="ltr"><code dir="ltr">99.63%</code></strong> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">3.30</code></strong></td>
+            <td><code dir="ltr">15.36</code></td>
+            <td><code dir="ltr">45.5</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">claude-opus-5-5</code></td>
+            <td>Anthropic</td>
+            <td>ریفکتور چندفایلی در Claude Code</td>
+            <td><strong dir="ltr"><code dir="ltr">99.97%</code></strong> (7d) / <code dir="ltr">99.90%</code> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">1.86</code></strong></td>
+            <td><code dir="ltr">5.17</code></td>
+            <td><strong dir="ltr"><code dir="ltr">133.5</code></strong></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">claude-sonnet-5-5</code></td>
+            <td>Anthropic</td>
+            <td>کدنویسی روزانه و ایجنت‌های MCP</td>
+            <td><strong dir="ltr"><code dir="ltr">99.90%</code></strong> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">1.82</code></strong></td>
+            <td><code dir="ltr">5.55</code></td>
+            <td><code dir="ltr">124.1</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">claude-fable-5-2</code></td>
+            <td>Anthropic</td>
+            <td>تحلیل عمیق منطقی و ممیزی</td>
+            <td><code dir="ltr">99.63%</code> (wk)</td>
+            <td><code dir="ltr">1.88</code></td>
+            <td><code dir="ltr">5.07</code></td>
+            <td><code dir="ltr">131.3</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-4-neon</code></td>
+            <td>Google</td>
+            <td>پردازش چندوجهی سریع با کانتکست 1M</td>
+            <td><code dir="ltr">96.02%</code> (wk)</td>
+            <td><code dir="ltr">6.55</code></td>
+            <td><code dir="ltr">25.88</code></td>
+            <td><code dir="ltr">114.5</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">grok-4.7</code></td>
+            <td>xAI</td>
+            <td>چت‌بات‌های تحلیلی و کد سریع</td>
+            <td><code dir="ltr">98.65%</code> (7d) / <code dir="ltr">98.87%</code> (wk)</td>
+            <td><code dir="ltr">2.78</code></td>
+            <td><code dir="ltr">12.37</code></td>
+            <td><code dir="ltr">64.7</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">deepseek-v4.1-flash</code></td>
+            <td>DeepSeek</td>
+            <td>ربات‌های تلگرام با ترافیک پیام بالا</td>
+            <td><code dir="ltr">98.65%</code> (7d) / <code dir="ltr">96.36%</code> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">2.10</code></strong></td>
+            <td><code dir="ltr">5.66</code></td>
+            <td><strong dir="ltr"><code dir="ltr">211.0</code></strong></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-image-2.6</code></td>
+            <td>OpenAI</td>
+            <td>تولید تصویر 1K/2K/4K (<code dir="ltr">$0.009</code> هر تصویر)</td>
+            <td><code dir="ltr">97.04%</code> (7d) / <strong dir="ltr"><code dir="ltr">99.89%</code></strong> (wk)</td>
+            <td><code dir="ltr">27.0</code> (کل رندر <code dir="ltr">p50</code>)</td>
+            <td><code dir="ltr">56.0</code> (<code dir="ltr">lat p95</code>)</td>
+            <td>نرخ ثابت <code dir="ltr">$0.009</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-3.1-flash-image-ultra</code></td>
+            <td>Google</td>
+            <td>تولید تصویر 1K/2K/4K (<code dir="ltr">$0.007</code> هر تصویر)</td>
+            <td><code dir="ltr">81.80%</code> (wk)</td>
+            <td><code dir="ltr">29.0</code> (کل رندر <code dir="ltr">p50</code>)</td>
+            <td><code dir="ltr">79.5</code> (<code dir="ltr">lat p95</code>)</td>
+            <td>نرخ ثابت <code dir="ltr">$0.007</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="cache-tco">۴. اقتصاد کش <code dir="ltr">0.05x</code> و شارژ مستقیم تتر <code dir="ltr">0%</code> در برابر کارمزد <code dir="ltr">+15%–30%</code> واسطه‌ها</h2>
+    <p>
+      در یک نشست کدنویسی <strong>۱۵ نوبته در Codex CLI یا Cursor</strong> روی مخزن کدی با پیشوند ثابت <code dir="ltr">80,000</code> توکن و <code dir="ltr">15,000</code> توکن تغییرات جدید در هر نوبت:
+    </p>
+    <ul>
+      <li><strong>درگاه واسط تومانی بدون کش پیشوند و با میانگین ۲۰٪ مارکاپ + اختلاف نرخ تبدیل ارز:</strong> <code dir="ltr">15 × 95,000 × 1.20</code> = مصرف معادل <strong><code dir="ltr">1,710,000</code> واحد پایه</strong>.</li>
+      <li><strong>اتصال مستقیم به <code dir="ltr">gpt-6.3-astra</code> در <a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/fa</a> با کش خودکار <code dir="ltr">0.05x</code>:</strong> نوبت اول <code dir="ltr">95,000</code> واحد + ۱۴ نوبت بعدی هر کدام <code dir="ltr">(80,000 × 0.05) + 15,000 = 19,000</code> واحد (<code dir="ltr">266,000</code> واحد) = در مجموع فقط <strong><code dir="ltr">361,000</code> واحد پایه</strong> (بیش از <strong><code dir="ltr">78%</code> صرفه‌جویی واقعی</strong> نسبت به واسطه محلی بدون کش).</li>
+      <li><strong>نکته طلایی حفظ کش:</strong> هرگز زمان لحظه‌ای (<code dir="ltr">new Date().toISOString()</code>) یا شناسه تصادفی را در ابتدای پرامپت سیستم قرار ندهید؛ متغیرهای پویا را به انتهای پیام <code dir="ltr">user</code> منتقل کنید تا هش پیشوند ثابت بماند.</li>
+    </ul>
+
+    <h2 id="faq">۵. پرسش‌های متداول و یادآوری انطباق حقوقی</h2>
+    <h3>سریع‌ترین روش شارژ تتر با کارمزد ۰٪ از صرافی‌های داخلی چیست؟</h3>
+    <p>
+      پس از ورود به پنل فارسی <a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/fa</a> (بخش <strong>Wallet</strong>)، آدرس اختصاصی دائمی <code dir="ltr">0x</code> حساب خود را کپی کنید. از صرافی‌های نوبیتکس، والکس، تترلند یا کیف‌پول شخصی، ارز <code dir="ltr">USDT</code> را روی شبکه کم‌هزینه <strong><code dir="ltr">BSC (BEP-20)</code></strong> یا <strong><code dir="ltr">Arbitrum One</code></strong> (یا شبکه <code dir="ltr">TON</code> با درج Memo اختصاصی <code dir="ltr">BY...</code>) از حداقل <code dir="ltr">$1</code> ارسال نمایید؛ شارژ با کارمزد <code dir="ltr">0%</code> درگاه ظرف ۱۵ تا ۶۰ ثانیه به‌طور خودکار انجام می‌شود و اعلان آن در ربات <code dir="ltr">@byesugy_bot</code> قابل دریافت است.
+    </p>
+    <p>
+      <em>یادآوری حریم خصوصی و انطباق حقوقی:</em> متن پرامپت‌ها و پاسخ‌ها در درگاه ذخیره نمی‌شود و صرفاً متادیتای تعداد توکن برای صورت‌حساب ثبت می‌گردد. پیش از استقرار تجاری، شرایط پروژه و سرورهای خود را با مستندات <a href="https://docs.byesu.com/en/legal/supported-regions" dir="ltr">Supported Regions</a> و <a href="https://docs.byesu.com/en/legal/terms-of-service" dir="ltr">Terms of Service</a> بررسی نمایید.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>نگه‌داری‌شده توسط تیم مهندسی زیرساخت byesu: <a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr">پنل فارسی (byesu.com/fa)</a> &middot; <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr">بنچمارک زنده (benchmarks/fa)</a> &middot; <a href="https://byesu.com/register?aff=RULP&amp;lang=fa" dir="ltr">ثبت‌نام و ساخت کلید</a>.</p>
+      <p><a href="/fa/">&rarr; بازگشت به مرکز فارسی</a> &middot; <a href="/fa/iran-ai-api-gateways-comparison-2026.html">مقایسه درگاه‌های ایران ۲۰۲۶</a> &middot; <a href="/fa/n8n-persian-telegram-ai-bot.html">دانلود ورک‌فلو ربات تلگرام n8n + 4K</a> &middot; <a href="/ru/gpt-6-3-astra-russia-api.html" dir="ltr">Русская версия (RU)</a></p>
+    </div>
+  </footer>
+</body>
+</html>

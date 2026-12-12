@@ -66,7 +66,7 @@
             "name": "مدل پرداخت و محاسبه هزینه متن، کد و تصویر 4K در درگاه دوپروتکلی چگونه است؟",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "شارژ حساب از حداقل ۱ دلار از طریق تتر آن‌چین (شبکه‌های TON، TRC-20 و آدرس اختصاصی 0x در Arbitrum/ERC-20/BSC) با کارمزد ۰٪ پلتفرم و بدون اشتراک ماهانه انجام می‌شود. مدل‌های متنی و کدنویسی به‌صورت مصرفی با فرمول ضرایب نسبی شفاف (۱ برابر ورودی، ۵ برابر خروجی، ۰.۱ برابر خواندن کش پرامپت و ۰.۵ برابر Batch) به کسری از تعرفه رسمی شرکت‌های سازنده محاسبه می‌شوند و تولید تصویر 4K در گروه توکن media نرخ ثابت ۰.۰۰۷ تا ۰.۰۱۰ دلار برای هر تصویر دارد."
+              "text": "شارژ حساب از حداقل ۱ دلار از طریق تتر آن‌چین (شبکه‌های TON، TRC-20 و آدرس اختصاصی 0x در Arbitrum/ERC-20/BSC) با کارمزد ۰٪ پلتفرم و بدون اشتراک ماهانه انجام می‌شود. مدل‌های متنی و کدنویسی به‌صورت مصرفی با فرمول ضرایب نسبی شفاف (۱ برابر ورودی، ۵ برابر خروجی، ۰.۱ برابر خواندن کش کلود، ۰.۰۵ برابر خواندن کش gpt-6.3-astra و ۰.۵ برابر Batch) محاسبه می‌شوند و تولید تصویر 4K روی همان کلید واحد auto نرخ ثابت ۰.۰۰۷ تا ۰.۰۱۰ دلار برای هر تصویر دارد."
             }
           },
           {
@@ -86,7 +86,7 @@
 <body>
   <div class="lang-bar">
     <div class="lang-bar-inner">
-      <span>مرکز مهندسی چندزبانه (۱۹ مشخصه فنی HTML5 بدون جاوااسکریپت):</span>
+      <span>مرکز مهندسی چندزبانه (۲۵ مشخصه فنی HTML5 بدون جاوااسکریپت):</span>
       <div class="lang-links">
         <a href="/" dir="ltr">English (EN)</a>
         <a href="/ru/" dir="ltr">Русский (RU)</a>
@@ -102,11 +102,12 @@
       </a>
       <nav class="nav-links" aria-label="ناوبری فارسی">
         <a href="/fa/" aria-current="page">نمای کلی</a>
-        <a href="/fa/llm-api-usdt-tether-guide/">راهنمای شارژ تتر (USDT)</a>
-        <a href="/fa/n8n-dify-telegram-ai-workflow/">اتصال n8n، Dify و تلگرام</a>
-        <a href="/fa/claude-code-cursor-persian-setup/">تنظیم Claude Code و Cursor</a>
-        <a href="/fa/llm-api-gateway-comparison-fa/">مقایسه معماری درگاه‌ها</a>
-        <a href="https://byesu.com/benchmarks/fa">بنچمارک ۵۵ مدل</a>
+        <a href="/fa/gpt-6-3-astra-iran-api.html">GPT-6.3 Astra</a>
+        <a href="/fa/iran-ai-api-gateways-comparison-2026.html">مقایسه درگاه‌های ایران</a>
+        <a href="/fa/n8n-persian-telegram-ai-bot.html">ربات تلگرام n8n + 4K</a>
+        <a href="/fa/claude-code-cursor-persian-setup/">Claude Code و Cursor</a>
+        <a href="/fa/llm-api-usdt-tether-guide/">شارژ تتر ۰٪</a>
+        <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa">بنچمارک فارسی</a>
       </nav>
     </div>
   </header>
@@ -123,44 +124,56 @@
 
     <blockquote class="takeaways" aria-labelledby="key-takeaways">
       <div class="takeaways-title" id="key-takeaways">
-        <span>نکات کلیدی فنی — بروزرسانی ۱۲ دسامبر ۲۰۲۶</span>
-        <span class="pill pill-danger">مهاجرت ۱۱ و ۱۵ دسامبر ۲۰۲۶</span>
+        <span>نکات کلیدی (۲۰۲۶-۱۲-۱۲)</span>
+        <span class="pill pill-ok" dir="ltr">Day-1 GPT-6.3 Astra &middot; Dec 2026</span>
       </div>
       <ul>
-        <li><strong>تله‌متری ترافیک واقعی برای <code dir="ltr">55</code> مدل فعال (<code dir="ltr">50</code> مدل متنی/کدنویسی + <code dir="ltr">5</code> مدل تصویر 4K، حداقل <code dir="ltr">500</code> درخواست در هر مدل):</strong> مدل <code dir="ltr">claude-opus-5-5</code> دارای <strong dir="ltr"><code dir="ltr">1.86 s</code> TTFT p50 / <code dir="ltr">5.17 s</code> p95</strong> (نرخ موفقیت <code dir="ltr">99.90%</code> و سرعت <code dir="ltr">133.5 tok/s</code>)، مدل <code dir="ltr">claude-sonnet-5-5</code> دارای <strong dir="ltr"><code dir="ltr">1.82 s</code> p50 / <code dir="ltr">5.55 s</code> p95</strong>، مدل <code dir="ltr">gpt-6.2-sol</code> دارای <strong dir="ltr"><code dir="ltr">4.30 s</code> p50 / <code dir="ltr">19.59 s</code> p95</strong> و <code dir="ltr">deepseek-v4.1-flash</code> دارای سرعت خروجی <strong dir="ltr"><code dir="ltr">204.8 tok/s</code></strong> است (<a href="https://byesu.com/benchmarks/fa">جدول کامل فارسی</a>).</li>
+        <li><strong>انتشار روز اول <code dir="ltr">gpt-6.3-astra</code> (کانتکست <code dir="ltr">1.05M</code>، کش <code dir="ltr">0.05x</code>) و تله‌متری <code dir="ltr">2026-12-12</code>:</strong> پرچم‌دار جدید OpenAI روی <a href="/fa/gpt-6-3-astra-iran-api.html"><code dir="ltr">https://byesu.com/v1</code></a> فعال است. در ترافیک واقعی تولید، مدل <code dir="ltr">claude-opus-5-5</code> دارای <strong dir="ltr"><code dir="ltr">1.86 s</code> TTFT p50 / <code dir="ltr">5.17 s</code> p95</strong> (دسترس‌پذیری ۷ روزه <code dir="ltr">99.97%</code> و سرعت <code dir="ltr">133.5 tok/s</code>)، مدل <code dir="ltr">claude-sonnet-5-5</code> دارای <strong dir="ltr"><code dir="ltr">1.82 s</code> p50 / <code dir="ltr">5.55 s</code> p95</strong>، مدل <code dir="ltr">gpt-6.2-sol</code> دارای <strong dir="ltr"><code dir="ltr">4.30 s</code> p50 / <code dir="ltr">19.59 s</code> p95</strong> و <code dir="ltr">deepseek-v4.1-flash</code> دارای سرعت خروجی <strong dir="ltr"><code dir="ltr">211.0 tok/s</code></strong> است (<a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa">داشبورد کامل فارسی</a>).</li>
         <li><strong>تغییرات مهم مدل‌ها در دسامبر ۲۰۲۶:</strong> در تاریخ <strong>۱۱ دسامبر ۲۰۲۶</strong> شرکت OpenAI شناسه‌های <code dir="ltr">gpt-5</code>، <code dir="ltr">gpt-5-mini</code>، <code dir="ltr">o3</code> و <code dir="ltr">o3-pro</code> را متوقف کرد (خطای <code dir="ltr">HTTP 404</code> &larr; جایگزینی با <code dir="ltr">gpt-6.2-sol</code> و <code dir="ltr">gpt-6.1-sol</code>)؛ در <strong>۱۵ دسامبر ۲۰۲۶</strong> نیز گوگل مدل <code dir="ltr">gemini-4-argon</code> را به‌طور خودکار به <code dir="ltr">gemini-4-carbon</code> (<code dir="ltr">14.21 s</code> p50) هدایت می‌کند، بنابراین برای پاسخ سریع‌تر شناسه <code dir="ltr">gemini-4-neon</code> (<code dir="ltr">6.55 s</code> p50) را صراحتاً پین کنید.</li>
         <li><strong>اعتبارسنجی ۵ مرحله‌ای پروتکل با <code dir="ltr">llm-latency v0.5.0</code>:</strong> بررسی خودکار (۱) تأخیر استریم <code dir="ltr">TTFT p50/p95</code>، (۲) تشخیص بافر شدن جعلی SSE با آستانه <code dir="ltr">burst_ratio &gt;= 0.80</code> زیر <code dir="ltr">5 ms</code>، (۳) صحت رمزنگاری <code dir="ltr">thinking.signature</code> (رد دستکاری <code dir="ltr">1</code> بایتی با کد <code dir="ltr">HTTP 400</code>)، (۴) کش پرامپت <code dir="ltr">0.1x</code> روی پیشوند <code dir="ltr">~2,400</code> توکنی و (۵) اسکیمای <code dir="ltr">strict: true</code>.</li>
         <li><strong>شارژ آن‌چین تتر از <code dir="ltr">$1</code> با کارمزد <code dir="ltr">0%</code> پلتفرم در <a href="https://byesu.com/fa" dir="ltr">byesu.com/fa</a>:</strong> پشتیبانی از تتر روی شبکه <code dir="ltr">TON</code> (~<code dir="ltr">15 s</code>)، آدرس اختصاصی <code dir="ltr">0x</code> در <code dir="ltr">Arbitrum</code> / <code dir="ltr">ERC-20</code> / <code dir="ltr">BSC</code> (<code dir="ltr">15–60 s</code>) و <code dir="ltr">TRC-20</code>؛ محاسبه متن بر پایه ضرایب شفاف (<code dir="ltr">1x</code> ورودی · <code dir="ltr">5x</code> خروجی · <code dir="ltr">0.1x</code> کش · <code dir="ltr">0.5x</code> Batch) و تولید تصویر 4K با نرخ ثابت <strong dir="ltr"><code dir="ltr">$0.007–$0.010</code></strong>.</li>
       </ul>
     </blockquote>
 
-    <h2 id="fa-guides">۱. پنج راهنمای تخصصی مهندسی به زبان فارسی</h2>
+    <h2 id="fa-guides">۱. هشت راهنمای تخصصی مهندسی به زبان فارسی (بروزرسانی ۲۰۲۶-۱۲-۱۲)</h2>
     <div class="card-grid">
       <article class="card">
-        <h3><a href="/fa/llm-api-usdt-tether-guide/">۱. راهنمای دسترسی و شارژ API با تتر (USDT TRC-20 / TON / Arbitrum) از ۱ دلار &larr;</a></h3>
-        <p>تحلیل هزینه کل مالکیت (TCO) در برابر کارت‌های مجازی، مقایسه شبکه‌های تتر، جدول ضرایب نسبی مدل‌های متنی و تعرفه ثابت تصاویر 4K (<code dir="ltr">$0.007–$0.010</code>).</p>
+        <h3><a href="/fa/gpt-6-3-astra-iran-api.html">۱. دسترسی Day-1 به API مدل GPT-6.3 Astra بدون کارت ارزی &larr;</a></h3>
+        <p>پروتکل بومی <code dir="ltr">/v1/responses</code> برای Codex CLI و Cursor، پنجره کانتکست <code dir="ltr">1.05M</code> توکن، خواندن کش <code dir="ltr">0.05x</code> و شارژ مستقیم تتر <code dir="ltr">0%</code>.</p>
       </article>
       <article class="card">
-        <h3><a href="/fa/n8n-dify-telegram-ai-workflow/">۲. آموزش اتصال به n8n، Dify و ربات تلگرام + Strict JSON Schema &larr;</a></h3>
-        <p>رفع قطعی خطای <code dir="ltr">HTTP 400 invalid_json_schema</code>، جداسازی توکن‌های <code dir="ltr">auto</code> و <code dir="ltr">media</code> برای تولید تصویر 4K و تنظیم Timeout بر اساس <code dir="ltr">TTFT p95</code>.</p>
+        <h3><a href="/fa/iran-ai-api-gateways-comparison-2026.html">۲. مقایسه فنی درگاه‌های API هوش مصنوعی در ایران (۲۰۲۶) &larr;</a></h3>
+        <p>ارزیابی فنی <code dir="ltr">AvalAI</code>، <code dir="ltr">IranRouter</code>، <code dir="ltr">1xAi</code>، <code dir="ltr">Hormouz AI</code>، <code dir="ltr">OpenRouter</code> و <code dir="ltr">Byesu</code>: تست اصالت <code dir="ltr">thinking.signature</code>، کش <code dir="ltr">0.1x</code>/<code dir="ltr">0.05x</code> و مقایسه شارژ تتر <code dir="ltr">0%</code> در برابر مارکاپ <code dir="ltr">+15%–30%</code>.</p>
       </article>
       <article class="card">
-        <h3><a href="/fa/claude-code-cursor-persian-setup/">۳. تنظیم حرفه‌ای Claude Code، Cursor و Cline با کش ۰.۱ برابر &larr;</a></h3>
-        <p>قانون طلایی <code dir="ltr">ANTHROPIC_BASE_URL=https://byesu.com</code> بدون پسوند <code dir="ltr">/v1</code>، جلوگیری از خطای <code dir="ltr">/v1/v1/messages 404</code> و حفظ زنجیره استدلال <code dir="ltr">thinking.signature</code>.</p>
+        <h3><a href="/fa/n8n-persian-telegram-ai-bot.html">۳. ساخت ربات تلگرام هوش مصنوعی و تصویر 4K (<code dir="ltr">$0.007</code>) با n8n &larr;</a></h3>
+        <p>دانلود مستقیم فایل آماده <a href="/fa/n8n-persian-telegram-ai-4k-bot.json" download><code dir="ltr">n8n-persian-telegram-ai-4k-bot.json</code></a> و پیش‌تست ۱۵ ثانیه‌ای با اسکریپت <code dir="ltr">api_check.py</code>.</p>
       </article>
       <article class="card">
-        <h3><a href="/fa/llm-api-gateway-comparison-fa/">۴. مقایسه معماری درگاه‌های API هوش مصنوعی در سال ۲۰۲۶ &larr;</a></h3>
-        <p>بررسی فنی پروتکل بومی <code dir="ltr">/v1/messages</code> و <code dir="ltr">/v1/responses</code>، کارمزد شارژ <code dir="ltr">0%</code> در برابر <code dir="ltr">5.5%–8%</code>، تله‌متری عمومی CC BY 4.0 و روش تست مستقل فیک‌استریمینگ.</p>
+        <h3><a href="/fa/llm-api-usdt-tether-guide/">۴. راهنمای شارژ API با تتر (USDT BSC / Arbitrum / TON / TRC-20) از ۱ دلار &larr;</a></h3>
+        <p>تحلیل هزینه کل مالکیت (TCO) در برابر کارت‌های مجازی، آدرس اختصاصی دائمی <code dir="ltr">0x</code> بدون Memo و تعرفه ثابت تصاویر 4K (<code dir="ltr">$0.007–$0.010</code>).</p>
       </article>
       <article class="card">
-        <h3><a href="https://byesu.com/fa">۵. پنل فارسی، بنچمارک زنده و ابزار محلی <code dir="ltr">api-check</code> &larr;</a></h3>
-        <p>ورود مستقیم به <a href="https://byesu.com/fa" dir="ltr">byesu.com/fa</a>، مشاهده جدول زنده <a href="https://byesu.com/benchmarks/fa" dir="ltr">byesu.com/benchmarks/fa</a> و دانلود اسکریپت تست محلی با پوشاندن خودکار کلید در <a href="https://github.com/amdmsz/ai-api-china-guide/tree/main/tools/api-check" dir="ltr">ai-api-china-guide/tools/api-check</a>.</p>
+        <h3><a href="/fa/n8n-dify-telegram-ai-workflow/">۵. آموزش اتصال به n8n، Dify و Strict JSON Schema &larr;</a></h3>
+        <p>رفع خطای <code dir="ltr">HTTP 400 invalid_json_schema</code>، مدیریت کلید واحد <code dir="ltr">auto</code> برای متن و تصویر 4K و تنظیم Timeout بر اساس <code dir="ltr">TTFT p95</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/fa/claude-code-cursor-persian-setup/">۶. تنظیم حرفه‌ای Claude Code، Cursor و Cline با کش ۰.۱ برابر &larr;</a></h3>
+        <p>قانون طلایی <code dir="ltr">ANTHROPIC_BASE_URL=https://byesu.com</code> بدون پسوند <code dir="ltr">/v1</code>، جلوگیری از خطای <code dir="ltr">/v1/v1/messages 404</code> و حفظ امضای <code dir="ltr">thinking.signature</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/fa/llm-api-gateway-comparison-fa/">۷. پروتکل ۵ تست سیمی تشخیص فیک‌استریمینگ و اصالت درگاه &larr;</a></h3>
+        <p>ممیزی سوکت استریم SSE (<code dir="ltr">burst_ratio &gt;= 0.80</code> زیر <code dir="ltr">5ms</code>) و امضای رمزنگاری با ابزار متن‌باز <code dir="ltr">amdmsz/llm-latency v0.5.0</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://byesu.com/fa?aff=RULP&amp;lang=fa">۸. پنل فارسی راست‌به‌چپ و داشبورد بنچمارک زنده &larr;</a></h3>
+        <p>ورود مستقیم به کنسول ۸ زبانه <a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/fa</a>، مشاهده تله‌متری <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/benchmarks/fa</a> و اسکریپت محلی <a href="https://github.com/amdmsz/ai-api-china-guide/tree/main/tools/api-check" dir="ltr">tools/api-check</a>.</p>
       </article>
     </div>
 
     <h2 id="latency-table">۲. خلاصه بنچمارک تأخیر واقعی مدل‌های پرچم‌دار (دیتاست CC BY 4.0 — دسامبر ۲۰۲۶)</h2>
     <p>
-      داده‌های زیر حاصل تجمیع ترافیک واقعی تولید در بازه <code dir="ltr">2026-11-30</code> تا <code dir="ltr">2026-12-06</code> با حداقل <code dir="ltr">500</code> فراخوانی برای هر مدل است (فایل خام JSON در <a href="https://byesu.com/benchmarks/latest.json" dir="ltr">byesu.com/benchmarks/latest.json</a> و داشبورد فارسی در <a href="https://byesu.com/benchmarks/fa" dir="ltr">byesu.com/benchmarks/fa</a>):
+      داده‌های زیر حاصل تجمیع ترافیک واقعی تولید در بازه <code dir="ltr">2026-11-30</code> تا <code dir="ltr">2026-12-06</code> (بروزرسانی <code dir="ltr">2026-12-12</code>) است (فایل خام JSON در <a href="https://byesu.com/benchmarks/latest.json" dir="ltr">byesu.com/benchmarks/latest.json</a> و داشبورد فارسی در <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/benchmarks/fa</a>):
     </p>
     <div class="table-wrap">
       <table>
@@ -233,10 +246,10 @@
           <tr>
             <td><code dir="ltr">deepseek-v4.1-flash</code></td>
             <td><code dir="ltr">/v1/chat/completions</code></td>
-            <td><strong dir="ltr"><code dir="ltr">2.50 s</code></strong></td>
-            <td><strong dir="ltr"><code dir="ltr">8.86 s</code></strong></td>
-            <td><code dir="ltr">3.5x</code></td>
-            <td><strong dir="ltr"><code dir="ltr">204.8 tok/s</code></strong></td>
+            <td><strong dir="ltr"><code dir="ltr">2.10 s</code></strong></td>
+            <td><strong dir="ltr"><code dir="ltr">5.66 s</code></strong></td>
+            <td><code dir="ltr">2.7x</code></td>
+            <td><strong dir="ltr"><code dir="ltr">211.0 tok/s</code></strong></td>
             <td><code dir="ltr">&gt;= 45 s</code> (بالاترین نرخ استریم توکن)</td>
           </tr>
         </tbody>

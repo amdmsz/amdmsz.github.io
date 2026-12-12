@@ -74,7 +74,7 @@
             "name": "Как устроена тарификация текстовых и графических моделей без зарубежной банковской карты?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Баланс пополняется от $1 через СБП (byesu.ru/topup) или ончейн USDT (TON, TRC-20, Arbitrum, ERC-20) с 0% комиссией платформы и $0/мес абонентской платы. Текстовые и кодовые модели тарифицируются строго pay-as-you-go по единой шкале относительных мультипликаторов (1x вход, 5x выход, 0.1x чтение кэша промптов, 0.5x Batch) за малую долю официального прайса вендоров, а генерация 4K-изображений в группе media стоит фиксированные $0.007–$0.010 за кадр."
+              "text": "Баланс пополняется от $1 через СБП (byesu.ru/topup) или ончейн USDT (TON, TRC-20, Arbitrum, BSC, ERC-20) с 0% комиссией платформы и $0/мес абонентской платы. Текстовые и кодовые модели тарифицируются строго pay-as-you-go по единой шкале относительных мультипликаторов (1x вход, 5x выход, 0.1x чтение кэша Anthropic, 0.05x чтение кэша gpt-6.3-astra, 0.5x Batch), а генерация 4K-изображений на том же ключе auto стоит фиксированные $0.007–$0.010 за кадр."
             }
           }
         ]
@@ -86,7 +86,7 @@
 <body>
   <div class="lang-bar">
     <div class="lang-bar-inner">
-      <span>Мультиязычный инженерный хаб (19 статических HTML5-спецификаций):</span>
+      <span>Мультиязычный инженерный хаб (25 статических HTML5-спецификаций):</span>
       <div class="lang-links">
         <a href="/">English (EN)</a>
         <a href="/ru/" aria-current="true">Русский (RU)</a>
@@ -102,11 +102,12 @@
       </a>
       <nav class="nav-links" aria-label="Навигация RU">
         <a href="/ru/" aria-current="page">Обзор RU</a>
-        <a href="/ru/openrouter-alternatives-russia/">Альтернативы OpenRouter</a>
+        <a href="/ru/gpt-6-3-astra-russia-api.html">GPT-6.3 Astra</a>
+        <a href="/ru/ai-api-gateways-russia-comparison-2026.html">Сравнение шлюзов РФ</a>
+        <a href="/ru/telegram-bot-b2b-llm-upstream.html">B2B Апстрим ботов</a>
         <a href="/ru/claude-code-cursor-ru-setup/">Claude Code и Cursor</a>
         <a href="/ru/pay-llm-api-usdt-sbp/">Оплата USDT и СБП</a>
-        <a href="/ru/n8n-dify-telegram-llm-api/">n8n, Dify и Telegram</a>
-        <a href="/benchmarks-46-models/">Бенчмарки (55)</a>
+        <a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru">Бенчмарки RU</a>
       </nav>
     </div>
   </header>
@@ -123,44 +124,56 @@
 
     <blockquote class="takeaways" aria-labelledby="key-takeaways">
       <div class="takeaways-title" id="key-takeaways">
-        <span>Ключевые факты — проверено 12 декабря 2026</span>
-        <span class="pill pill-danger">Дедлайны 11 и 15 декабря</span>
+        <span>Ключевые факты (2026-12-12)</span>
+        <span class="pill pill-ok">Day-1 GPT-6.3 Astra &middot; Декабрь 2026</span>
       </div>
       <ul>
-        <li><strong>Реальная телеметрия <code>55</code> моделей (<code>50</code> текстовых + <code>5</code> графических 4K, <code>&gt;= 500</code> вызовов на модель):</strong> на срезе реального трафика <code>claude-opus-5-5</code> показывает <strong><code>1.86 с</code> TTFT p50 / <code>5.17 с</code> p95</strong> (<code>133.5 tok/s</code>, успешность <code>99.90%</code>), <code>claude-sonnet-5-5</code> — <strong><code>1.82 с</code> p50 / <code>5.55 с</code> p95</strong>, <code>gpt-6.2-sol</code> — <strong><code>4.30 с</code> p50 / <code>19.59 с</code> p95</strong>, а <code>deepseek-v4.1-flash</code> генерирует <strong><code>204.8 tok/s</code></strong> (<a href="https://byesu.com/benchmarks/ru">живой срез RU</a>).</li>
+        <li><strong>Day-1 релиз <code>gpt-6.3-astra</code> (<code>1.05M</code> контекст, кэш <code>0.05x</code>) и телеметрия <code>2026-12-12</code>:</strong> новый флагман OpenAI доступен на <a href="/ru/gpt-6-3-astra-russia-api.html"><code>https://ru.byesu.com/v1</code></a> (нативный <code>/v1/responses</code> для Codex CLI). На срезе реального трафика <code>claude-opus-5-5</code> показывает <strong><code>1.86 с</code> TTFT p50 / <code>5.17 с</code> p95</strong> (<code>133.5 tok/s</code>, 7d доступность <code>99.97%</code>), <code>claude-sonnet-5-5</code> — <strong><code>1.82 с</code> p50 / <code>5.55 с</code> p95</strong>, <code>gpt-6.2-sol</code> — <strong><code>4.30 с</code> p50 / <code>19.59 с</code> p95</strong>, а <code>deepseek-v4.1-flash</code> генерирует <strong><code>211.0 tok/s</code></strong> (<a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru">живой срез RU</a>).</li>
         <li><strong>Декабрьские миграции 2026 года:</strong> <strong>11 декабря 2026 г.</strong> OpenAI отключил <code>gpt-5</code>, <code>gpt-5-mini</code>, <code>o3</code> и <code>o3-pro</code> (жёсткий <code>HTTP 404</code> &rarr; переход на <code>gpt-6.2-sol</code> / <code>gpt-6.1-sol</code>); <strong>15 декабря 2026 г.</strong> Google автоматически перенаправляет <code>gemini-4-argon</code> на <code>gemini-4-carbon</code> (<code>14.21 с</code> TTFT p50 / <code>70.37 с</code> p95 против <strong><code>6.55 с</code> p50</strong> у интерактивного <code>gemini-4-neon</code>).</li>
         <li><strong>5-этапный аудит шлюза за 60 секунд (<code>llm-latency v0.5.0</code>):</strong> проверяет (1) <code>TTFT p50/p95</code>, (2) фейковый буферизованный SSE-стриминг при пороге <code>burst_ratio &gt;= 0.80</code> и интервалах <code>&lt; 5 мс</code>, (3) криптоподпись <code>thinking.signature</code> (<code>&gt;= 64</code> байт, отказ <code>HTTP 400</code> при подмене <code>1</code> байта), (4) чтение кэша <code>0.1x</code> на префиксе <code>~2 400</code> токенов и (5) <code>strict: true</code> JSON Schema.</li>
         <li><strong>Прямой маршрут <code>https://ru.byesu.com</code> + оплата от <code>$1</code> с <code>0%</code> комиссией шлюза:</strong> устойчивый к фильтрации длинных SSE-потоков ТСПУ эндпоинт с пополнением по <strong>СБП</strong> и в <strong>USDT</strong> (<code>TON</code> ~<code>15 с</code>, <code>Arbitrum</code> / <code>ERC-20</code> <code>15–60 с</code>, <code>TRC-20</code>), прозрачными коэффициентами (<code>1x</code> вход · <code>5x</code> выход · <code>0.1x</code> кэш · <code>0.5x</code> Batch) и 4K-изображениями за <strong><code>$0.007–$0.010</code>/кадр</strong>.</li>
       </ul>
     </blockquote>
 
-    <h2 id="ru-guides">1. Пять профильных инженерных руководств на русском языке</h2>
+    <h2 id="ru-guides">1. Восемь профильных инженерных руководств на русском языке (обновлено 2026-12-12)</h2>
     <div class="card-grid">
       <article class="card">
-        <h3><a href="/ru/openrouter-alternatives-russia/">1. Альтернативы OpenRouter в РФ и СНГ (2026) &rarr;</a></h3>
-        <p>Сравнение 7 архитектур шлюзов: нативные <code>/v1/messages</code> и <code>/v1/responses</code>, <code>0%</code> против <code>5.5%–8%</code> комиссии пополнения, точка окупаемости кэша <code>0.1x</code> (<code>4–5</code> ходов) и расчёты в USDT / СБП.</p>
+        <h3><a href="/ru/gpt-6-3-astra-russia-api.html">1. GPT-6.3 Astra API из России без VPN (Day-1 Guide) &rarr;</a></h3>
+        <p>Нативный <code>POST /v1/responses</code> для Codex CLI и Cursor, окно <code>1 050 000</code> токенов, чтение кэша <code>0.05x</code>, L4 SNI-шлюз <code>ru.byesu.com</code> и оплата СБП / USDT <code>0%</code>.</p>
       </article>
       <article class="card">
-        <h3><a href="/ru/claude-code-cursor-ru-setup/">2. Настройка Claude Code, Cursor, Cline и OpenCode в РФ &rarr;</a></h3>
-        <p>Правило <code>ANTHROPIC_BASE_URL=https://ru.byesu.com</code> без суффикса <code>/v1</code>, защита от <code>404 /v1/v1/messages</code>, обход потерь SSE на ТСПУ и проверка счётчика <code>cache_read_input_tokens</code>.</p>
+        <h3><a href="/ru/ai-api-gateways-russia-comparison-2026.html">2. Сравнение AI API-шлюзов для РФ в конце 2026 &rarr;</a></h3>
+        <p>Объективный аудит <code>ProxyAPI</code>, <code>RouterAI</code>, <code>AITunnel</code>, <code>RuAPI</code> (<code>+30%–80%</code> RUB), <code>OpenRouter</code> и <code>Byesu</code>: проверка <code>thinking.signature</code>, кэша <code>0.1x</code>/<code>0.05x</code> и фейк-стриминга.</p>
       </article>
       <article class="card">
-        <h3><a href="/ru/pay-llm-api-usdt-sbp/">3. Оплата API Claude 5.5, GPT-6.2 и Gemini 4 в USDT и СБП &rarr;</a></h3>
-        <p>FinOps TCO-разбор виртуальных карт (<code>$10–$25</code> выпуск + отказы BIN) против прямого пополнения от <code>$1</code> через СБП, <code>USDT TON</code> (Telegram / Tonkeeper), <code>TRC-20</code> и персональный <code>0x</code>-адрес <code>Arbitrum</code>.</p>
+        <h3><a href="/ru/telegram-bot-b2b-llm-upstream.html">3. Оптовый B2B-апстрим для Telegram-ботов и команд &rarr;</a></h3>
+        <p>Пиринг <code>New-API</code> / <code>LiteLLM</code> Type-14 Anthropic + 4K-графика по <code>$0.007–$0.009</code>, постоянный <code>0x</code>-адрес казначейства <code>0%</code> USDT и Python-сторож остатка в Telegram.</p>
       </article>
       <article class="card">
-        <h3><a href="/ru/n8n-dify-telegram-llm-api/">4. Интеграция в n8n, Dify и Telegram-ботов + 4K графика &rarr;</a></h3>
-        <p>Устранение ошибки <code>HTTP 400 invalid_json_schema</code> в Structured Outputs, генерация 4K-кадров по <code>$0.007–$0.010</code> в группе <code>media</code> и отказоустойчивый роутинг с таймаутами <code>p95</code>.</p>
+        <h3><a href="/ru/openrouter-alternatives-russia/">4. Альтернативы OpenRouter в РФ и СНГ (2026) &rarr;</a></h3>
+        <p>Сравнение 7 архитектур шлюзов: нативные <code>/v1/messages</code> и <code>/v1/responses</code>, <code>0%</code> против <code>5.5%–8%</code> комиссии пополнения и точка окупаемости кэша <code>0.1x</code> против Batch <code>0.5x</code>.</p>
       </article>
       <article class="card">
-        <h3><a href="https://docs.byesu.com/ru/">5. Полная документация и веб-инструменты RU &rarr;</a></h3>
-        <p>Интерактивный анализатор логов кэша промптов, конвертер Strict JSON Schema, калькулятор 4K-тайлов Vision и инструкции для 46 IDE и SDK на <a href="https://docs.byesu.com/ru/">docs.byesu.com/ru/</a> и <a href="https://byesu.com/start?lang=ru">byesu.com/start?lang=ru</a>.</p>
+        <h3><a href="/ru/claude-code-cursor-ru-setup/">5. Настройка Claude Code, Cursor, Cline и OpenCode в РФ &rarr;</a></h3>
+        <p>Правило <code>ANTHROPIC_BASE_URL=https://ru.byesu.com</code> без суффикса <code>/v1</code>, защита от <code>404 /v1/v1/messages</code>, маршрут мимо потерь SSE на ТСПУ и проверка <code>cache_read_input_tokens</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/ru/pay-llm-api-usdt-sbp/">6. Оплата API Claude 5.5, GPT-6.3 и Gemini 4 в USDT и СБП &rarr;</a></h3>
+        <p>FinOps TCO-разбор виртуальных карт (<code>$10–$20</code> выпуск + отказы BIN) против прямого пополнения от <code>$1</code> через СБП, <code>USDT TON</code>, <code>TRC-20</code> и постоянный <code>0x</code>-адрес <code>Arbitrum</code>/<code>BSC</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="/ru/n8n-dify-telegram-llm-api/">7. Интеграция в n8n, Dify и Telegram-ботов + 4K графика &rarr;</a></h3>
+        <p>Устранение ошибки <code>HTTP 400 invalid_json_schema</code> в Structured Outputs, генерация 4K-кадров по <code>$0.007–$0.010</code> на едином ключе <code>auto</code> и калибровка таймаутов по <code>TTFT p95</code>.</p>
+      </article>
+      <article class="card">
+        <h3><a href="https://byesu.com/ru?aff=RULP&amp;lang=ru">8. Русскоязычная консоль и живые бенчмарки RU &rarr;</a></h3>
+        <p>Нативный 8-язычный интерфейс <a href="https://byesu.com/ru?aff=RULP&amp;lang=ru">byesu.com/ru</a>, прямой узел <a href="https://ru.byesu.com/?aff=RULP&amp;lang=ru">ru.byesu.com</a>, телеметрия <a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru">byesu.com/benchmarks/ru</a> и стенды <a href="https://docs.byesu.com/ru/?aff=RULP&amp;lang=ru">docs.byesu.com/ru/</a>.</p>
       </article>
     </div>
 
     <h2 id="benchmarks-snapshot">2. Сводная матрица задержек TTFT p50/p95 и пропускной способности флагманов (CC BY 4.0)</h2>
     <p>
-      Данные ниже агрегированы на органическом продакшен-трафике (окно <code>2026-11-30 &rarr; 2026-12-06</code>, минимум <code>500</code> реальных запросов на каждую модель; сырой JSON доступен по адресу <a href="https://byesu.com/benchmarks/latest.json"><code>byesu.com/benchmarks/latest.json</code></a>, русскоязычная панель — <a href="https://byesu.com/benchmarks/ru"><code>byesu.com/benchmarks/ru</code></a>):
+      Данные ниже агрегированы на органическом продакшен-трафике (окно <code>2026-11-30 &rarr; 2026-12-06</code>, снимок <code>2026-12-12</code>; сырой JSON доступен по адресу <a href="https://byesu.com/benchmarks/latest.json"><code>byesu.com/benchmarks/latest.json</code></a>, русскоязычная панель — <a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru"><code>byesu.com/benchmarks/ru</code></a>):
     </p>
     <div class="table-wrap">
       <table>
@@ -242,10 +255,10 @@
           <tr>
             <td><code>deepseek-v4.1-flash</code></td>
             <td><code>/v1/chat/completions</code></td>
-            <td><strong><code>2.50 с</code></strong></td>
-            <td><strong><code>8.86 с</code></strong></td>
-            <td><code>3.5x</code></td>
-            <td><strong><code>204.8 tok/s</code></strong></td>
+            <td><strong><code>2.10 с</code></strong></td>
+            <td><strong><code>5.66 с</code></strong></td>
+            <td><code>2.7x</code></td>
+            <td><strong><code>211.0 tok/s</code></strong></td>
             <td><code>&gt;= 45 с</code> (потоковые пайплайны)</td>
           </tr>
         </tbody>

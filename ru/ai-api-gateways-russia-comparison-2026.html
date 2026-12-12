@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сравнение AI API-шлюзов для РФ в конце 2026 (ProxyAPI, RouterAI, AITunnel, RuAPI, OpenRouter, Byesu): аудит thinking.signature, кэша 0.1x/0.05x и оплаты СБП / USDT 0%</title>
+  <meta name="description" content="Объективное архитектурное сравнение AI API-шлюзов в России (декабрь 2026): ProxyAPI, RouterAI, AITunnel, RuAPI (+30%–80% RUB), OpenRouter (5.5%–8% комиссия) и двухпротокольный Byesu (ru.byesu.com, кэш 0.1x/0.05x, СБП и USDT 0%). Методика проверки через llm-latency --full-audit.">
+  <link rel="canonical" href="https://amdmsz.github.io/ru/ai-api-gateways-russia-comparison-2026.html">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/openrouter-alternatives-prompt-caching/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/ai-api-gateways-russia-comparison-2026.html">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/iran-ai-api-gateways-comparison-2026.html">
+  <link rel="alternate" hreflang="x-default" href="https://amdmsz.github.io/openrouter-alternatives-prompt-caching/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Сравнение архитектуры AI API-шлюзов для РФ в конце 2026: ProxyAPI, RouterAI, AITunnel, RuAPI, OpenRouter, Byesu">
+  <meta property="og:description" content="Пятимерный протокольный аудит thinking.signature, кэша 0.1x/0.05x, фейкового SSE-стриминга (llm-latency --full-audit) и экономики СБП vs USDT 0%.">
+  <meta property="og:url" content="https://amdmsz.github.io/ru/ai-api-gateways-russia-comparison-2026.html">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Сравнение архитектуры AI API-шлюзов для РФ в конце 2026 (ProxyAPI, RouterAI, AITunnel, RuAPI, OpenRouter, Byesu): аудит thinking.signature, кэша 0.1x/0.05x, фейкового стриминга и оплаты (СБП vs USDT 0%)",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "ru",
+        "url": "https://amdmsz.github.io/ru/ai-api-gateways-russia-comparison-2026.html",
+        "proficiencyLevel": "Expert",
+        "author": {
+          "@type": "Organization",
+          "name": "Byesu Infrastructure Engineering",
+          "url": "https://byesu.com/ru?aff=RULP&lang=ru"
+        },
+        "description": "Инженерное сравнение российских рублёвых агрегаторов (ProxyAPI, RouterAI, AITunnel, RuAPI), OpenRouter, прямых API вендоров, локальных роутеров LiteLLM и двухпротокольного шлюза Byesu (ru.byesu.com) с методикой независимой проверки через открытый CLI llm-latency v0.5.0.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "ru",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Почему на монорепозиториях в Claude Code и Codex CLI потеря кэша 0.1x / 0.05x обходится дороже комиссии эквайринга?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В 20-шаговой агентной сессии со статическим префиксом 100 000 токенов и 20 000 новых токенов на шаг шлюз без рабочего кэша с рублёвой наценкой +45% списывает эквивалент 3 480 000 базовых единиц. Нативный проброс кэша 0.1x (Claude 5.5 на /v1/messages) снижает расход до 715 000 единиц, а кэш 0.05x (gpt-6.3-astra на /v1/responses) — до 595 000 единиц, сокращая затраты в 4.8–5.8 раза."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как самостоятельно проверить ProxyAPI, RouterAI, AITunnel, RuAPI, OpenRouter или Byesu на фейковый стриминг и подмену подписи рассуждений?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Запустите открытый однофайловый CLI amdmsz/llm-latency v0.5.0 (MIT, Python 3.9+ stdlib) с флагом --full-audit против проверяемого эндпоинта. Утилита замеряет интервалы между SSE-фреймами (порог буферизации burst_ratio >= 0.80 при интервалах < 5 мс), проверяет наличие thinking.signature (>= 64 байт) и обязательный отказ HTTP 400 при инверсии 1 байта подписи на втором ходу, а также подтверждает срабатывание cache_read_input_tokens."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "В чём техническое преимущество L4 TLS SNI маршрута ru.byesu.com над обычным L7 реверс-прокси?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Транзитный узел ru.byesu.com в Хельсинки работает на 4-м уровне OSI через ngx_stream_ssl_preread_module: он считывает только открытое поле SNI в TLS ClientHello, не хранит приватные ключи сертификата, физически не расшифровывает заголовки Authorization и промпты и не вносит двойную HTTP-буферизацию в поток SSE, обеспечивая RTT около 12–18 мс из Москвы и Санкт-Петербурга."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>Мультиязычный инженерный хаб (25 статических HTML5-спецификаций):</span>
+      <div class="lang-links">
+        <a href="/openrouter-alternatives-prompt-caching/">English (EN)</a>
+        <a href="/ru/ai-api-gateways-russia-comparison-2026.html" aria-current="true">Русский (RU)</a>
+        <a href="/fa/iran-ai-api-gateways-comparison-2026.html" dir="rtl">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/ru/">
+        <span>amdmsz.github.io/ru</span>
+        <span class="brand-badge">LLM API Инженерия</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация RU">
+        <a href="/ru/">Обзор RU</a>
+        <a href="/ru/gpt-6-3-astra-russia-api.html">GPT-6.3 Astra</a>
+        <a href="/ru/ai-api-gateways-russia-comparison-2026.html" aria-current="page">Сравнение шлюзов РФ</a>
+        <a href="/ru/telegram-bot-b2b-llm-upstream.html">B2B Апстрим ботов</a>
+        <a href="/ru/claude-code-cursor-ru-setup/">Claude Code и Cursor</a>
+        <a href="/ru/pay-llm-api-usdt-sbp/">Оплата USDT и СБП</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">Протокольный аудит · 2026-12-12</span>
+      <span>ProxyAPI · RouterAI · AITunnel · RuAPI · OpenRouter · Byesu (<code>ru.byesu.com</code>)</span>
+    </div>
+    <h1>Сравнение архитектуры AI API-шлюзов для РФ в конце 2026: аудит <code>thinking.signature</code>, кэша <code>0.1x</code>/<code>0.05x</code>, фейкового стриминга и оплаты (СБП vs USDT <code>0%</code>)</h1>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>Ключевые факты (2026-12-12)</span>
+        <span class="pill pill-warn">5-мерный тест на сокете</span>
+      </div>
+      <ul>
+        <li><strong>Три слоя потерь на локальных реселлерах:</strong> российские рублёвые витрины (<code>ProxyAPI</code>, <code>RouterAI</code>, <code>AITunnel</code>, <code>RuAPI</code>) удобны рублёвым стартом, но закладывают <strong><code>+30%–80%</code></strong> курсовой и сервисной надбавки, а при трансляции запросов через единый адаптер <code>/v1/chat/completions</code> нередко теряют криптоподпись <code>thinking.signature</code> и кэш <code>0.1x</code>/<code>0.05x</code>.</li>
+        <li><strong>Математика 20-шаговой сессии (<code>120 000</code> токенов):</strong> при статическом контексте <code>100k</code> и диффе <code>20k</code> прокси без кэша с надбавкой <code>+45%</code> расходует <strong><code>3 480 000</code></strong> базовых единиц входа, тогда как нативный маршрут <a href="https://ru.byesu.com/?aff=RULP&amp;lang=ru"><code>ru.byesu.com</code></a> тратит <strong><code>715 000</code></strong> единиц с кэшем <code>0.1x</code> (Claude 5.5) и <strong><code>595 000</code></strong> единиц с кэшем <code>0.05x</code> (<a href="/ru/gpt-6-3-astra-russia-api.html"><code>gpt-6.3-astra</code></a>).</li>
+        <li><strong>Комиссии ввода средств:</strong> OpenRouter удерживает <strong><code>5.5%</code></strong> (мин. <code>$0.80</code>) на тарифе Standard и <strong><code>8.0%</code></strong> на Business; виртуальные USD-карты стоят <code>$10–$20</code> за выпуск с риском отказа BIN; на <a href="https://byesu.com/ru?aff=RULP&amp;lang=ru"><code>byesu.com/ru</code></a> пополнение работает от <strong><code>$1</code></strong> через <strong>СБП</strong> (<code>byesu.ru/topup</code>) и постоянный <code>0x</code>/<code>TON</code> адрес <strong>USDT с комиссией <code>0%</code></strong>.</li>
+        <li><strong>Проверяемость вместо доверия на слово:</strong> открытый Python stdlib CLI <a href="https://github.com/amdmsz/llm-latency"><code>amdmsz/llm-latency v0.5.0</code></a> (<code>--full-audit</code>) за 45 секунд тестирует любой шлюз из вашей сети на буферизованный фейк-стриминг (<code>burst_ratio &gt;= 0.80</code> при <code>&lt; 5 мс</code>), подлинность <code>thinking.signature</code>, кэш и строгую JSON Schema.</li>
+      </ul>
+    </blockquote>
+
+    <p class="lead">
+      Простой запрос <code>{"messages":[{"role":"user","content":"ping"}]}</code> с ответом <code>HTTP 200</code> не выявляет ни буферизацию SSE на <code>proxy_buffering on</code>, ни тихое вырезание блоков <code>thinking</code> в многоходовом <code>tool_use</code> Claude Code, ни игнорирование <code>cache_control</code>. Ниже — объективная архитектурная матрица 6 вариантов доступа из РФ на конец 2026 года и команды для инструментальной перепроверки любого провайдера.
+    </p>
+
+    <h2 id="gateway-matrix">1. Архитектурная матрица AI API-шлюзов для команд из РФ и СНГ (Декабрь 2026)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Инженерный параметр</th>
+            <th>Локальные RUB-шлюзы (<code>ProxyAPI</code>, <code>RouterAI</code>, <code>AITunnel</code>, <code>RuAPI</code>)</th>
+            <th>OpenRouter (<code>openrouter.ai</code>)</th>
+            <th>Прямые консоли вендоров + виртуальные карты</th>
+            <th>Собственный роутер (<code>LiteLLM</code> / <code>New-API</code>)</th>
+            <th>Двухпротокольный шлюз Byesu (<code>ru.byesu.com</code> / <code>byesu.com</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Нативный <code>POST /v1/messages</code> + <code>count_tokens</code> (Claude Code)</strong></td>
+            <td>Зависит от витрины; часто конвертация через Chat Completions (проверяйте <code>--verify-signature</code>)</td>
+            <td>Доступен <code>/api/v1/messages</code> (субпровайдеры различаются по параметрам)</td>
+            <td>Только модели Anthropic; нужен не-РФ IP и иностранный BIN</td>
+            <td>Полностью сохраняется при подключении нативного Type-14 апстрима</td>
+            <td><strong>Нативный <code>/v1/messages</code> + <code>count_tokens</code></strong> на <code>https://ru.byesu.com</code> (без <code>/v1</code>), побайтовая сохранность <code>thinking.signature</code></td>
+          </tr>
+          <tr>
+            <td><strong>Нативный <code>POST /v1/responses</code> + Day-1 <code>gpt-6.3-astra</code></strong></td>
+            <td>Задержка появления новых флагманов или трансляция только старого Chat Completions</td>
+            <td>Поддерживается роутинг Responses</td>
+            <td>Только модели OpenAI при наличии зарубежного биллинга</td>
+            <td>Зависит от подключённого апстрим-канала</td>
+            <td><strong>Day-1 <code>gpt-6.3-astra</code> (<code>1.05M</code>)</strong>, <code>gpt-6.2-sol</code> и <code>gpt-6.1-sol</code> на нативном <code>https://ru.byesu.com/v1</code></td>
+          </tr>
+          <tr>
+            <td><strong>Экономика кэширования (<code>0.1x</code> Claude / <code>0.05x</code> GPT-6.3)</strong></td>
+            <td>Поверх базовой ставки действует рублёвая наценка <strong><code>+30%–80%</code></strong>; кэш выделяется не везде</td>
+            <td>Зависит от конкретного выбранного субпровайдера в цепочке</td>
+            <td>Нативный кэш вендора, но предоплаченные кредиты сгорают через 12 мес.</td>
+            <td><code>0%</code> наценка ПО; наследует экономику апстрима</td>
+            <td><strong>Единая прозрачная шкала множителей:</strong> вход <code>1x</code> · выход <code>5x</code> · <strong><code>0.1x</code></strong> кэш Claude · <strong><code>0.05x</code></strong> кэш <code>gpt-6.3-astra</code> · <code>0.5x</code> Batch</td>
+          </tr>
+          <tr>
+            <td><strong>Комиссии ввода и способы оплаты из РФ</strong></td>
+            <td>Карты РФ, СБП, безнал ЮЛ (валютный спред и маржа уже заложены в цену токена)</td>
+            <td>Иностранные карты и крипта с удержанием <strong><code>5.5%</code></strong> (мин. <code>$0.80</code>) или <strong><code>8%</code></strong> Business</td>
+            <td><code>$10–$20</code> за выпуск виртуальной карты + комиссия пополнения + риск блокировки BIN</td>
+            <td>Требует отдельной оплаты каждого внешнего апстрима</td>
+            <td><strong>От <code>$1</code> по СБП</strong> (<code>byesu.ru/topup</code>) + <strong><code>0%</code> комиссия шлюза в USDT</strong> (постоянный <code>0x</code> <code>Arbitrum</code>/<code>BSC</code>, <code>TON</code> ~<code>15 с</code>, <code>TRC-20</code>), <code>$0/мес</code></td>
+          </tr>
+          <tr>
+            <td><strong>Устойчивость длинных SSE-стримов в сетях РФ (ТСПУ)</strong></td>
+            <td>Прямой доступ к локальному фронтенду; апстрим-связность зависит от релея</td>
+            <td>Периодические залипания длинных SSE на части европейских anycast-узлов</td>
+            <td>Прямые домены вендоров возвращают гео-отказ <code>HTTP 403</code></td>
+            <td>Определяется локацией вашего VPS и маршрутом до апстрима</td>
+            <td><strong>L4 TLS SNI-транзит <code>https://ru.byesu.com</code></strong> через Хельсинки (<code>ngx_stream_ssl_preread_module</code>, RTT <code>12–18 мс</code>, без расшифровки TLS)</td>
+          </tr>
+          <tr>
+            <td><strong>4K-генерация графики на том же балансе</strong></td>
+            <td>Отсутствует либо пересчитывается с высокой наценкой за кадр</td>
+            <td>Ограниченный набор генераторов изображений</td>
+            <td>Отдельный биллинг GCP / OpenAI (сторонние прайсы до <code>$0.24</code> за 4K)</td>
+            <td>Проксируется при подключении графического канала</td>
+            <td>Фиксированные <strong><code>$0.007–$0.010</code> за кадр</strong> в 1K/2K/4K (до 8K) через <code>/v1/images/generations</code></td>
+          </tr>
+          <tr>
+            <td><strong>Публичная продакшен-телеметрия</strong></td>
+            <td>Закрытая внутренняя статистика</td>
+            <td>Веб-графики по отдельным нодам</td>
+            <td>Только бинарные страницы статуса Up/Down</td>
+            <td>Собственный локальный Prometheus / Grafana</td>
+            <td>Открытый еженедельный срез <strong>CC BY 4.0</strong> + живой 7d монитор на <a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru"><code>byesu.com/benchmarks/ru</code></a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="four-failure-modes">2. Четыре скрытых протокольных отказа промежуточных прокси и методика их вскрытия</h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3>1. Слом или тихое удаление <code>thinking.signature</code></h3>
+        <p>В Claude 5.5 блок рассуждений перед <code>tool_use</code> подписан полем <code>signature</code> (<code>&gt;= 64</code> байт). Прокси-конвертеры либо ломают base64 (вызывая <code>HTTP 400</code> на 2-м шаге), либо втихую вырезают блоки <code>thinking</code> (возвращая <code>HTTP 200</code>, но лишая агента памяти рассуждений). Флаг <code>--verify-signature</code> инвертирует <code>1</code> байт подписи и требует честного отказа <code>HTTP 400</code>.</p>
+      </article>
+      <article class="card">
+        <h3>2. Буферизованный фейк-стриминг (<code>Burst Ratio &gt;= 0.80</code>)</h3>
+        <p>При невыключенном <code>proxy_buffering on</code> сокет молчит <code>12–25 с</code>, а затем вываливает все <code>data:</code> строки пачкой с интервалом <code>&lt; 5 мс</code>, обрушивая воркеры n8n и IDE по таймауту чтения. Естественный шаг GPU-стриминга составляет <code>14–60 мс</code> и проверяется флагом <code>--detect-fake-stream</code>.</p>
+      </article>
+      <article class="card">
+        <h3>3. Игнорирование кэша <code>0.1x</code> / <code>0.05x</code> и его честная граница</h3>
+        <p>Часть шлюзов молча принимает <code>cache_control</code>, но всегда возвращает <code>cache_read_input_tokens: 0</code>. Одновременно помните об обратной границе: запись 5-минутного кэша Anthropic стоит <code>1.25x</code> (часового — <code>2.0x</code>), поэтому на одиночных запросах <code>N = 1</code> явный кэш включать не нужно.</p>
+      </article>
+      <article class="card">
+        <h3>4. Деградация <code>strict: true</code> JSON Schema и L7 TLS-расшифровка</h3>
+        <p>Подмена грамматического декодирования текстовой припиской <em>«Output JSON»</em> приводит к обёрткам <code>```json</code> в продакшене. А классический L7-релей требует хранения приватных TLS-ключей на транзите — в отличие от L4 <code>ssl_preread</code> на <code>ru.byesu.com</code>.</p>
+      </article>
+    </div>
+
+    <h3>Команды независимого 5-мерного аудита любого шлюза за 45 секунд</h3>
+<pre><code>export LLM_API_KEY="sk-КЛЮЧ_ПРОВЕРЯЕМОГО_ШЛЮЗА"
+
+# 1) Полный 5-мерный аудит протокола Anthropic /v1/messages (подставьте URL любого кандидата)
+# Важно: для нативного Anthropic адрес указывается БЕЗ суффикса /v1
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic \
+  --base-url https://ru.byesu.com \
+  --model claude-sonnet-5-5 \
+  -n 5 --full-audit --compare-baseline --markdown
+
+# 2) Аудит OpenAI /v1/responses на новом флагмане gpt-6.3-astra (адрес С суффиксом /v1)
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api responses \
+  --base-url https://ru.byesu.com/v1 \
+  --model gpt-6.3-astra \
+  -n 5 --detect-fake-stream --verify-cache --verify-schema --markdown
+
+# 3) Подключение диагностического MCP-сервера v0.6.1 и навыка агента в IDE (0 сетевых утечек ключей)
+claude mcp add byesu-diagnostics -- uvx --from byesu-mcp==0.6.1 byesu-mcp
+npx skills add amdmsz/byesu-mcp</code></pre>
+
+    <h2 id="live-telemetry">3. Эталонная продакшен-телеметрия на <code>2026-12-12</code> для сверки результатов (CC BY 4.0)</h2>
+    <p>
+      Сопоставляйте локальные замеры вашего сервера с открытым срезом реального трафика <a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru"><code>byesu.com/benchmarks/ru</code></a> от <strong>12 декабря 2026 года</strong> (включая честную статистику фильтров безопасности на моделях генерации графики):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Модель</th>
+            <th>Провайдер</th>
+            <th>7d Доступность / Weekly Success</th>
+            <th>TTFT <code>p50</code> (с)</th>
+            <th>TTFT <code>p95</code> (с)</th>
+            <th>Скорость вывода (<code>tok/s</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>claude-opus-5-5</code></td>
+            <td>Anthropic</td>
+            <td><strong><code>99.97%</code></strong> (7d) / <code>99.90%</code> (wk)</td>
+            <td><strong><code>1.86</code></strong></td>
+            <td><code>5.17</code></td>
+            <td><strong><code>133.5</code></strong></td>
+          </tr>
+          <tr>
+            <td><code>claude-sonnet-5-5</code></td>
+            <td>Anthropic</td>
+            <td><strong><code>99.90%</code></strong> (wk)</td>
+            <td><strong><code>1.82</code></strong></td>
+            <td><code>5.55</code></td>
+            <td><code>124.1</code></td>
+          </tr>
+          <tr>
+            <td><code>claude-fable-5-2</code></td>
+            <td>Anthropic</td>
+            <td><code>99.63%</code> (wk)</td>
+            <td><code>1.88</code></td>
+            <td><code>5.07</code></td>
+            <td><code>131.3</code></td>
+          </tr>
+          <tr>
+            <td><code>claude-haiku-5-5</code></td>
+            <td>Anthropic</td>
+            <td><code>98.08%</code> (wk)</td>
+            <td><code>1.94</code></td>
+            <td><code>5.85</code></td>
+            <td><code>123.4</code></td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.2-astra</code></td>
+            <td>OpenAI</td>
+            <td><strong><code>99.51%</code></strong> (wk)</td>
+            <td><code>3.75</code></td>
+            <td><code>17.09</code></td>
+            <td><code>52.3</code></td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.2-sol</code></td>
+            <td>OpenAI</td>
+            <td><code>98.82%</code> (7d) / <code>99.39%</code> (wk)</td>
+            <td><code>4.30</code></td>
+            <td><code>19.59</code></td>
+            <td><code>25.4</code></td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.1-sol</code></td>
+            <td>OpenAI</td>
+            <td><strong><code>99.41%</code></strong> (7d) / <code>99.63%</code> (wk)</td>
+            <td><code>3.30</code></td>
+            <td><code>15.36</code></td>
+            <td><code>45.5</code></td>
+          </tr>
+          <tr>
+            <td><code>gemini-4-hydrogen-xhigh</code></td>
+            <td>Google</td>
+            <td><code>98.38%</code> (wk)</td>
+            <td><code>6.56</code></td>
+            <td><code>55.42</code></td>
+            <td><code>131.7</code></td>
+          </tr>
+          <tr>
+            <td><code>gemini-4-neon</code></td>
+            <td>Google</td>
+            <td><code>96.02%</code> (wk)</td>
+            <td><code>6.55</code></td>
+            <td><code>25.88</code></td>
+            <td><code>114.5</code></td>
+          </tr>
+          <tr>
+            <td><code>grok-4.7</code></td>
+            <td>xAI</td>
+            <td><code>98.65%</code> (7d) / <code>98.87%</code> (wk)</td>
+            <td><code>2.78</code></td>
+            <td><code>12.37</code></td>
+            <td><code>64.7</code></td>
+          </tr>
+          <tr>
+            <td><code>kimi-k3</code></td>
+            <td>Moonshot AI</td>
+            <td><code>96.80%</code> (7d) / <code>99.45%</code> (wk)</td>
+            <td><code>2.51</code></td>
+            <td><code>8.99</code></td>
+            <td><code>133.7</code></td>
+          </tr>
+          <tr>
+            <td><code>deepseek-v4.1-flash</code></td>
+            <td>DeepSeek</td>
+            <td><code>98.65%</code> (7d) / <code>96.36%</code> (wk)</td>
+            <td><strong><code>2.10</code></strong></td>
+            <td><code>5.66</code></td>
+            <td><strong><code>211.0</code></strong></td>
+          </tr>
+          <tr>
+            <td><code>gpt-image-2.6</code></td>
+            <td>OpenAI</td>
+            <td><code>97.04%</code> (7d) / <strong><code>99.89%</code></strong> (wk)</td>
+            <td><code>0.53</code> (ack)</td>
+            <td><code>27.0</code> (<code>lat p50</code>)</td>
+            <td><code>$0.009</code>/кадр (1K/2K/4K)</td>
+          </tr>
+          <tr>
+            <td><code>gemini-3.1-flash-image-ultra</code></td>
+            <td>Google</td>
+            <td><code>81.80%</code> (wk)</td>
+            <td>—</td>
+            <td><code>29.0</code> (<code>lat p50</code>)</td>
+            <td><code>$0.007</code>/кадр (1K/2K/4K)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="l4-sni">4. Эталонная схема L4 TLS SNI-транзита <code>ru.byesu.com</code> (<code>ngx_stream_ssl_preread_module</code>)</h2>
+    <p>
+      Если вы проектируете собственный корпоративный ingress по тому же принципу, что и <code>https://ru.byesu.com</code>, используйте модуль <code>stream</code> без терминации TLS на промежуточном узле:
+    </p>
+<pre><code>stream {
+    map $ssl_preread_server_name $upstream_pool {
+        ru.byesu.com    core_gateway_tls;
+        default         reject_blackhole;
+    }
+    upstream core_gateway_tls {
+        server upstream-core.example.net:443;
+    }
+    upstream reject_blackhole {
+        server 127.0.0.1:9;
+    }
+    server {
+        listen 443 reuseport;
+        ssl_preread on;
+        proxy_connect_timeout 5s;
+        proxy_timeout 600s;          # Удержание длинных агентных SSE-сессий без разрыва
+        proxy_socket_keepalive on;
+        proxy_pass $upstream_pool;
+    }
+}</code></pre>
+
+    <h2 id="faq">5. Часто задаваемые вопросы (FAQ)</h2>
+    <h3>Когда разумно оставить локальный рублёвый агрегатор, а когда переходить на прямой двухпротокольный шлюз?</h3>
+    <p>
+      Если вашей бухгалтерии критически необходим закрывающий акт от локального российского юрлица при минимальном объёме одиночных запросов к <code>/v1/chat/completions</code>, локальные рублёвые витрины решают эту административную задачу. Как только в команде появляются активные пользователи <strong>Claude Code</strong>, <strong>Codex CLI</strong> (<a href="/ru/gpt-6-3-astra-russia-api.html"><code>gpt-6.3-astra</code></a>), <strong>Cursor</strong> или продакшен-боты в <strong>Telegram / n8n</strong>, переход на прямой двухпротокольный маршрут <a href="https://ru.byesu.com/?aff=RULP&amp;lang=ru"><code>ru.byesu.com</code></a> со сквозным кэшем <code>0.1x</code>/<code>0.05x</code> и пополнением по СБП или <code>0%</code> USDT кратно снижает расходы на инференс.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Инженерные спецификации команды byesu: <a href="https://byesu.com/ru?aff=RULP&amp;lang=ru">Консоль RU (byesu.com/ru)</a> &middot; <a href="https://ru.byesu.com/?aff=RULP&amp;lang=ru">Прямой шлюз РФ (ru.byesu.com)</a> &middot; <a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru">Бенчмарки (benchmarks/ru)</a> &middot; <a href="https://docs.byesu.com/ru/?aff=RULP&amp;lang=ru">Документация RU</a>.</p>
+      <p><a href="/ru/">&larr; Обзор RU</a> &middot; <a href="/ru/gpt-6-3-astra-russia-api.html">GPT-6.3 Astra в РФ</a> &middot; <a href="/ru/telegram-bot-b2b-llm-upstream.html">Оптовый B2B-апстрим ботов</a> &middot; <a href="/fa/iran-ai-api-gateways-comparison-2026.html" dir="rtl">مقایسه درگاه‌ها (FA)</a></p>
+    </div>
+  </footer>
+</body>
+</html>

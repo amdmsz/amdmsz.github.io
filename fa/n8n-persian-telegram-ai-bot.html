@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>آموزش ساخت ربات تلگرام هوش مصنوعی و تولید تصویر 4K ($0.007) با n8n: دانلود مستقیم فایل JSON ورک‌فلو آماده و اسکریپت تست ۱۵ ثانیه‌ای api_check.py</title>
+  <meta name="description" content="آموزش گام‌به‌گام راه‌اندازی ربات تلگرام چندمدلی فارسی (Claude 5.5، GPT-6.3 Astra، DeepSeek V4) و استودیوی تولید تصویر محصول 4K ($0.007–$0.009) در n8n همراه با دانلود مستقیم فایل n8n-persian-telegram-ai-4k-bot.json، اسکریپت تست ۱۵ ثانیه‌ای api_check.py و شارژ تتر ۰٪.">
+  <link rel="canonical" href="https://amdmsz.github.io/fa/n8n-persian-telegram-ai-bot.html">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/telegram-bot-b2b-llm-upstream.html">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/n8n-persian-telegram-ai-bot.html">
+  <link rel="alternate" hreflang="x-default" href="https://amdmsz.github.io/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="آموزش ساخت ربات تلگرام هوش مصنوعی و تولید تصویر 4K ($0.007) با n8n + دانلود فایل JSON آماده">
+  <meta property="og:description" content="دانلود مستقیم ورک‌فلو ۱۱ گره‌ای n8n (مجوز MIT، بدون کلید هاردکدشده)، پیش‌تست ۱۵ ثانیه‌ای با api_check.py، تعرفه ثابت تصویر 4K ($0.007) و شارژ تتر ۰٪.">
+  <meta property="og:url" content="https://amdmsz.github.io/fa/n8n-persian-telegram-ai-bot.html">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "آموزش ساخت ربات تلگرام هوش مصنوعی و تولید تصویر 4K ($0.007) با n8n: دانلود مستقیم فایل JSON ورک‌فلو آماده و اسکریپت تست ۱۵ ثانیه‌ای api_check.py",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "fa",
+        "url": "https://amdmsz.github.io/fa/n8n-persian-telegram-ai-bot.html",
+        "proficiencyLevel": "Intermediate",
+        "author": {
+          "@type": "Organization",
+          "name": "Byesu Infrastructure Engineering",
+          "url": "https://byesu.com/fa?aff=RULP&lang=fa"
+        },
+        "description": "راهنمای عملی ایمپورت و اجرای ربات تلگرام چندمدلی فارسی و تولید تصویر تبلیغاتی 4K در n8n v1.x با فایل آماده n8n-persian-telegram-ai-4k-bot.json و اسکریپت تست اتصال api_check.py.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "fa",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "فایل JSON آماده ربات تلگرام n8n شامل چه مسیرها و مدل‌هایی است؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ورک‌فلو ۱۱ گره‌ای n8n-persian-telegram-ai-4k-bot.json (تحت مجوز MIT) سه مسیر کامل دارد: (۱) دستور /start با راهنمای فارسی، (۲) چت هوشمند چندمدلی روی /v1/chat/completions با قابلیت سوئیچ بین claude-sonnet-5-5، claude-opus-5-5، gpt-6.2-sol (یا gpt-6.3-astra از طریق BYESU_CHAT_MODEL)، gemini-4-neon و deepseek-v4.1-flash همراه نمایش آمار کش در فوتر پیام و (۳) تولید تصویر محصول 4K با /image ($0.007 روی gemini-3.1-flash-image-ultra) و /image --hq ($0.009 روی gpt-image-2.6)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چرا پیش از ایمپورت در n8n باید اسکریپت api_check.py را اجرا کنیم؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "اسکریپت تک‌فایلی api_check.py بدون هیچ کتابخانه خارجی (Python 3.9+ stdlib) در ۱۵ ثانیه ساختار Base URL، صحت کلید Bearer و برقراری استریم SSE را در ترمینال تست می‌کند و کلید API شما را در خروجی چاپ نمی‌کند؛ در نتیجه خطاهای رایج ۴۰۱ یا جا افتادن پسوند /v1 پیش از ورود به محیط گرافیکی n8n برطرف می‌شوند."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "هزینه تولید تصاویر 4K در ربات تلگرام چگونه محاسبه می‌شود و اگر تولید تصویر خطا بدهد چه اتفاقی می‌افتد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "مدل‌های تصویر فعال روی همان موجودی واحد کلید auto دارای نرخ ثابت دلاری به ازای هر خروجی (یکسان برای 1K، 2K و 4K) هستند: gemini-3.1-flash-image-ultra برابر $0.007 و gpt-image-2.6 برابر $0.009 (با نرخ موفقیت هفتگی 99.89% در تله‌متری ۲۰۲۶-۱۲-۱۲). درخواست‌های ناموفق تولید تصویر معمولاً مشمول کسر هزینه نمی‌شوند."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>مرکز مهندسی چندزبانه (۲۵ مشخصه فنی HTML5 بدون جاوااسکریپت):</span>
+      <div class="lang-links">
+        <a href="/" dir="ltr">English (EN)</a>
+        <a href="/ru/telegram-bot-b2b-llm-upstream.html" dir="ltr">Русский (RU)</a>
+        <a href="/fa/n8n-persian-telegram-ai-bot.html" aria-current="true">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/fa/">
+        <span dir="ltr">amdmsz.github.io/fa</span>
+        <span class="brand-badge">مهندسی API هوش مصنوعی</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری فارسی">
+        <a href="/fa/">نمای کلی</a>
+        <a href="/fa/gpt-6-3-astra-iran-api.html">GPT-6.3 Astra</a>
+        <a href="/fa/iran-ai-api-gateways-comparison-2026.html">مقایسه درگاه‌های ایران</a>
+        <a href="/fa/n8n-persian-telegram-ai-bot.html" aria-current="page">ربات تلگرام n8n + 4K</a>
+        <a href="/fa/claude-code-cursor-persian-setup/">Claude Code و Cursor</a>
+        <a href="/fa/llm-api-usdt-tether-guide/">شارژ تتر ۰٪</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">گردش‌کار آماده MIT · ۱۲ دسامبر ۲۰۲۶</span>
+      <span>n8n v1.x · ربات تلگرام چندمدلی · تصویر محصول 4K (<code dir="ltr">$0.007</code>) · <code dir="ltr">api_check.py</code></span>
+    </div>
+    <h1>آموزش ساخت ربات تلگرام هوش مصنوعی و تولید تصویر 4K (<code dir="ltr">$0.007</code>) با n8n: دانلود مستقیم فایل JSON ورک‌فلو آماده و اسکریپت تست ۱۵ ثانیه‌ای <code dir="ltr">api_check.py</code></h1>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>نکات کلیدی (۲۰۲۶-۱۲-۱۲)</span>
+        <span class="pill pill-ok" dir="ltr">Direct JSON Download &middot; MIT</span>
+      </div>
+      <ul>
+        <li><strong>دانلود مستقیم ورک‌فلو ۱۱ گره‌ای آماده ایمپورت در n8n:</strong> فایل <a href="/fa/n8n-persian-telegram-ai-4k-bot.json" download><strong dir="ltr"><code dir="ltr">/fa/n8n-persian-telegram-ai-4k-bot.json</code></strong></a> (همراه نسخه مخزن در <a href="https://github.com/amdmsz/ai-api-china-guide/blob/main/workflows/n8n-persian-telegram-ai-4k-bot.json" dir="ltr"><code dir="ltr">byesu-api-guide/workflows/</code></a>) بدون هیچ کلید هاردکدشده‌ای مسیرهای <code dir="ltr">/start</code>، گفت‌وگوی چندمدلی فارسی (با نمایش توکن‌های کش‌شده <code dir="ltr">0.1x</code>/<code dir="ltr">0.05x</code> در فوتر پیام) و تولید عکس تبلیغاتی 4K را یکجا پیاده‌سازی می‌کند.</li>
+        <li><strong>تولید تصویر محصول 4K از <code dir="ltr">$0.007</code> روی همان کلید واحد <code dir="ltr">auto</code>:</strong> دستور <code dir="ltr">/image</code> با مدل سریع <code dir="ltr">gemini-3.1-flash-image-ultra</code> (<strong><code dir="ltr">$0.007</code></strong> هر تصویر 1K/2K/4K) و دستور <code dir="ltr">/image --hq</code> با مدل <code dir="ltr">gpt-image-2.6</code> (<strong><code dir="ltr">$0.009</code></strong> هر تصویر با نرخ موفقیت هفتگی <strong><code dir="ltr">99.89%</code></strong> در تله‌متری ۱۲ دسامبر ۲۰۲۶) تصویر نهایی را مستقیم در چت تلگرام ارسال می‌کنند.</li>
+        <li><strong>پیش‌تست امن ۱۵ ثانیه‌ای با <code dir="ltr">api_check.py</code>:</strong> پیش از باز کردن n8n، اسکریپت استاندارد پایتون بدون افشای کلید در تاریخچه ترمینال، اتصال به <code dir="ltr">https://byesu.com/v1</code> و استریم SSE را روی <code dir="ltr">claude-sonnet-5-5</code>، <a href="/fa/gpt-6-3-astra-iran-api.html"><code dir="ltr">gpt-6.3-astra</code></a> و <code dir="ltr">deepseek-v4.1-flash</code> (<strong dir="ltr"><code dir="ltr">211.0 tok/s</code></strong>) تأیید می‌کند.</li>
+        <li><strong>شارژ ۶۰ ثانیه‌ای تتر با کارمزد <code dir="ltr">0%</code> از <code dir="ltr">$1</code>:</strong> فعال‌سازی فوری از طریق آدرس دائمی اختصاصی <code dir="ltr">0x</code> روی شبکه <code dir="ltr">BSC (BEP-20)</code> و <code dir="ltr">Arbitrum</code> یا شبکه <code dir="ltr">TON</code> در پنل فارسی <a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/fa</a> بدون نیاز به کارت ارزی و بدون اشتراک ماهانه.</li>
+      </ul>
+    </blockquote>
+
+    <div class="toolbar">
+      <a class="btn btn-primary" href="/fa/n8n-persian-telegram-ai-4k-bot.json" download>⬇ دانلود مستقیم فایل JSON ورک‌فلو n8n (MIT)</a>
+      <a class="btn" href="https://raw.githubusercontent.com/amdmsz/ai-api-china-guide/main/tools/api-check/api_check.py" dir="ltr">api_check.py (Python 3 Stdlib)</a>
+      <a class="btn" href="https://byesu.com/fa?aff=RULP&amp;lang=fa">ورود به پنل فارسی و دریافت کلید API</a>
+    </div>
+
+    <h2 id="precheck">۱. گام صفر (۱۵ ثانیه): تست سلامت کلید و اتصال در ترمینال با <code dir="ltr">api_check.py</code></h2>
+    <p>
+      پیش از درگیر شدن با گره‌های گرافیکی n8n، در سرور خود صحت کلید API و سلامت استریم را با اسکریپت بدون وابستگی <code dir="ltr">api_check.py</code> بررسی کنید. این دستورات کلید شما را به‌صورت مخفی (<code dir="ltr">stty -echo</code>) می‌خوانند تا در فایل <code dir="ltr">~/.bash_history</code> ذخیره نشود:
+    </p>
+<pre dir="ltr"><code dir="ltr"># 1) دانلود مستقیم اسکریپت تست اتصال و فایل ورک‌فلو n8n
+curl -fsSLO https://raw.githubusercontent.com/amdmsz/ai-api-china-guide/main/tools/api-check/api_check.py
+curl -fsSLO https://amdmsz.github.io/fa/n8n-persian-telegram-ai-4k-bot.json
+
+# 2) خواندن امن کلید بدون چاپ روی صفحه و بدون ثبت در تاریخچه شل
+printf 'BYESU_API_KEY (hidden): ' &amp;&amp; stty -echo &amp;&amp; IFS= read -r OPENAI_API_KEY &amp;&amp; stty echo &amp;&amp; printf '\n' &amp;&amp; export OPENAI_API_KEY
+
+# 3) پیش‌بررسی آفلاین آدرس (0 بسته شبکه) و سپس تست زنده استریم SSE
+python3 api_check.py --base-url https://byesu.com/v1 --model claude-sonnet-5-5
+python3 api_check.py --base-url https://byesu.com/v1 --model claude-sonnet-5-5 --mode stream --run
+python3 api_check.py --base-url https://byesu.com/v1 --model gpt-6.3-astra --mode stream --run
+
+# پاک‌سازی متغیر از حافظه شل پس از تست
+unset OPENAI_API_KEY</code></pre>
+
+    <div class="callout-warn">
+      <strong>تفاوت مهم پسوند <code dir="ltr">/v1</code> در n8n و Claude Code:</strong>
+      در گره‌های HTTP و OpenAI داخل <strong>n8n</strong>، آدرس پایه باید <strong>همراه با <code dir="ltr">/v1</code></strong> (<code dir="ltr">https://byesu.com/v1</code>) باشد، در حالی که در <strong>Claude Code</strong> متغیر <code dir="ltr">ANTHROPIC_BASE_URL</code> باید روی ریشه <code dir="ltr">https://byesu.com</code> (<strong>بدون <code dir="ltr">/v1</code></strong>) قرار بگیرد. با دستور <code dir="ltr">curl -fsSL https://docs.byesu.com/setup/doctor-env.py | python3</code> می‌توانید تداخل متغیرها را در چند ثانیه بررسی کنید.
+    </div>
+
+    <h2 id="workflow-architecture">۲. معماری ۱۱ گره‌ای ورک‌فلو <code dir="ltr">n8n-persian-telegram-ai-4k-bot.json</code></h2>
+    <div class="card-grid">
+      <article class="card">
+        <h3>۱. مسیریاب هوشمند دستورات فارسی (<code dir="ltr">Parse Command &amp; Model Router</code>)</h3>
+        <p>تشخیص خودکار دستور <code dir="ltr">/start</code>، دستورات تصویر (<code dir="ltr">/image</code> و <code dir="ltr">/image --hq</code>) و پیشوندهای سوئیچ لحظه‌ای مدل متنی: <code dir="ltr">/claude</code> (<code dir="ltr">claude-sonnet-5-5</code>)، <code dir="ltr">/opus</code> (<code dir="ltr">claude-opus-5-5</code>)، <code dir="ltr">/gpt</code> (<code dir="ltr">gpt-6.2-sol</code>)، <code dir="ltr">/gemini</code> (<code dir="ltr">gemini-4-neon</code>) و <code dir="ltr">/deepseek</code> (<code dir="ltr">deepseek-v4.1-flash</code>). با تنظیم متغیر محیطی <code dir="ltr">BYESU_CHAT_MODEL=gpt-6.3-astra</code> می‌توانید مدل پیش‌فرض را به پرچم‌دار روز اول با کش <code dir="ltr">0.05x</code> تغییر دهید.</p>
+      </article>
+      <article class="card">
+        <h3>۲. استودیوی تصویر محصول 4K (<code dir="ltr">/v1/images/generations</code>)</h3>
+        <p>پرامپت فارسی یا انگلیسی کاربر را با نورپردازی استودیویی تجاری ترکیب کرده و به اندپوینت استاندارد تصویر ارسال می‌کند؛ سپس URL خروجی 4K را با گره <code dir="ltr">sendPhoto</code> همراه کپشن مدل مستقیم در چت تلگرام تحویل می‌دهد.</p>
+      </article>
+      <article class="card">
+        <h3>۳. نمایش شفاف مصرف توکن و کش در فوتر پاسخ</h3>
+        <p>گره <code dir="ltr">Format Persian Answer &amp; Usage</code> طول پاسخ را ایمن‌سازی می‌کند (سقف ۴۰۰۰ کاراکتر تلگرام) و در خط پایانی تعداد توکن ورودی، خروجی و توکن‌های خوانده‌شده از کش را به کاربر یا ادمین نمایش می‌دهد.</p>
+      </article>
+    </div>
+
+    <h2 id="n8n-steps">۳. نصب و فعال‌سازی در n8n طی ۴ گام کوتاه</h2>
+    <ol>
+      <li><strong>ایمپورت فایل JSON:</strong> در پنل n8n یک Workflow جدید بسازید، از منوی بالا سمت راست گزینه <strong>Import from File...</strong> را انتخاب کرده و فایل <a href="/fa/n8n-persian-telegram-ai-4k-bot.json" download><code dir="ltr">n8n-persian-telegram-ai-4k-bot.json</code></a> را بارگذاری کنید.</li>
+      <li><strong>اتصال توکن <code dir="ltr">@BotFather</code>:</strong> در گره <code dir="ltr">Telegram Trigger</code> و سه گره ارسال پیام/عکس تلگرام، یک Credential از نوع <strong>Telegram API</strong> با توکن ربات خود ذخیره نمایید.</li>
+      <li><strong>ساخت Credential امن <code dir="ltr">Header Auth</code> برای Byesu:</strong> روی گره <code dir="ltr">Byesu Multi-Model Chat API (/v1/chat/completions)</code> و گره <code dir="ltr">Byesu 4K Image API (/v1/images/generations)</code> یک Credential از نوع <strong>Header Auth</strong> انتخاب کنید:
+        <ul>
+          <li><code dir="ltr">Name</code>: <code dir="ltr">Authorization</code></li>
+          <li><code dir="ltr">Value</code>: <code dir="ltr">Bearer sk-YOUR_BYESU_API_KEY</code> (فاصله بعد از کلمه <code dir="ltr">Bearer</code> فراموش نشود)</li>
+        </ul>
+      </li>
+      <li><strong>تنظیم اختیاری متغیرهای محیطی Docker و فعال‌سازی کلید Activate:</strong></li>
+    </ol>
+<pre dir="ltr"><code dir="ltr">environment:
+  - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+  - BYESU_BASE_URL=https://byesu.com/v1
+  - BYESU_CHAT_MODEL=claude-sonnet-5-5   # Or pin gpt-6.3-astra (0.05x cache) / deepseek-v4.1-flash (211 tok/s)
+  - BYESU_IMAGE_MODEL=gemini-3.1-flash-image-ultra</code></pre>
+
+    <h2 id="bot-telemetry">۴. تله‌متری واقعی مدل‌های متن و تعرفه ثابت تصویر 4K در ربات (<code dir="ltr">2026-12-12</code>)</h2>
+    <p>
+      جدول زیر بر اساس داده‌های زنده <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/benchmarks/fa</a> (۱۲ دسامبر ۲۰۲۶، مجوز CC BY 4.0) به شما کمک می‌کند بهترین ترکیب سرعت و هزینه را برای ربات تلگرام خود انتخاب کنید:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>دستور یا شناسه مدل در ربات</th>
+            <th>کاربرد در ربات تلگرام</th>
+            <th>دسترس‌پذیری ۷ روزه / موفقیت هفتگی</th>
+            <th>میانه <code dir="ltr">TTFT p50</code> / زمان رندر</th>
+            <th>سرعت خروجی / تعرفه تصویر</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code dir="ltr">/deepseek</code> &rarr; <code dir="ltr">deepseek-v4.1-flash</code></td>
+            <td>پاسخ‌گویی آنی به حجم بالای پیام‌های عمومی</td>
+            <td><code dir="ltr">98.65%</code> (7d) / <code dir="ltr">96.36%</code> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">2.10 s</code></strong> (p95 <code dir="ltr">5.66 s</code>)</td>
+            <td><strong dir="ltr"><code dir="ltr">211.0 tok/s</code></strong></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">/claude</code> &rarr; <code dir="ltr">claude-sonnet-5-5</code></td>
+            <td>مدل پیش‌فرض کدنویسی و پاسخ‌های دقیق فارسی</td>
+            <td><strong dir="ltr"><code dir="ltr">99.90%</code></strong> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">1.82 s</code></strong> (p95 <code dir="ltr">5.55 s</code>)</td>
+            <td><code dir="ltr">124.1 tok/s</code> (کش <code dir="ltr">0.1x</code>)</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">/opus</code> &rarr; <code dir="ltr">claude-opus-5-5</code></td>
+            <td>کاربران ویژه (VIP) و تحلیل‌های پیچیده</td>
+            <td><strong dir="ltr"><code dir="ltr">99.97%</code></strong> (7d) / <code dir="ltr">99.90%</code> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">1.86 s</code></strong> (p95 <code dir="ltr">5.17 s</code>)</td>
+            <td><code dir="ltr">133.5 tok/s</code> (کش <code dir="ltr">0.1x</code>)</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-6.3-astra</code> (از طریق متغیر محیطی)</td>
+            <td>پرچم‌دار روز اول استدلال و استخراج JSON</td>
+            <td>فعال در <code dir="ltr">auto</code> (Day-1)</td>
+            <td>Timeout پیشنهادی <code dir="ltr">&gt;= 120 s</code></td>
+            <td>کانتکست <code dir="ltr">1.05M</code> · کش <strong dir="ltr"><code dir="ltr">0.05x</code></strong></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">/gpt</code> &rarr; <code dir="ltr">gpt-6.2-sol</code></td>
+            <td>پاسخ‌های ساختاریافته و منطقی</td>
+            <td><code dir="ltr">98.82%</code> (7d) / <code dir="ltr">99.39%</code> (wk)</td>
+            <td><code dir="ltr">4.30 s</code> (p95 <code dir="ltr">19.59 s</code>)</td>
+            <td><code dir="ltr">25.4 tok/s</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">/gemini</code> &rarr; <code dir="ltr">gemini-4-neon</code></td>
+            <td>خلاصه‌سازی متون بلند چندزبانه</td>
+            <td><code dir="ltr">96.02%</code> (wk)</td>
+            <td><code dir="ltr">6.55 s</code> (p95 <code dir="ltr">25.88 s</code>)</td>
+            <td><code dir="ltr">114.5 tok/s</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">/image</code> &rarr; <code dir="ltr">gemini-3.1-flash-image-ultra</code></td>
+            <td>تولید سریع تصویر محصول 1K/2K/4K</td>
+            <td><code dir="ltr">81.80%</code> (wk)</td>
+            <td><code dir="ltr">29.0 s</code> کل رندر <code dir="ltr">p50</code></td>
+            <td><strong dir="ltr"><code dir="ltr">$0.007</code></strong> ثابت برای هر تصویر</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">/image --hq</code> &rarr; <code dir="ltr">gpt-image-2.6</code></td>
+            <td>تولید تصویر 4K با تایپوگرافی دقیق و پایداری بالا</td>
+            <td><code dir="ltr">97.04%</code> (7d) / <strong dir="ltr"><code dir="ltr">99.89%</code></strong> (wk)</td>
+            <td><code dir="ltr">27.0 s</code> کل رندر <code dir="ltr">p50</code></td>
+            <td><strong dir="ltr"><code dir="ltr">$0.009</code></strong> ثابت برای هر تصویر</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-nano-banana-2.1-ultra</code> / <code dir="ltr">3-ultra</code></td>
+            <td>تصاویر خلاقانه 4K و چاپ بزرگ تا 8K</td>
+            <td>فعال در <code dir="ltr">auto</code></td>
+            <td>Timeout پیشنهادی <code dir="ltr">95 s</code></td>
+            <td><strong dir="ltr"><code dir="ltr">$0.008</code></strong> (نسخه 2.1) · <strong dir="ltr"><code dir="ltr">$0.010</code></strong> (نسخه 3 تا 8K)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="usdt-topup">۵. راهنمای ۶۰ ثانیه‌ای شارژ تتر (<code dir="ltr">0%</code> کارمزد) و نکات انطباق</h2>
+    <p>
+      در پرتال فارسی <a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/fa</a> به بخش <strong>Wallet</strong> بروید: آدرس دائمی اختصاصی <code dir="ltr">0x</code> خود را روی شبکه <strong><code dir="ltr">BSC (BEP-20)</code></strong> یا <strong><code dir="ltr">Arbitrum</code></strong> (بدون نیاز به Memo و قابل ذخیره در لیست سفید برداشت نوبیتکس، والکس یا تترلند) یا شبکه <strong><code dir="ltr">TON</code></strong> (با درج Memo اختصاصی <code dir="ltr">BY...</code> از <code dir="ltr">@wallet</code> تلگرام / Tonkeeper) از حداقل <code dir="ltr">$1</code> شارژ کنید. کارمزد درگاه <code dir="ltr">0%</code> است (<code dir="ltr">1 USDT = $1.00</code>) و در بخش <strong>Tokens</strong> می‌توانید یک کلید اختصاصی با سقف مصرف دلاری مشخص فقط برای کانتینر n8n تعریف نمایید.
+    </p>
+    <p>
+      <em>چارچوب حریم خصوصی و انطباق:</em> متن پیام‌های کاربران ربات در درگاه ذخیره نمی‌شود. پیش از راه‌اندازی تجاری ربات، شرایط استقرار سرورهای خود را با مستندات <a href="https://docs.byesu.com/en/legal/supported-regions" dir="ltr">Supported Regions</a> و <a href="https://docs.byesu.com/en/legal/terms-of-service" dir="ltr">Terms of Service</a> بررسی کنید.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>نگه‌داری‌شده توسط تیم مهندسی زیرساخت byesu: <a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr">پنل فارسی (byesu.com/fa)</a> &middot; <a href="/fa/n8n-persian-telegram-ai-4k-bot.json" dir="ltr">n8n-persian-telegram-ai-4k-bot.json</a> &middot; <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr">بنچمارک زنده (benchmarks/fa)</a>.</p>
+      <p><a href="/fa/">&rarr; بازگشت به مرکز فارسی</a> &middot; <a href="/fa/gpt-6-3-astra-iran-api.html">راهنمای GPT-6.3 Astra</a> &middot; <a href="/fa/iran-ai-api-gateways-comparison-2026.html">مقایسه درگاه‌های ایران ۲۰۲۶</a> &middot; <a href="/ru/telegram-bot-b2b-llm-upstream.html" dir="ltr">B2B Upstream (RU)</a></p>
+    </div>
+  </footer>
+</body>
+</html>

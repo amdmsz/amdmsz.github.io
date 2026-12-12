@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оптовый AI API-апстрим для Telegram-ботов и команд (2026-12): New-API / LiteLLM Type-14 Anthropic, 4K-генерация $0.007 и автопополнение USDT 0%</title>
+  <meta name="description" content="B2B2C-руководство для владельцев крупных Telegram-ботов, AI-студий и операторов New-API / LiteLLM в РФ и СНГ: пиринг Type-14 Anthropic (/v1/messages + кэш 0.1x) и Type-1 OpenAI (gpt-6.3-astra кэш 0.05x + 4K-изображения $0.007–$0.009), постоянный 0x-адрес USDT 0% и мониторинг квоты.">
+  <link rel="canonical" href="https://amdmsz.github.io/ru/telegram-bot-b2b-llm-upstream.html">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/telegram-bot-b2b-llm-upstream.html">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/n8n-persian-telegram-ai-bot.html">
+  <link rel="alternate" hreflang="x-default" href="https://amdmsz.github.io/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Оптовый AI API-апстрим для владельцев Telegram-ботов и команд: New-API Type-14, LiteLLM, $0.007 4K-графика и 0% USDT">
+  <meta property="og:description" content="Готовые конфиги New-API и LiteLLM с failover ru.byesu.com -> byesu.com, конвейер 4K-карточек за $0.007–$0.009, постоянный 0x-адрес казначейства 0% USDT и cron-скрипт алертов в Telegram.">
+  <meta property="og:url" content="https://amdmsz.github.io/ru/telegram-bot-b2b-llm-upstream.html">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Оптовый AI API-апстрим для владельцев Telegram-ботов и команд (New-API / LiteLLM Type-14 Anthropic + $0.007 4K-генерация + автопополнение USDT 0%)",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "ru",
+        "url": "https://amdmsz.github.io/ru/telegram-bot-b2b-llm-upstream.html",
+        "proficiencyLevel": "Expert",
+        "author": {
+          "@type": "Organization",
+          "name": "Byesu Infrastructure Engineering",
+          "url": "https://byesu.com/ru?aff=RULP&lang=ru"
+        },
+        "description": "Инженерный плейбук подключения коммерческих Telegram AI-ботов, e-commerce студий и корпоративных инстансов New-API / One-API / LiteLLM к двухпротокольному апстриму ru.byesu.com и byesu.com.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "ru",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Как правильно подключить Byesu в качестве апстрим-канала в панели New-API или One-API без ошибки /v1/v1?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Создайте два раздельных канала на корневой домен https://ru.byesu.com (для серверов в РФ) или https://byesu.com (для серверов в ЕС) строго без суффикса /v1 в поле Base URL админки New-API: Канал А с типом Type = 14 (Anthropic) для семейства Claude 5.5 (сохраняет thinking.signature и кэш 0.1x) и Канал Б с типом Type = 1 (OpenAI) для gpt-6.3-astra, gpt-6.2-sol, deepseek-v4.1-flash и 4K-моделей изображений."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Какая связка графических моделей оптимальна по себестоимости и стабильности для коммерческого Telegram-бота или студии карточек маркетплейсов?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "По срезу продакшен-телеметрии на 2026-12-12 оптимально назначать gemini-3.1-flash-image-ultra ($0.007 за кадр 1K/2K/4K) первичным генератором, а gpt-image-2.6 ($0.009 за кадр 1K/2K/4K, недельный показатель успешных рендеров 99.89%) — автоматическим резервом в LiteLLM Router. При объёме 10 000 карточек в месяц бюджет генерации укладывается в $70–$90 на том же балансе, что и текстовые модели."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как организовать круглосуточное пополнение баланса бота без ручного создания инвойсов с 15-минутным таймером?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В разделе Кошелёк консоли byesu.com/ru за аккаунтом закрепляется постоянный персональный EVM-адрес 0x (сети Arbitrum, BSC / BEP-20, Polygon, Base, Ethereum без Memo) с комиссией шлюза 0% (1 USDT = $1.00). Добавьте этот адрес в белый список выводов биржи или казначейского кошелька: перевод зачисляется автоматически за 15–60 секунд, а квитанции приходят в официальный Telegram-бот @byesugy_bot."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>Мультиязычный инженерный хаб (25 статических HTML5-спецификаций):</span>
+      <div class="lang-links">
+        <a href="/">English (EN)</a>
+        <a href="/ru/telegram-bot-b2b-llm-upstream.html" aria-current="true">Русский (RU)</a>
+        <a href="/fa/n8n-persian-telegram-ai-bot.html" dir="rtl">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/ru/">
+        <span>amdmsz.github.io/ru</span>
+        <span class="brand-badge">LLM API Инженерия</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация RU">
+        <a href="/ru/">Обзор RU</a>
+        <a href="/ru/gpt-6-3-astra-russia-api.html">GPT-6.3 Astra</a>
+        <a href="/ru/ai-api-gateways-russia-comparison-2026.html">Сравнение шлюзов РФ</a>
+        <a href="/ru/telegram-bot-b2b-llm-upstream.html" aria-current="page">B2B Апстрим ботов</a>
+        <a href="/ru/claude-code-cursor-ru-setup/">Claude Code и Cursor</a>
+        <a href="/ru/pay-llm-api-usdt-sbp/">Оплата USDT и СБП</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">B2B2C Peering Kit · 2026-12-12</span>
+      <span>Telegram Bots · <code>New-API</code> Type-14 · <code>LiteLLM</code> Failover · 4K <code>$0.007</code> · <code>0%</code> USDT Treasury</span>
+    </div>
+    <h1>Оптовый AI API-апстрим для владельцев Telegram-ботов и команд: <code>New-API</code> / <code>LiteLLM</code> Type-14 Anthropic, <code>$0.007</code> 4K-генерация и автопополнение USDT <code>0%</code></h1>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>Ключевые факты (2026-12-12)</span>
+        <span class="pill pill-ok">B2B Upstream &middot; 0% Fee</span>
+      </div>
+      <ul>
+        <li><strong>Устранение переплаты <code>+30%–80%</code> для ботов с выручкой в RUB и Telegram Stars:</strong> прямое подключение к двухпротокольному ядру <a href="https://ru.byesu.com/?aff=RULP&amp;lang=ru"><code>ru.byesu.com</code></a> / <a href="https://byesu.com/ru?aff=RULP&amp;lang=ru"><code>byesu.com/ru</code></a> сохраняет сквозной кэш системных промптов бота (<strong><code>0.1x</code></strong> на Claude 5.5, <strong><code>0.05x</code></strong> на <a href="/ru/gpt-6-3-astra-russia-api.html"><code>gpt-6.3-astra</code></a>) и выдаёт <strong><code>211.0 tok/s</code></strong> (TTFT p50 <strong><code>2.10 с</code></strong>) на потоковой линии <code>deepseek-v4.1-flash</code>.</li>
+        <li><strong>Чистый транзитный пиринг для операторов <code>New-API</code>, <code>One-API</code> и <code>LiteLLM</code>:</strong> раздельное монтирование канала <strong>Type-14</strong> (нативный Anthropic <code>/v1/messages</code> с сохранением <code>thinking.signature</code>) и канала <strong>Type-1</strong> (OpenAI <code>/v1/responses</code> + 4K-изображения) исключает ошибки <code>HTTP 400</code> у клиентов Claude Code и Codex CLI.</li>
+        <li><strong>Единый баланс текста и 4K-графики за <code>$0.007–$0.010</code>/кадр:</strong> пакет из <code>10 000</code> карточек для Wildberries / Ozon / Telegram-ботов на связке <code>gemini-3.1-flash-image-ultra</code> (<strong><code>$0.007</code></strong>) + High-SLA резерв <code>gpt-image-2.6</code> (<strong><code>$0.009</code></strong>, недельный показатель успеха <strong><code>99.89%</code></strong>) укладывается в <code>$70–$90</code>.</li>
+        <li><strong>Автоматизированное казначейство 24/7 без ручных инвойсов:</strong> постоянный персональный EVM-адрес <code>0x</code> (<code>Arbitrum</code>, <code>BSC / BEP-20</code>, <code>Polygon</code>, <code>Base</code>) и реквизит <code>TON</code> принимают USDT с комиссией шлюза <strong><code>0%</code></strong> (<code>1 USDT = $1.00</code> за <code>15–60 с</code>) + квитанции в <code>@byesugy_bot</code> и оплата по <strong>СБП</strong> (<code>byesu.ru/topup</code>).</li>
+      </ul>
+    </blockquote>
+
+    <p class="lead">
+      Это практический инженерный комплект для основателей коммерческих Telegram AI-ботов, e-commerce студий генерации карточек и CTO, эксплуатирующих собственный корпоративный шлюз <code>New-API</code> или <code>LiteLLM</code>: точные таблицы настройки каналов, боевой YAML-конфиг с автоматическим фолбэком и Python-скрипт мониторинга остатка казначейства.
+    </p>
+
+    <h2 id="new-api-peering">1. Эталонная настройка двух апстрим-каналов в <code>New-API</code> / <code>One-API</code></h2>
+    <p>
+      Чтобы ваши внутренние сервисы и внешние пользователи могли одновременно работать из <strong>Claude Code</strong> по нативному протоколу Anthropic и из <strong>Codex CLI / Cursor / n8n / Telegram-воркеров</strong> по протоколу OpenAI, создайте два канала на выделенные B2B-ключи <code>auto</code>:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Параметр канала в админке <code>New-API</code></th>
+            <th>Канал А: Нативный Anthropic (<code>Type = 14</code>)</th>
+            <th>Канал Б: OpenAI + Responses + 4K Image (<code>Type = 1</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Тип канала (<code>Type</code>)</strong></td>
+            <td><code>14</code> (<em>Anthropic Claude</em>)</td>
+            <td><code>1</code> (<em>OpenAI</em>)</td>
+          </tr>
+          <tr>
+            <td><strong>Поле <code>Base URL</code> в админке <code>New-API</code></strong></td>
+            <td>В РФ: <code>https://ru.byesu.com</code> &middot; В ЕС: <code>https://byesu.com</code> (<strong>строго без <code>/v1</code></strong>)</td>
+            <td>В РФ: <code>https://ru.byesu.com</code> &middot; В ЕС: <code>https://byesu.com</code> (<strong>без <code>/v1</code></strong>, т.к. роутер <code>New-API</code> сам дописывает <code>/v1/*</code>!)</td>
+          </tr>
+          <tr>
+            <td><strong>Рекомендуемая строка <code>Models</code></strong></td>
+            <td><code>claude-opus-5-5,claude-sonnet-5-5,claude-fable-5-2,claude-haiku-5-5,claude-sonnet-5,claude-opus-5</code></td>
+            <td><code>gpt-6.3-astra,gpt-6.2-sol,gpt-6.2-astra,gpt-6.1-sol,gpt-6-luna,gemini-4-neon,gemini-4-hydrogen-xhigh,grok-4.7,kimi-k3,glm-5.3,deepseek-v4-pro,deepseek-v4.1-flash,gemini-3.1-flash-image-ultra,gemini-nano-banana-2.1-ultra,gpt-image-2.6,gemini-3.0-pro-image-ultra,gemini-nano-banana-3-ultra</code></td>
+          </tr>
+          <tr>
+            <td><strong>Сохраняемые протокольные свойства</strong></td>
+            <td>Побайтовый проброс <code>thinking.signature</code>, эндпоинт <code>/v1/messages/count_tokens</code> и сквозной кэш <code>0.1x</code></td>
+            <td>Нативный <code>/v1/responses</code> (кэш <code>0.05x</code> на <code>gpt-6.3-astra</code>, <code>strict: true</code> JSON Schema) и <code>/v1/images/generations</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="litellm-yaml">2. Боевой <code>config.yaml</code> для <code>LiteLLM</code> Proxy (Failover РФ/ЕС + конвейер 4K-графики)</h2>
+    <p>
+      Конфигурация готова к запуску в Docker (<code>ghcr.io/berriai/litellm:main-latest</code>). Она резервирует российский L4-узел <code>ru.byesu.com</code> глобальным маршрутом <code>byesu.com</code>, а для генерации 4K-карточек переключает поток с экономичной <code>gemini-3.1-flash-image-ultra</code> (<code>$0.007</code>) на <code>gpt-image-2.6</code> (<code>$0.009</code>) при срабатывании контентных фильтров Google:
+    </p>
+<pre><code>model_list:
+  # 1. Нативный стек Claude 5.5 (сохраняет thinking.signature и чтение кэша 0.1x)
+  - model_name: claude-sonnet-5-5
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_base: https://ru.byesu.com
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 180
+      stream_timeout: 45
+
+  - model_name: claude-sonnet-5-5-eu-fallback
+    litellm_params:
+      model: anthropic/claude-sonnet-5-5
+      api_base: https://byesu.com
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 180
+
+  # 2. Day-1 флагман OpenAI GPT-6.3 Astra (1.05M контекст, чтение кэша 0.05x)
+  - model_name: gpt-6.3-astra
+    litellm_params:
+      model: openai/gpt-6.3-astra
+      api_base: https://ru.byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 240
+
+  # 3. Высокоскоростная линия для массовых Telegram-ботов (211.0 tok/s на 2026-12-12)
+  - model_name: deepseek-v4.1-flash
+    litellm_params:
+      model: openai/deepseek-v4.1-flash
+      api_base: https://ru.byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 90
+
+  # 4. Конвейер 4K-изображений: $0.007 основная -&gt; $0.009 High-SLA резерв (99.89% успеха)
+  - model_name: product-image-4k
+    litellm_params:
+      model: openai/gemini-3.1-flash-image-ultra
+      api_base: https://ru.byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 95
+
+  - model_name: product-image-4k-hq
+    litellm_params:
+      model: openai/gpt-image-2.6
+      api_base: https://ru.byesu.com/v1
+      api_key: os.environ/BYESU_API_KEY
+      timeout: 95
+
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 2
+  allowed_fails: 2
+  cooldown_time: 30
+  fallbacks:
+    - {"claude-sonnet-5-5": ["claude-sonnet-5-5-eu-fallback"]}
+    - {"product-image-4k": ["product-image-4k-hq"]}
+
+litellm_settings:
+  drop_params: false
+  modify_params: false</code></pre>
+
+    <h2 id="b2b-telemetry">3. Продакшен-телеметрия и матрица 4K-генерации для ботов на <code>2026-12-12</code></h2>
+    <p>
+      Живые показатели линий текста и графики по данным <a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru"><code>byesu.com/benchmarks/ru</code></a> (снимок <code>2026-12-12</code>, CC BY 4.0; неуспешные вызовы генерации изображений обычно не тарифицируются):
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Модель в API</th>
+            <th>Категория и тарифная модель</th>
+            <th>7d Доступность / Weekly Success</th>
+            <th>TTFT <code>p50</code> / Рендер <code>p50</code></th>
+            <th>Пропускная способность / Разрешение</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>deepseek-v4.1-flash</code></td>
+            <td>Массовый чат Telegram-ботов (кэш + множители)</td>
+            <td><code>98.65%</code> (7d) / <code>96.36%</code> (wk)</td>
+            <td><strong><code>2.10 с</code></strong> (p95 <code>5.66 с</code>)</td>
+            <td><strong><code>211.0 tok/s</code></strong></td>
+          </tr>
+          <tr>
+            <td><code>claude-sonnet-5-5</code></td>
+            <td>Премиум-код и умные ассистенты (кэш <code>0.1x</code>)</td>
+            <td><strong><code>99.90%</code></strong> (wk)</td>
+            <td><strong><code>1.82 с</code></strong> (p95 <code>5.55 с</code>)</td>
+            <td><code>124.1 tok/s</code></td>
+          </tr>
+          <tr>
+            <td><code>claude-opus-5-5</code></td>
+            <td>VIP-тариф бота / сложная архитектура (кэш <code>0.1x</code>)</td>
+            <td><strong><code>99.97%</code></strong> (7d) / <code>99.90%</code> (wk)</td>
+            <td><strong><code>1.86 с</code></strong> (p95 <code>5.17 с</code>)</td>
+            <td><code>133.5 tok/s</code></td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.3-astra</code></td>
+            <td>Day-1 флагман рассуждений и JSON (кэш <code>0.05x</code>)</td>
+            <td>Активен в <code>auto</code> (Day-1)</td>
+            <td>Нативный <code>/v1/responses</code></td>
+            <td>Контекст <code>1.05M</code> токенов</td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.2-sol</code></td>
+            <td>Извлечение заказов со <code>strict: true</code> JSON Schema</td>
+            <td><code>98.82%</code> (7d) / <code>99.39%</code> (wk)</td>
+            <td><code>4.30 с</code> (p95 <code>19.59 с</code>)</td>
+            <td><code>25.4 tok/s</code></td>
+          </tr>
+          <tr>
+            <td><code>kimi-k3</code></td>
+            <td>Быстрый диалоговый стек с низким хвостом задержки</td>
+            <td><code>96.80%</code> (7d) / <code>99.45%</code> (wk)</td>
+            <td><code>2.51 с</code> (p95 <code>8.99 с</code>)</td>
+            <td><code>133.7 tok/s</code></td>
+          </tr>
+          <tr>
+            <td><code>gemini-3.1-flash-image-ultra</code></td>
+            <td>Первичный генератор карточек — <strong><code>$0.007</code>/кадр</strong></td>
+            <td><code>81.80%</code> (wk)</td>
+            <td><code>29.0 с</code> полный рендер <code>p50</code></td>
+            <td>Единая цена для 1K / 2K / 4K</td>
+          </tr>
+          <tr>
+            <td><code>gemini-nano-banana-2.1-ultra</code></td>
+            <td>Стилизованные продуктовые сцены — <strong><code>$0.008</code>/кадр</strong></td>
+            <td>Активен в <code>auto</code></td>
+            <td>Стандартный SLA <code>&lt;= 45 с</code></td>
+            <td>Единая цена для 1K / 2K / 4K</td>
+          </tr>
+          <tr>
+            <td><code>gpt-image-2.6</code></td>
+            <td>High-SLA генератор и типографика — <strong><code>$0.009</code>/кадр</strong></td>
+            <td><code>97.04%</code> (7d) / <strong><code>99.89%</code></strong> (wk)</td>
+            <td><code>27.0 с</code> полный рендер <code>p50</code></td>
+            <td>Единая цена для 1K / 2K / 4K</td>
+          </tr>
+          <tr>
+            <td><code>gemini-nano-banana-3-ultra</code></td>
+            <td>Крупноформатная полиграфия — <strong><code>$0.010</code>/кадр</strong></td>
+            <td>Активен в <code>auto</code></td>
+            <td>Стандартный SLA <code>&lt;= 60 с</code></td>
+            <td>1K / 2K / 4K и вплоть до <strong>8K</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="treasury-watch">4. Казначейство <code>0%</code> USDT (постоянный <code>0x</code>-адрес) + Python-сторож квоты в Telegram</h2>
+    <p>
+      Для круглосуточной работы бота добавьте ваш постоянный персональный EVM-адрес <code>0x</code> из раздела <strong>«Кошелёк»</strong> консоли <a href="https://byesu.com/ru?aff=RULP&amp;lang=ru"><code>byesu.com/ru</code></a> в белый список выводов (<em>Withdrawal Whitelist</em>) корпоративного кошелька или биржи (<code>Arbitrum</code> или <code>BSC / BEP-20</code>, комиссия шлюза <strong><code>0%</code></strong>, зачисление за <code>15–60 с</code> без создания заявок), привяжите официальный бот уведомлений <strong><code>@byesugy_bot</code></strong> и поставьте в <code>cron</code> (<code>*/5 * * * *</code>) автономный сторож остатка выделенного ключа:
+    </p>
+<pre><code>#!/usr/bin/env python3
+"""Сторож квоты B2B-ключа Byesu с отправкой алерта в DevOps-чат Telegram (Python 3 stdlib)."""
+import json
+import os
+import urllib.request
+
+BYESU_BASE = os.environ.get("BYESU_BASE_URL", "https://ru.byesu.com").rstrip("/")
+BYESU_TOKEN = os.environ["BYESU_API_KEY"]
+ALERT_USD_THRESHOLD = float(os.environ.get("ALERT_USD_THRESHOLD", "50.0"))
+TG_BOT_TOKEN = os.environ["OPS_TG_BOT_TOKEN"]
+TG_CHAT_ID = os.environ["OPS_TG_CHAT_ID"]
+TREASURY_0X = os.environ.get("BYESU_TREASURY_0X", "0xВАШ_ПОСТОЯННЫЙ_АДРЕС_ИЗ_КОНСОЛИ")
+
+def fetch_remaining_usd() -> float:
+    headers = {"Authorization": f"Bearer {BYESU_TOKEN}"}
+    with urllib.request.urlopen(urllib.request.Request(f"{BYESU_BASE}/v1/dashboard/billing/subscription", headers=headers), timeout=10) as r1:
+        sub = json.loads(r1.read().decode("utf-8"))
+    with urllib.request.urlopen(urllib.request.Request(f"{BYESU_BASE}/v1/dashboard/billing/usage", headers=headers), timeout=10) as r2:
+        usage = json.loads(r2.read().decode("utf-8"))
+    return max(0.0, float(sub.get("hard_limit_usd", 0.0)) - float(usage.get("total_usage", 0.0)) / 100.0)
+
+if __name__ == "__main__":
+    rem = fetch_remaining_usd()
+    if rem &lt; ALERT_USD_THRESHOLD:
+        msg = f"[Byesu B2B] Остаток квоты ключа: ${rem:.2f} (порог ${ALERT_USD_THRESHOLD:.2f}). Пополните 0% USDT адрес (Arbitrum/BSC): {TREASURY_0X}"
+        req = urllib.request.Request(
+            f"https://api.telegram.org/bot{TG_BOT_TOKEN}/sendMessage",
+            data=json.dumps({"chat_id": TG_CHAT_ID, "text": msg}).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+        )
+        urllib.request.urlopen(req, timeout=10).read()</code></pre>
+
+    <h2 id="faq">5. Часто задаваемые вопросы (FAQ)</h2>
+    <h3>Как изолировать бюджеты нескольких клиентских ботов или отделов на одном казначейском счёте?</h3>
+    <p>
+      В консоли <a href="https://byesu.com/ru?aff=RULP&amp;lang=ru"><code>byesu.com/ru</code></a> вы пополняете единый несгораемый баланс (по СБП от <code>$1</code> или ончейн USDT с комиссией <code>0%</code>), а в разделе <strong>«Токены»</strong> выпускаете отдельный ключ под каждого Telegram-бота, окружение <code>staging/prod</code> или разработчика с индивидуальным долларовым лимитом и сроком действия. Тексты промптов и ответов пользователей на шлюзе не сохраняются.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Инженерные спецификации команды byesu: <a href="https://byesu.com/ru?aff=RULP&amp;lang=ru">Консоль RU (byesu.com/ru)</a> &middot; <a href="https://ru.byesu.com/?aff=RULP&amp;lang=ru">Прямой шлюз РФ (ru.byesu.com)</a> &middot; <a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru">Бенчмарки (benchmarks/ru)</a> &middot; <a href="https://docs.byesu.com/ru/wholesale?aff=RULP&amp;lang=ru">B2B Документация</a>.</p>
+      <p><a href="/ru/">&larr; Обзор RU</a> &middot; <a href="/ru/gpt-6-3-astra-russia-api.html">GPT-6.3 Astra в РФ</a> &middot; <a href="/ru/ai-api-gateways-russia-comparison-2026.html">Сравнение шлюзов РФ</a> &middot; <a href="/fa/n8n-persian-telegram-ai-bot.html" dir="rtl">ربات تلگرام n8n (FA)</a></p>
+    </div>
+  </footer>
+</body>
+</html>

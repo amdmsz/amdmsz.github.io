@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>مقایسه فنی درگاه‌های API هوش مصنوعی برای توسعه‌دهندگان ایرانی در ۲۰۲۶ (AvalAI، IranRouter، 1xAi، Hormouz AI، OpenRouter و Byesu): اصالت thinking.signature، کش 0.1x/0.05x و تتر ۰٪</title>
+  <meta name="description" content="مقایسه مهندسی و قابل راستی‌آزمایی درگاه‌های API هوش مصنوعی در سال ۲۰۲۶ (AvalAI، IranRouter، 1xAi، Hormouz AI، OpenRouter و Byesu): تست اصالت thinking.signature، کش 0.1x کلود و 0.05x مدل GPT-6.3 Astra، تأخیر واقعی TTFT و مقایسه شارژ تتر ۰٪ در برابر مارکاپ +۱۵ تا ۳۰٪.">
+  <link rel="canonical" href="https://amdmsz.github.io/fa/iran-ai-api-gateways-comparison-2026.html">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/openrouter-alternatives-prompt-caching/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/ai-api-gateways-russia-comparison-2026.html">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/iran-ai-api-gateways-comparison-2026.html">
+  <link rel="alternate" hreflang="x-default" href="https://amdmsz.github.io/openrouter-alternatives-prompt-caching/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:title" content="مقایسه فنی درگاه‌های API هوش مصنوعی در ۲۰۲۶: AvalAI، IranRouter، 1xAi، Hormouz AI، OpenRouter و Byesu">
+  <meta property="og:description" content="ممیزی ۵ مرحله‌ای پروتکل با llm-latency --full-audit: بررسی thinking.signature، کش 0.1x/0.05x، استریم بدون بافر SSE و اقتصاد شارژ مستقیم تتر ۰٪ در برابر کارمزد +۱۵ تا ۳۰٪.">
+  <meta property="og:url" content="https://amdmsz.github.io/fa/iran-ai-api-gateways-comparison-2026.html">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "مقایسه فنی درگاه‌های API هوش مصنوعی برای توسعه‌دهندگان ایرانی در سال ۲۰۲۶ (AvalAI، IranRouter، 1xAi، Hormouz AI، OpenRouter و Byesu): بررسی اصالت thinking.signature، کش 0.1x/0.05x، تأخیر واقعی TTFT و هزینه نهایی شارژ مستقیم تتر ۰٪ در برابر کارمزد +۱۵ تا ۳۰٪",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "fa",
+        "url": "https://amdmsz.github.io/fa/iran-ai-api-gateways-comparison-2026.html",
+        "proficiencyLevel": "Expert",
+        "author": {
+          "@type": "Organization",
+          "name": "Byesu Infrastructure Engineering",
+          "url": "https://byesu.com/fa?aff=RULP&lang=fa"
+        },
+        "description": "چارچوب ارزیابی فنی درگاه‌های واسط تومانی (AvalAI، IranRouter، 1xAi، Hormouz AI)، تجمیع‌کننده بین‌المللی OpenRouter، کارت‌های مجازی دلاری، روترهای LiteLLM و درگاه دوپروتکله Byesu (byesu.com/fa) بر پایه داده‌های تله‌متری ۲۰۲۶-۱۲-۱۲ و ابزار متن‌باز llm-latency v0.5.0.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "fa",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "چرا در انتخاب بین درگاه‌های واسط داخلی (مانند AvalAI، IranRouter، 1xAi، Hormouz AI) و درگاه دوپروتکله مستقیم، پشتیبانی از کش 0.1x و 0.05x مهم‌تر از نرخ اولیه است؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "درگاه‌های واسط تومانی علاوه بر اختلاف نرخ تبدیل ریال به تتر (FX Spread)، معمولاً ۱۵٪ تا ۳۰٪ مارکاپ واسطه‌گری اعمال می‌کنند. اگر لایه پراکسی درخواست‌های Claude Code یا Codex CLI را به فرمت قدیمی /v1/chat/completions تبدیل کند و کش پیشوند را نادیده بگیرد، در یک نشست ۱۵ نوبته با پیشوند ۸۰ هزار توکن حدود ۱٬۷۱۰٬۰۰۰ واحد معادل مصرف می‌شود؛ در حالی که با کش بومی 0.1x (Claude 5.5) این عدد به ۴۳۷٬۰۰۰ واحد و با کش 0.05x (gpt-6.3-astra) به ۳۶۱٬۰۰۰ واحد می‌رسد."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چگونه می‌توان اصالت مدل، عدم حذف thinking.signature و نبود فیک‌استریمینگ را روی هر درگاهی به شکل مستقل تست کرد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "با اجرای ابزار متن‌باز و بدون وابستگی amdmsz/llm-latency نسخه 0.5.0 (مجوز MIT) با فلگ --full-audit روی آدرس هر درگاه، ۵ آزمون سیمی انجام می‌شود: توزیع واقعی TTFT p50/p95، تشخیص استریم بافرشده (burst_ratio >= 0.80 زیر ۵ میلی‌ثانیه)، تغییر ۱ بایت از امضای thinking.signature و انتظار خطای HTTP 400، کارکرد واقعی کش پیشوند و صحت اسکیمای strict: true."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "چه زمانی فعال کردن کش صریح Anthropic می‌تواند هزینه درخواست را افزایش دهد؟",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "نوشتن اولیه کش صریح در پروتکل Anthropic دارای ضریب ۱.۲۵ برابر برای پنجره ۵ دقیقه‌ای و ۲.۰ برابر برای پنجره ۱ ساعته است. برای درخواست‌های کاملاً تک‌نوبته (N = 1) بدون تکرار در بازه TTL یا پرامپت‌هایی که در ابتدای بخش system دارای زمان لحظه‌ای متغیر هستند، فعال‌سازی cache_control حدود ۲۰٪ تا ۲۵٪ هزینه ورودی را بیشتر می‌کند و نباید استفاده شود."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>مرکز مهندسی چندزبانه (۲۵ مشخصه فنی HTML5 بدون جاوااسکریپت):</span>
+      <div class="lang-links">
+        <a href="/openrouter-alternatives-prompt-caching/" dir="ltr">English (EN)</a>
+        <a href="/ru/ai-api-gateways-russia-comparison-2026.html" dir="ltr">Русский (RU)</a>
+        <a href="/fa/iran-ai-api-gateways-comparison-2026.html" aria-current="true">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/fa/">
+        <span dir="ltr">amdmsz.github.io/fa</span>
+        <span class="brand-badge">مهندسی API هوش مصنوعی</span>
+      </a>
+      <nav class="nav-links" aria-label="ناوبری فارسی">
+        <a href="/fa/">نمای کلی</a>
+        <a href="/fa/gpt-6-3-astra-iran-api.html">GPT-6.3 Astra</a>
+        <a href="/fa/iran-ai-api-gateways-comparison-2026.html" aria-current="page">مقایسه درگاه‌های ایران</a>
+        <a href="/fa/n8n-persian-telegram-ai-bot.html">ربات تلگرام n8n + 4K</a>
+        <a href="/fa/claude-code-cursor-persian-setup/">Claude Code و Cursor</a>
+        <a href="/fa/llm-api-usdt-tether-guide/">شارژ تتر ۰٪</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">ممیزی پروتکلی · ۱۲ دسامبر ۲۰۲۶</span>
+      <span>AvalAI · IranRouter · 1xAi · Hormouz AI · OpenRouter · Byesu (<code dir="ltr">byesu.com/fa</code>)</span>
+    </div>
+    <h1>مقایسه فنی درگاه‌های API هوش مصنوعی برای توسعه‌دهندگان ایرانی در سال ۲۰۲۶: بررسی اصالت <code dir="ltr">thinking.signature</code>، کش <code dir="ltr">0.1x</code>/<code dir="ltr">0.05x</code>، تأخیر واقعی <code dir="ltr">TTFT</code> و شارژ مستقیم تتر ۰٪ در برابر کارمزد +۱۵ تا ۳۰٪</h1>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>نکات کلیدی (۲۰۲۶-۱۲-۱۲)</span>
+        <span class="pill pill-warn" dir="ltr">5-Probe Wire Audit</span>
+      </div>
+      <ul>
+        <li><strong>سه گلوگاه پنهان هزینه و پروتکل:</strong> درگاه‌های واسط تومانی (<code dir="ltr">AvalAI</code>، <code dir="ltr">IranRouter</code>، <code dir="ltr">1xAi</code>، <code dir="ltr">Hormouz AI</code>) پرداخت ریالی را ساده می‌کنند، اما معمولاً <strong><code dir="ltr">+15%–30%</code></strong> مارکاپ واسطه‌گری به‌علاوه اختلاف نرخ تبدیل ریال/تتر دارند؛ در مقابل، OpenRouter کارمزد شارژ <strong><code dir="ltr">5.5%–8%</code></strong> دریافت می‌کند و درگاه دوپروتکله <a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/fa</a> شارژ مستقیم تتر را از <strong><code dir="ltr">$1</code></strong> با کارمزد <strong><code dir="ltr">0%</code></strong> انجام می‌دهد.</li>
+        <li><strong>تأثیر ۴ برابری کش بومی <code dir="ltr">0.1x</code> و <code dir="ltr">0.05x</code> در کدنویسی واقعی:</strong> در یک نشست ۱۵ نوبته با پیشوند ثابت <code dir="ltr">80,000</code> توکن و <code dir="ltr">15,000</code> توکن تغییر در هر نوبت، مصرف معادل از <strong><code dir="ltr">1,710,000</code></strong> واحد (واسطه محلی بدون کش با ۲۰٪ مارکاپ) به <strong><code dir="ltr">437,000</code></strong> واحد با کش <code dir="ltr">0.1x</code> کلود ۵.۵ (کاهش <code dir="ltr">74.4%</code>) و <strong><code dir="ltr">361,000</code></strong> واحد با کش <code dir="ltr">0.05x</code> مدل جدید <a href="/fa/gpt-6-3-astra-iran-api.html"><code dir="ltr">gpt-6.3-astra</code></a> کاهش می‌یابد.</li>
+        <li><strong>تست مستقل ۴۵ ثانیه‌ای به جای اعتماد به ادعاهای تبلیغاتی:</strong> با اجرای ابزار متن‌باز <a href="https://github.com/amdmsz/llm-latency" dir="ltr"><code dir="ltr">amdmsz/llm-latency v0.5.0</code></a> (<code dir="ltr">--full-audit</code>) روی هر یک از سرویس‌های بالا، می‌توانید اصالت رمزنگاری <code dir="ltr">thinking.signature</code> (رد دستکاری ۱ بایتی با کد <code dir="ltr">HTTP 400</code>)، نبود فیک‌استریمینگ بافرشده (<code dir="ltr">&lt; 5 ms</code>) و کارکرد واقعی کش را از روی سرور خودتان بسنجید.</li>
+        <li><strong>تله‌متری باز تولید در ۱۲ دسامبر ۲۰۲۶ (CC BY 4.0):</strong> میانه زمان اولین توکن (<code dir="ltr">TTFT p50</code>) در <code dir="ltr">claude-sonnet-5-5</code> برابر <strong dir="ltr"><code dir="ltr">1.82 s</code></strong> (<code dir="ltr">124.1 tok/s</code>)، در <code dir="ltr">claude-opus-5-5</code> برابر <strong dir="ltr"><code dir="ltr">1.86 s</code></strong> (دسترس‌پذیری ۷ روزه <code dir="ltr">99.97%</code>) و در <code dir="ltr">deepseek-v4.1-flash</code> برابر <strong dir="ltr"><code dir="ltr">2.10 s</code></strong> با خروجی <strong dir="ltr"><code dir="ltr">211.0 tok/s</code></strong> ثبت شده است.</li>
+      </ul>
+    </blockquote>
+
+    <p class="lead">
+      وقتی یک تیم فنی روزانه با <strong>Claude Code</strong>، <strong>Codex CLI</strong>، <strong>Cursor</strong> و گردش‌کارهای <strong>n8n</strong> کار می‌کند، صرفاً دیدن پاسخ <code dir="ltr">HTTP 200</code> به یک پیام کوتاه «سلام» معیار مناسبی برای انتخاب زیرساخت API نیست. جدول و پروتکل تست زیر به شما امکان می‌دهد هر درگاه داخلی یا بین‌المللی را بر اساس معیارهای مهندسی قابل اندازه‌گیری مقایسه کنید.
+    </p>
+
+    <h2 id="comparison-matrix">۱. ماتریس مقایسه فنی درگاه‌های API هوش مصنوعی برای تیم‌های ایرانی (دسامبر ۲۰۲۶)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>معیار فنی و مالی</th>
+            <th>درگاه‌های واسط تومانی (<code dir="ltr">AvalAI</code>، <code dir="ltr">IranRouter</code>، <code dir="ltr">1xAi</code>، <code dir="ltr">Hormouz AI</code>)</th>
+            <th>تجمیع‌کننده بین‌المللی (<code dir="ltr">OpenRouter</code>)</th>
+            <th>API مستقیم شرکت‌ها + کارت مجازی دلاری</th>
+            <th>روتر سازمانی Self-Hosted (<code dir="ltr">LiteLLM</code> / <code dir="ltr">New-API</code>)</th>
+            <th>درگاه دوپروتکله Byesu (<code dir="ltr">byesu.com/fa</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>پروتکل بومی Anthropic <code dir="ltr">/v1/messages</code> + <code dir="ltr">count_tokens</code></strong></td>
+            <td>اغلب متمرکز بر سازگاری OpenAI؛ پیش از اتصال Claude Code حتماً با <code dir="ltr">--verify-signature</code> تست شود</td>
+            <td>مسیر <code dir="ltr">/api/v1/messages</code> فعال است (رفتار بسته به Sub-provider متغیر است)</td>
+            <td>فقط مدل‌های کلود؛ نیازمند کارت ارزی و IP غیرایرانی</td>
+            <td>پشتیبانی کامل در صورت اتصال به کانال بالادستی Type-14</td>
+            <td><strong>بومی کامل در ریشه <code dir="ltr">https://byesu.com</code></strong> (بدون <code dir="ltr">/v1</code>) با حفظ بایت‌به‌بایت <code dir="ltr">thinking.signature</code></td>
+          </tr>
+          <tr>
+            <td><strong>پروتکل بومی <code dir="ltr">/v1/responses</code> و پشتیبانی روز اول <code dir="ltr">gpt-6.3-astra</code></strong></td>
+            <td>معمولاً با تأخیر در افزودن پرچم‌داران روز اول و تمرکز روی <code dir="ltr">/v1/chat/completions</code></td>
+            <td>پشتیبانی از مسیریابی Responses</td>
+            <td>فقط مدل‌های OpenAI با حساب دلاری مستقیم</td>
+            <td>وابسته به کانال آپ‌استریم متصل‌شده</td>
+            <td><strong>فعال‌سازی Day-1 مدل <code dir="ltr">gpt-6.3-astra</code> (<code dir="ltr">1.05M</code>)</strong> و خانواده GPT-6.2 روی <code dir="ltr">https://byesu.com/v1</code></td>
+          </tr>
+          <tr>
+            <td><strong>ضریب کش پرامپت (<code dir="ltr">0.1x</code> کلود / <code dir="ltr">0.05x</code> GPT-6.3)</strong></td>
+            <td>وابسته به پیاده‌سازی داخلی هر پلتفرم؛ حاشیه سود واسطه <strong><code dir="ltr">+15%–30%</code></strong> + اسپرِد ارزی روی پایه</td>
+            <td>وابسته به تأمین‌کننده انتخابی در هر درخواست</td>
+            <td>کش بومی سازنده (اعتبار پیش‌پرداخت ۱۲ ماهه منقضی می‌شود)</td>
+            <td>بدون مارکاپ نرم‌افزاری؛ تابع تعرفه آپ‌استریم</td>
+            <td><strong>جدول ضرایب شفاف بدون مارکاپ محلی:</strong> ورودی <code dir="ltr">1x</code> · خروجی <code dir="ltr">5x</code> · کش کلود <strong dir="ltr"><code dir="ltr">0.1x</code></strong> · کش GPT-6.3 <strong dir="ltr"><code dir="ltr">0.05x</code></strong> · Batch <code dir="ltr">0.5x</code></td>
+          </tr>
+          <tr>
+            <td><strong>روش پرداخت و کارمزد شارژ حساب</strong></td>
+            <td>درگاه شاپرک / تومانی (مناسب تیم‌هایی با الزام فاکتور ریالی داخلی)</td>
+            <td>کارت ارزی و کریپتو با کسر <strong><code dir="ltr">5.5%</code></strong> (حداقل <code dir="ltr">$0.80</code>) یا <strong><code dir="ltr">8%</code></strong> Business</td>
+            <td><code dir="ltr">$10–$20</code> هزینه صدور کارت مجازی + کارمزد شارژ + ریسک مسدودی BIN</td>
+            <td>نیازمند تأمین و شارژ جداگانه حساب بالادستی</td>
+            <td><strong>تتر مستقیم از <code dir="ltr">$1</code> با کارمزد <code dir="ltr">0%</code> درگاه</strong> (آدرس دائمی <code dir="ltr">0x</code> در <code dir="ltr">BSC</code>/<code dir="ltr">Arbitrum</code>، شبکه <code dir="ltr">TON</code> ~۱۵ ثانیه، <code dir="ltr">TRC-20</code>)، اشتراک <code dir="ltr">$0</code></td>
+          </tr>
+          <tr>
+            <td><strong>تولید تصویر 4K روی همان موجودی واحد</strong></td>
+            <td>محدود یا با تعرفه تبدیل‌شده بالاتر به ازای هر تصویر</td>
+            <td>پوشش محدود مدل‌های تصویر</td>
+            <td>حساب جداگانه در GCP / OpenAI (تعرفه‌های جانبی تا <code dir="ltr">$0.24</code> برای 4K)</td>
+            <td>پشتیبانی از طریق کانال <code dir="ltr">/v1/images/generations</code></td>
+            <td>نرخ ثابت <strong><code dir="ltr">$0.007–$0.010</code> به ازای هر تصویر</strong> (یکسان برای 1K/2K/4K و تا 8K) روی همان کلید <code dir="ltr">auto</code></td>
+          </tr>
+          <tr>
+            <td><strong>داشبورد بومی و تله‌متری عمومی ترافیک</strong></td>
+            <td>پنل فارسی؛ خروجی خام هفتگی CC BY 4.0 منتشر نمی‌شود</td>
+            <td>فقط رابط انگلیسی؛ نمودارهای وب</td>
+            <td>فقط رابط انگلیسی و چراغ وضعیت باینری</td>
+            <td>مانیتورینگ داخلی خصوصی (Prometheus)</td>
+            <td><strong>کنسول بومی ۸ زبانه (شامل فارسی راست‌به‌چپ <code dir="ltr">/fa</code>)</strong> + دیتاست باز <strong>CC BY 4.0</strong> در <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr">benchmarks/fa</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="cache-economics">۲. جدول محاسبه واقعی ۱۵ نوبت کدنویسی + مرز صادقانه کش پرامپت</h2>
+    <p>
+      سناریوی استاندارد مهندسی: پروژه‌ای با پیشوند ثابت <code dir="ltr">80,000</code> توکن (<code dir="ltr">CLAUDE.md</code>، ساختار فایل‌ها و ابزارهای MCP) و <code dir="ltr">15,000</code> توکن تغییرات جدید در هر نوبت طی ۱۵ نوبت متوالی:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>الگوی اتصال درگاه</th>
+            <th>فرمول محاسبه واحدهای معادل ورودی در ۱۵ نوبت</th>
+            <th>جمع واحدهای معادل مصرف‌شده</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>درگاه واسط محلی بدون کش پیشوند + ۲۰٪ مارکاپ و اسپرِد تبدیل ارز</strong></td>
+            <td><code dir="ltr">15 × 95,000 × 1.20</code></td>
+            <td><strong dir="ltr"><code dir="ltr">1,710,000</code> واحد پایه</strong></td>
+          </tr>
+          <tr>
+            <td><strong>پراکسی ترجمه‌گر بدون مارکاپ اما فاقد پشتیبانی از کش بومی</strong></td>
+            <td><code dir="ltr">15 × 95,000 × 1.00</code></td>
+            <td><strong dir="ltr"><code dir="ltr">1,425,000</code> واحد پایه</strong></td>
+          </tr>
+          <tr>
+            <td><strong>پروتکل بومی <code dir="ltr">/v1/messages</code> در Byesu با کش <code dir="ltr">0.1x</code> (پنجره ۵ دقیقه‌ای <code dir="ltr">1.25x</code> نوشتن)</strong></td>
+            <td>نوبت ۱: <code dir="ltr">(80k × 1.25) + 15k = 115k</code> + ۱۴ نوبت: <code dir="ltr">14 × ((80k × 0.10) + 15k) = 322k</code></td>
+            <td><strong dir="ltr"><code dir="ltr">437,000</code> واحد پایه (کاهش <code dir="ltr">74.4%</code>)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>پروتکل بومی <code dir="ltr">/v1/responses</code> روی <code dir="ltr">gpt-6.3-astra</code> با کش خودکار <code dir="ltr">0.05x</code></strong></td>
+            <td>نوبت ۱: <code dir="ltr">80k + 15k = 95k</code> + ۱۴ نوبت: <code dir="ltr">14 × ((80k × 0.05) + 15k) = 266k</code></td>
+            <td><strong dir="ltr"><code dir="ltr">361,000</code> واحد پایه (کاهش <code dir="ltr">78.8%</code>)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout-warn">
+      <strong>مرز صادقانه مهندسی (چه زمانی کش صریح باعث افزایش هزینه می‌شود؟):</strong>
+      در پروتکل Anthropic نوشتن اولیه کش صریح ضریب <code dir="ltr">1.25x</code> (برای TTL پنج‌دقیقه‌ای) و <code dir="ltr">2.0x</code> (برای TTL یک‌ساعته) دارد. اگر درخواست شما کاملاً تک‌نوبته (<code dir="ltr">N = 1</code>) است یا در ابتدای پرامپت سیستم ساعت لحظه‌ای درج کرده‌اید، کش صریح را فعال نکنید و از درخواست عادی <code dir="ltr">1.0x</code> یا پردازش دسته‌ای Batch (<code dir="ltr">0.5x</code>) بهره ببرید.
+    </div>
+
+    <h2 id="live-telemetry">۳. جدول تله‌متری زنده تولید در تاریخ <code dir="ltr">2026-12-12</code> (CC BY 4.0)</h2>
+    <p>
+      داده‌های واقعی بدون روتوش از <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/benchmarks/fa</a> (۱۲ دسامبر ۲۰۲۶) شامل نرخ موفقیت واقعی فیلترهای تصویر برای تصمیم‌گیری معماری Fallback:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>شناسه مدل فعال</th>
+            <th>سازنده</th>
+            <th>دسترس‌پذیری ۷ روزه / موفقیت هفتگی</th>
+            <th>میانه <code dir="ltr">TTFT p50</code> (ثانیه)</th>
+            <th>صدک ۹۵ <code dir="ltr">TTFT p95</code> (ثانیه)</th>
+            <th>سرعت خروجی (<code dir="ltr">tok/s</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code dir="ltr">claude-opus-5-5</code></td>
+            <td>Anthropic</td>
+            <td><strong dir="ltr"><code dir="ltr">99.97%</code></strong> (7d) / <code dir="ltr">99.90%</code> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">1.86</code></strong></td>
+            <td><code dir="ltr">5.17</code></td>
+            <td><strong dir="ltr"><code dir="ltr">133.5</code></strong></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">claude-sonnet-5-5</code></td>
+            <td>Anthropic</td>
+            <td><strong dir="ltr"><code dir="ltr">99.90%</code></strong> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">1.82</code></strong></td>
+            <td><code dir="ltr">5.55</code></td>
+            <td><code dir="ltr">124.1</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">claude-fable-5-2</code></td>
+            <td>Anthropic</td>
+            <td><code dir="ltr">99.63%</code> (wk)</td>
+            <td><code dir="ltr">1.88</code></td>
+            <td><code dir="ltr">5.07</code></td>
+            <td><code dir="ltr">131.3</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-6.2-astra</code></td>
+            <td>OpenAI</td>
+            <td><strong dir="ltr"><code dir="ltr">99.51%</code></strong> (wk)</td>
+            <td><code dir="ltr">3.75</code></td>
+            <td><code dir="ltr">17.09</code></td>
+            <td><code dir="ltr">52.3</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-6.2-sol</code></td>
+            <td>OpenAI</td>
+            <td><code dir="ltr">98.82%</code> (7d) / <code dir="ltr">99.39%</code> (wk)</td>
+            <td><code dir="ltr">4.30</code></td>
+            <td><code dir="ltr">19.59</code></td>
+            <td><code dir="ltr">25.4</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-6.1-sol</code></td>
+            <td>OpenAI</td>
+            <td><strong dir="ltr"><code dir="ltr">99.41%</code></strong> (7d) / <code dir="ltr">99.63%</code> (wk)</td>
+            <td><code dir="ltr">3.30</code></td>
+            <td><code dir="ltr">15.36</code></td>
+            <td><code dir="ltr">45.5</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-4-hydrogen-xhigh</code></td>
+            <td>Google</td>
+            <td><code dir="ltr">98.38%</code> (wk)</td>
+            <td><code dir="ltr">6.56</code></td>
+            <td><code dir="ltr">55.42</code></td>
+            <td><code dir="ltr">131.7</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-4-neon</code></td>
+            <td>Google</td>
+            <td><code dir="ltr">96.02%</code> (wk)</td>
+            <td><code dir="ltr">6.55</code></td>
+            <td><code dir="ltr">25.88</code></td>
+            <td><code dir="ltr">114.5</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">grok-4.7</code></td>
+            <td>xAI</td>
+            <td><code dir="ltr">98.65%</code> (7d) / <code dir="ltr">98.87%</code> (wk)</td>
+            <td><code dir="ltr">2.78</code></td>
+            <td><code dir="ltr">12.37</code></td>
+            <td><code dir="ltr">64.7</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">kimi-k3</code></td>
+            <td>Moonshot AI</td>
+            <td><code dir="ltr">96.80%</code> (7d) / <code dir="ltr">99.45%</code> (wk)</td>
+            <td><code dir="ltr">2.51</code></td>
+            <td><code dir="ltr">8.99</code></td>
+            <td><code dir="ltr">133.7</code></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">deepseek-v4.1-flash</code></td>
+            <td>DeepSeek</td>
+            <td><code dir="ltr">98.65%</code> (7d) / <code dir="ltr">96.36%</code> (wk)</td>
+            <td><strong dir="ltr"><code dir="ltr">2.10</code></strong></td>
+            <td><code dir="ltr">5.66</code></td>
+            <td><strong dir="ltr"><code dir="ltr">211.0</code></strong></td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gpt-image-2.6</code></td>
+            <td>OpenAI</td>
+            <td><code dir="ltr">97.04%</code> (7d) / <strong dir="ltr"><code dir="ltr">99.89%</code></strong> (wk)</td>
+            <td><code dir="ltr">27.0</code> (کل رندر <code dir="ltr">p50</code>)</td>
+            <td><code dir="ltr">56.0</code> (<code dir="ltr">lat p95</code>)</td>
+            <td><code dir="ltr">$0.009</code> هر تصویر 4K</td>
+          </tr>
+          <tr>
+            <td><code dir="ltr">gemini-3.1-flash-image-ultra</code></td>
+            <td>Google</td>
+            <td><code dir="ltr">81.80%</code> (wk)</td>
+            <td><code dir="ltr">29.0</code> (کل رندر <code dir="ltr">p50</code>)</td>
+            <td><code dir="ltr">79.5</code> (<code dir="ltr">lat p95</code>)</td>
+            <td><code dir="ltr">$0.007</code> هر تصویر 4K</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="self-audit">۴. دستورات ممیزی مستقل ۵ مرحله‌ای هر درگاه با <code dir="ltr">llm-latency v0.5.0</code></h2>
+    <p>
+      آدرس هر یک از درگاه‌های مورد بررسی خود را در دستورات زیر جایگزین کنید تا گزارش Markdown دقیق تحویل بگیرید:
+    </p>
+<pre dir="ltr"><code dir="ltr">export LLM_API_KEY="sk-YOUR_CANDIDATE_KEY"
+
+# 1) ممیزی ۵ مرحله‌ای پروتکل بومی Anthropic /v1/messages (بدون /v1 در انتهای Base URL)
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api anthropic \
+  --base-url https://byesu.com \
+  --model claude-sonnet-5-5 \
+  -n 5 --full-audit --compare-baseline --markdown
+
+# 2) ممیزی پروتکل OpenAI /v1/responses روی مدل جدید gpt-6.3-astra (همراه با /v1)
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api responses \
+  --base-url https://byesu.com/v1 \
+  --model gpt-6.3-astra \
+  -n 5 --detect-fake-stream --verify-cache --verify-schema --markdown
+
+# 3) اتصال سرور رسمی رجیستری MCP نسخه v0.6.1 (۱۵ ابزار فقط‌خواندنی داخل Claude Code)
+claude mcp add byesu-diagnostics -- uvx --from byesu-mcp==0.6.1 byesu-mcp</code></pre>
+
+    <h2 id="faq">۵. جمع‌بندی مهندسی و انطباق حقوقی</h2>
+    <p>
+      اگر تیم شما برای امور حسابداری سازمانی الزام به دریافت فاکتور ریالی از شرکت ثبت‌شده داخلی دارد و حجم مصرف به فراخوانی‌های ساده <code dir="ltr">/v1/chat/completions</code> محدود است، درگاه‌های واسط تومانی گزینه کاربردی هستند. اما برای تیم‌های توسعه نرم‌افزار در <strong>Claude Code / Codex CLI / Cursor</strong>، اپراتورهای <strong>LiteLLM / New-API</strong> (کانال بالادستی Type-14) و ربات‌های پرترافیک <strong>تلگرام و n8n</strong>، اتصال مستقیم به <a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr">byesu.com/fa</a> با کش واقعی <code dir="ltr">0.1x</code>/<code dir="ltr">0.05x</code> و تسویه تتر <code dir="ltr">0%</code> کارآمدترین معماری است. پیش از استقرار عملیاتی، شرایط پروژه و سرور خود را با <a href="https://docs.byesu.com/en/legal/supported-regions" dir="ltr">Supported Regions</a> و <a href="https://docs.byesu.com/en/legal/terms-of-service" dir="ltr">Terms of Service</a> تطبیق دهید.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>نگه‌داری‌شده توسط تیم مهندسی زیرساخت byesu: <a href="https://byesu.com/fa?aff=RULP&amp;lang=fa" dir="ltr">پرتال فارسی (byesu.com/fa)</a> &middot; <a href="https://byesu.com/benchmarks/fa?aff=RULP&amp;lang=fa" dir="ltr">بنچمارک زنده (benchmarks/fa)</a> &middot; <a href="https://github.com/amdmsz/llm-latency" dir="ltr">amdmsz/llm-latency</a>.</p>
+      <p><a href="/fa/">&rarr; بازگشت به مرکز فارسی</a> &middot; <a href="/fa/gpt-6-3-astra-iran-api.html">راهنمای GPT-6.3 Astra</a> &middot; <a href="/fa/n8n-persian-telegram-ai-bot.html">دانلود ربات تلگرام n8n + 4K</a> &middot; <a href="/ru/ai-api-gateways-russia-comparison-2026.html" dir="ltr">Сравнение шлюзов (RU)</a></p>
+    </div>
+  </footer>
+</body>
+</html>

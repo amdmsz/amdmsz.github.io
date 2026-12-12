@@ -61,6 +61,24 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://amdmsz.github.io/ru/gpt-6-3-astra-russia-api.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://amdmsz.github.io/ru/ai-api-gateways-russia-comparison-2026.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://amdmsz.github.io/ru/telegram-bot-b2b-llm-upstream.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://amdmsz.github.io/ru/openrouter-alternatives-russia/</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
@@ -86,6 +104,24 @@
   </url>
   <url>
     <loc>https://amdmsz.github.io/fa/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://amdmsz.github.io/fa/gpt-6-3-astra-iran-api.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://amdmsz.github.io/fa/iran-ai-api-gateways-comparison-2026.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://amdmsz.github.io/fa/n8n-persian-telegram-ai-bot.html</loc>
     <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>

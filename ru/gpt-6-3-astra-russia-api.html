@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPT-6.3 Astra API из России без VPN (2026-12): /v1/responses для Codex CLI и Cursor, контекст 1.05M, кэш 0.05x и прямой шлюз ru.byesu.com (СБП / USDT 0%)</title>
+  <meta name="description" content="Инженерное руководство Day-1 по подключению OpenAI GPT-6.3 Astra (gpt-6.3-astra) из России без системного VPN: нативный POST /v1/responses для Codex CLI и Cursor, окно 1.05M токенов, чтение кэша 0.05x, L4 TLS SNI шлюз ru.byesu.com и пополнение СБП / USDT с комиссией 0%.">
+  <link rel="canonical" href="https://amdmsz.github.io/ru/gpt-6-3-astra-russia-api.html">
+  <link rel="alternate" hreflang="en" href="https://amdmsz.github.io/claude-code-dual-protocol/">
+  <link rel="alternate" hreflang="ru" href="https://amdmsz.github.io/ru/gpt-6-3-astra-russia-api.html">
+  <link rel="alternate" hreflang="fa" href="https://amdmsz.github.io/fa/gpt-6-3-astra-iran-api.html">
+  <link rel="alternate" hreflang="x-default" href="https://amdmsz.github.io/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="GPT-6.3 Astra API из России без VPN: /v1/responses для Codex CLI и Cursor, 1.05M контекст, кэш 0.05x и ru.byesu.com">
+  <meta property="og:description" content="Подключение gpt-6.3-astra в день релиза через L4 TLS SNI-маршрут ru.byesu.com: Codex CLI, Cursor, кэш префикса 0.05x, реальная телеметрия 2026-12-12 и оплата СБП / USDT 0%.">
+  <meta property="og:url" content="https://amdmsz.github.io/ru/gpt-6-3-astra-russia-api.html">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "GPT-6.3 Astra API из России без VPN: /v1/responses для Codex CLI и Cursor, 1.05M контекст, кэш 0.05x и прямой шлюз ru.byesu.com (СБП / USDT 0%)",
+        "datePublished": "2026-12-12",
+        "dateModified": "2026-12-12",
+        "inLanguage": "ru",
+        "url": "https://amdmsz.github.io/ru/gpt-6-3-astra-russia-api.html",
+        "proficiencyLevel": "Expert",
+        "author": {
+          "@type": "Organization",
+          "name": "Byesu Infrastructure Engineering",
+          "url": "https://byesu.com/ru?aff=RULP&lang=ru"
+        },
+        "description": "Техническая спецификация подключения флагманской модели gpt-6.3-astra из сетей РФ без VPN через L4 TLS SNI маршрут https://ru.byesu.com/v1: нативный протокол POST /v1/responses, контекст 1 050 000 токенов, коэффициент чтения кэша 0.05x и оплата по СБП или в USDT с комиссией 0%.",
+        "speakable": {
+          "@type": "SpeakableSpecification",
+          "cssSelector": ["h1", ".takeaways"]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "inLanguage": "ru",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Какой точный ID модели и эндпоинт использовать для подключения GPT-6.3 Astra из России без VPN?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Используйте официальный идентификатор модели gpt-6.3-astra на эндпоинте https://ru.byesu.com/v1 (поддерживает нативный POST /v1/responses для Codex CLI и POST /v1/chat/completions для Cursor, OpenCode и n8n) с единым ключом маршрутизации auto. Узел ru.byesu.com работает на уровне L4 TLS SNI в Хельсинки (RTT 12–18 мс из Москвы и Санкт-Петербурга) без расшифровки TLS на транзитном сервере и без обрывов длинных SSE-потоков на ТСПУ."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как работает чтение кэша промптов 0.05x в GPT-6.3 Astra по сравнению с локальными рублёвыми шлюзами?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "При повторной передаче статического системного префикса и описаний инструментов автоматическое кэширование в gpt-6.3-astra тарифицирует попавшие в кэш входные токены с коэффициентом 0.05x (скидка 95% относительно базового некэшированного входа 1.0x), тогда как в моделях Anthropic Claude 5.5 чтение кэша идёт по ставке 0.1x. Локальные рублёвые агрегаторы обычно добавляют +30%–80% сервисной и курсовой наценки и нередко теряют счётчик cached_tokens при проксировании."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Какой размер контекстного окна у gpt-6.3-astra и зачем контролировать порог 272K токенов?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Полное контекстное окно gpt-6.3-astra составляет 1 050 000 токенов (до 922 000 входных и до 128 000 выходных токенов). В линейке OpenAI GPT-6.x при превышении 272 000 входных токенов включается ступень повышенной тарификации длинного контекста (2x на вход и 1.5x на выход), поэтому в Codex CLI и агентных циклах рекомендуется удерживать рабочий промпт в пределах 260 000 токенов."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как пополнить баланс API для GPT-6.3 Astra из РФ без зарубежной карты?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Доступно прямое пополнение от $1 без абонентской платы ($0/мес): рублями по QR-коду СБП через byesu.ru/topup либо ончейн в USDT с комиссией шлюза 0% (1 USDT = $1.00 баланса) через сеть TON (~15 секунд), постоянный персональный 0x-адрес в сетях Arbitrum / BSC / Polygon / ERC-20 (15–60 секунд без создания разовых инвойсов) и TRC-20."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="lang-bar">
+    <div class="lang-bar-inner">
+      <span>Мультиязычный инженерный хаб (25 статических HTML5-спецификаций):</span>
+      <div class="lang-links">
+        <a href="/">English (EN)</a>
+        <a href="/ru/" aria-current="true">Русский (RU)</a>
+        <a href="/fa/gpt-6-3-astra-iran-api.html" dir="rtl">فارسی (FA)</a>
+      </div>
+    </div>
+  </div>
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand" href="/ru/">
+        <span>amdmsz.github.io/ru</span>
+        <span class="brand-badge">LLM API Инженерия</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация RU">
+        <a href="/ru/">Обзор RU</a>
+        <a href="/ru/gpt-6-3-astra-russia-api.html" aria-current="page">GPT-6.3 Astra</a>
+        <a href="/ru/ai-api-gateways-russia-comparison-2026.html">Сравнение шлюзов РФ</a>
+        <a href="/ru/telegram-bot-b2b-llm-upstream.html">B2B Апстрим ботов</a>
+        <a href="/ru/claude-code-cursor-ru-setup/">Claude Code и Cursor</a>
+        <a href="/ru/pay-llm-api-usdt-sbp/">Оплата USDT и СБП</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="eyebrow">
+      <span class="pill pill-ok">Релиз Day-1 · Проверено 2026-12-12</span>
+      <span>OpenAI <code>gpt-6.3-astra</code> · Контекст <code>1.05M</code> · Кэш <code>0.05x</code> · L4 SNI <code>ru.byesu.com</code></span>
+    </div>
+    <h1>GPT-6.3 Astra API из России без VPN: <code>/v1/responses</code> для Codex CLI и Cursor, <code>1.05M</code> контекст, кэш <code>0.05x</code> и прямой шлюз <code>ru.byesu.com</code> (СБП / USDT <code>0%</code>)</h1>
+
+    <blockquote class="takeaways" aria-labelledby="key-takeaways">
+      <div class="takeaways-title" id="key-takeaways">
+        <span>Ключевые факты (2026-12-12)</span>
+        <span class="pill pill-ok">Day-1 Ready · Кэш 0.05x</span>
+      </div>
+      <ul>
+        <li><strong>Доступ в день релиза (<code>gpt-6.3-astra</code>) без VPN из РФ:</strong> флагманская рассуждающая модель OpenAI подключена на прямом региональном маршруте <a href="https://ru.byesu.com/?aff=RULP&amp;lang=ru"><code>https://ru.byesu.com/v1</code></a> (L4 TLS SNI-транзит через Хельсинки, RTT <strong><code>12–18 мс</code></strong> из Москвы и СПб, без расшифровки TLS на релее и без обрывов длинных SSE-стримов на ТСПУ) по нативным контрактам <code>POST /v1/responses</code> и <code>POST /v1/chat/completions</code>.</li>
+        <li><strong>Окно <code>1 050 000</code> токенов и чтение кэша <code>0.05x</code>:</strong> модель принимает до <code>922 000</code> входных и генерирует до <code>128 000</code> выходных токенов за вызов. Повторное чтение закэшированного префикса тарифицируется с коэффициентом <strong><code>0.05x</code></strong> (скидка <code>95%</code> к базовому некэшированному входу <code>1.0x</code>), что снижает стоимость многошаговых сессий <strong>Codex CLI</strong> и <strong>Cursor</strong> в разы по сравнению с локальными рублёвыми посредниками (наценка <code>+30%–80%</code>).</li>
+        <li><strong>Индекс интеллекта и мультимодельный роутинг:</strong> по независимым замерам Artificial Analysis на <code>2026-12-12</code>, <code>GPT-6.3 Astra</code> вышла на <code>#2</code> в глобальном рейтинге интеллекта (отставание всего <code>1</code> балл от <code>claude-fable-5-2</code> при ~<code>4</code>-кратном преимуществе по стоимости одной агентной задачи). На едином ключе <code>auto</code> её оптимально комбинировать с <code>claude-opus-5-5</code> (7d доступность <strong><code>99.97%</code></strong>, TTFT p50 <strong><code>1.86 с</code></strong>) и <code>deepseek-v4.1-flash</code> (<strong><code>211.0 tok/s</code></strong>).</li>
+        <li><strong>Казначейство от <code>$1</code> без зарубежных карт:</strong> русскоязычная консоль <a href="https://byesu.com/ru?aff=RULP&amp;lang=ru"><code>byesu.com/ru</code></a> (нативный интерфейс на 8 языках) поддерживает пополнение по <strong>СБП</strong> (<code>byesu.ru/topup</code>) и ончейн <strong>USDT</strong> (<code>TON</code> за ~<code>15 с</code>, постоянный персональный <code>0x</code>-адрес <code>Arbitrum</code> / <code>BSC</code> за <code>15–60 с</code>, <code>TRC-20</code>) с комиссией шлюза <strong><code>0%</code></strong> и абонплатой <code>$0/мес</code>.</li>
+      </ul>
+    </blockquote>
+
+    <p class="lead">
+      После жёсткого отключения устаревших веток <code>gpt-5</code> и <code>o3</code> (11 декабря 2026 г., <code>HTTP 404 model_not_found</code>) выход официального флагмана <strong><code>gpt-6.3-astra</code></strong> закрепил переход агентных IDE и корпоративных пайплайнов на протокол <code>POST /v1/responses</code> с автоматическим кэшированием префикса <code>0.05x</code> и строгой грамматикой <code>strict: true</code> JSON Schema. Ниже — полная инженерная спецификация настройки для команд в РФ и СНГ.
+    </p>
+
+    <h2 id="specs">1. Технические характеристики <code>gpt-6.3-astra</code> и сравнение с активными флагманами (2026-12-12)</h2>
+    <p>
+      В поколении 6.3 официально выпущена именно старшая архитектурная ветка <strong><code>gpt-6.3-astra</code></strong>. Для высокочастотных подзадач и фоновых воркеров на том же ключе <code>auto</code> остаются активными проверенные продакшен-модели <code>gpt-6.2-sol</code>, <code>gpt-6.1-sol</code>, семейство <code>Claude 5.5</code> и <code>Gemini 4</code>:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th><code>gpt-6.3-astra</code> (Day-1 Флагман)</th>
+            <th><code>gpt-6.2-astra</code></th>
+            <th><code>claude-opus-5-5</code></th>
+            <th><code>claude-fable-5-2</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Нативный протокол</strong></td>
+            <td><code>POST /v1/responses</code> · <code>/v1/chat/completions</code></td>
+            <td><code>POST /v1/responses</code> · <code>/v1/chat/completions</code></td>
+            <td><code>POST /v1/messages</code> · <code>/v1/messages/count_tokens</code></td>
+            <td><code>POST /v1/messages</code> · <code>/v1/messages/count_tokens</code></td>
+          </tr>
+          <tr>
+            <td><strong>Базовый URL для РФ (без VPN)</strong></td>
+            <td><code>https://ru.byesu.com/v1</code> (с <code>/v1</code>)</td>
+            <td><code>https://ru.byesu.com/v1</code> (с <code>/v1</code>)</td>
+            <td><code>https://ru.byesu.com</code> (строго <strong>без</strong> <code>/v1</code>)</td>
+            <td><code>https://ru.byesu.com</code> (строго <strong>без</strong> <code>/v1</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Контекст / макс. вывод</strong></td>
+            <td><strong><code>1 050 000</code></strong> (<code>922K</code> вх. / <code>128K</code> вых.)</td>
+            <td><code>1 050 000</code> (<code>922K</code> вх. / <code>128K</code> вых.)</td>
+            <td><code>1 000 000</code> / <code>128 000</code> токенов</td>
+            <td><code>1 000 000</code> / <code>128 000</code> токенов</td>
+          </tr>
+          <tr>
+            <td><strong>Коэффициент чтения кэша</strong></td>
+            <td><strong><code>0.05x</code></strong> (авто-кэш префикса, скидка <code>95%</code>)</td>
+            <td><code>0.05x</code> (авто-кэш префикса)</td>
+            <td><strong><code>0.10x</code></strong> (явный <code>cache_control</code>, запись <code>1.25x</code>)</td>
+            <td><strong><code>0.10x</code></strong> (явный <code>cache_control</code>, запись <code>1.25x</code>)</td>
+          </tr>
+          <tr>
+            <td><strong>Управление рассуждением</strong></td>
+            <td><code>reasoning.effort</code>: <code>low</code> | <code>medium</code> | <code>high</code> | <code>xhigh</code></td>
+            <td><code>reasoning.effort</code>: <code>low</code>..<code>xhigh</code></td>
+            <td><code>thinking</code> + криптоподпись <code>thinking.signature</code></td>
+            <td>Глубокий аналитический <code>thinking</code> + <code>signature</code></td>
+          </tr>
+          <tr>
+            <td><strong>Оптимальная роль в стеке</strong></td>
+            <td>Сложный рефакторинг в Codex CLI, аудит кода, строгий JSON</td>
+            <td>Стабильный резерв с известным профилем <code>TTFT p95</code></td>
+            <td>Интерактивная агентная работа в Claude Code (<code>1.86 с</code> p50)</td>
+            <td>Тяжёлая верификация контрактов и архитектуры</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout-warn">
+      <strong>Три критических параметра при переходе на <code>gpt-6.3-astra</code>:</strong>
+      (1) параметр <code>max_tokens</code> устарел — используйте <code>max_output_tokens</code> в <code>/v1/responses</code> или <code>max_completion_tokens</code> в <code>/v1/chat/completions</code>;
+      (2) значение <code>reasoning.effort = "none"</code> и кастомный <code>temperature != 1</code> отклоняются валидатором — передавайте <code>low</code>, <code>medium</code>, <code>high</code> или <code>xhigh</code>;
+      (3) удерживайте входной контекст ниже <strong><code>260 000</code> токенов</strong>, чтобы не пересекать ступень длинного контекста <code>272K</code>.
+    </div>
+
+    <h2 id="setup">2. Настройка Codex CLI, Cursor и Python SDK через <code>ru.byesu.com</code> за 60 секунд</h2>
+    <h3>A. Конфигурация OpenAI Codex CLI (нативный <code>wire_api = "responses"</code>)</h3>
+    <p>
+      Пропишите в <code>~/.codex/config.toml</code> прямой региональный маршрут <code>https://ru.byesu.com/v1</code> (суффикс <code>/v1</code> здесь обязателен):
+    </p>
+<pre><code>model = "gpt-6.3-astra"
+model_provider = "byesu_ru"
+
+[model_providers.byesu_ru]
+name = "Byesu RU L4 Direct (Helsinki SNI)"
+base_url = "https://ru.byesu.com/v1"
+env_key = "BYESU_API_KEY"
+wire_api = "responses"</code></pre>
+
+    <h3>B. Вызов <code>POST /v1/responses</code> со строгой JSON Schema и проверкой кэша <code>0.05x</code> (Python SDK)</h3>
+<pre><code>import os
+from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ["BYESU_API_KEY"],
+    base_url="https://ru.byesu.com/v1",
+    timeout=180.0,
+)
+
+resp = client.responses.create(
+    model="gpt-6.3-astra",
+    reasoning={"effort": "high"},
+    max_output_tokens=16384,
+    input=[
+        {
+            "role": "developer",
+            "content": "Ты ведущий Go/Rust-архитектор. Проверяй гонки данных и границы транзакций."
+        },
+        {
+            "role": "user",
+            "content": "Спроектируй идемпотентный воркер списания квот поверх PostgreSQL Advisory Locks."
+        }
+    ],
+)
+
+print(resp.output_text)
+print("Usage & 0.05x cached tokens:", resp.usage)</code></pre>
+
+    <h3>C. Одновременная работа с Cursor IDE и Claude Code без конфликта <code>/v1/v1</code></h3>
+    <ul>
+      <li><strong>Cursor IDE (Settings &rarr; Models):</strong> добавьте модель <code>gpt-6.3-astra</code>, включите <em>Override OpenAI Base URL</em> = <code>https://ru.byesu.com/v1</code> и вставьте ваш ключ <code>auto</code> из консоли <a href="https://byesu.com/ru?aff=RULP&amp;lang=ru"><code>byesu.com/ru</code></a>.</li>
+      <li><strong>Claude Code (<code>~/.claude/settings.json</code>):</strong> на той же рабочей станции задайте <code>"ANTHROPIC_BASE_URL": "https://ru.byesu.com"</code> (<strong>строго без <code>/v1</code></strong>) и <code>"NO_PROXY": "localhost,127.0.0.1,ru.byesu.com,byesu.com"</code>, чтобы оба агента работали параллельно с одного баланса.</li>
+    </ul>
+
+    <h3>D. Инструментальная верификация маршрута и кэша открытым CLI <code>llm-latency v0.5.0</code></h3>
+<pre><code>export LLM_API_KEY="sk-ВАШ_ТОКЕН_BYESU"
+
+# Проверка честного SSE-стриминга (Burst Ratio &lt; 5 мс), кэша 0.05x и strict: true JSON Schema
+uvx --from git+https://github.com/amdmsz/llm-latency@v0.5.0 llm-latency \
+  --api responses \
+  --base-url https://ru.byesu.com/v1 \
+  --model gpt-6.3-astra \
+  -n 5 --detect-fake-stream --verify-cache --verify-schema --markdown
+
+# Локальный офлайн-доктор переменных окружения (0 сетевых пакетов, маскирует sk-***)
+curl -fsSL https://docs.byesu.com/setup/doctor-env.py | python3</code></pre>
+
+    <h2 id="telemetry">3. Реальная продакшен-телеметрия шлюза на <code>2026-12-12</code> (CC BY 4.0)</h2>
+    <p>
+      Поскольку <code>gpt-6.3-astra</code> находится в фазе Day-1 накопления 7-дневного окна, ниже приведён неизменённый срез реального продакшен-трафика и мониторинга <a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru"><code>byesu.com/benchmarks/ru</code></a> (снимок <strong><code>2026-12-12</code></strong>, лицензия CC BY 4.0) по опорным моделям того же кластера маршрутизации <code>auto</code>:
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Модель</th>
+            <th>Провайдер</th>
+            <th>Роль в архитектуре</th>
+            <th>7d Доступность / Weekly Success</th>
+            <th>TTFT <code>p50</code> (с)</th>
+            <th>TTFT <code>p95</code> (с)</th>
+            <th>Скорость (<code>tok/s</code>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>gpt-6.3-astra</code></td>
+            <td>OpenAI</td>
+            <td>Day-1 флагман <code>/v1/responses</code> (кэш <code>0.05x</code>)</td>
+            <td>Активен в <code>auto</code> (Day-1 мониторинг)</td>
+            <td>Замерьте локально CLI</td>
+            <td>Таймаут <code>&gt;= 180 с</code></td>
+            <td>Стриминг L4 без буфера</td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.2-astra</code></td>
+            <td>OpenAI</td>
+            <td>Тяжёлый аналитический reasoning</td>
+            <td><strong><code>99.51%</code></strong> (wk)</td>
+            <td><strong><code>3.75</code></strong></td>
+            <td><code>17.09</code></td>
+            <td><code>52.3</code></td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.2-sol</code></td>
+            <td>OpenAI</td>
+            <td>Strict JSON Schema и агентная логика</td>
+            <td><code>98.82%</code> (7d) / <strong><code>99.39%</code></strong> (wk)</td>
+            <td><code>4.30</code></td>
+            <td><code>19.59</code></td>
+            <td><code>25.4</code></td>
+          </tr>
+          <tr>
+            <td><code>gpt-6.1-sol</code></td>
+            <td>OpenAI</td>
+            <td>Стабильные корпоративные пайплайны</td>
+            <td><strong><code>99.41%</code></strong> (7d) / <strong><code>99.63%</code></strong> (wk)</td>
+            <td><strong><code>3.30</code></strong></td>
+            <td><code>15.36</code></td>
+            <td><code>45.5</code></td>
+          </tr>
+          <tr>
+            <td><code>claude-opus-5-5</code></td>
+            <td>Anthropic</td>
+            <td>Сложная архитектура в Claude Code</td>
+            <td><strong><code>99.97%</code></strong> (7d) / <code>99.90%</code> (wk)</td>
+            <td><strong><code>1.86</code></strong></td>
+            <td><code>5.17</code></td>
+            <td><strong><code>133.5</code></strong></td>
+          </tr>
+          <tr>
+            <td><code>claude-sonnet-5-5</code></td>
+            <td>Anthropic</td>
+            <td>Ежедневный код и MCP-агенты</td>
+            <td><strong><code>99.90%</code></strong> (wk)</td>
+            <td><strong><code>1.82</code></strong></td>
+            <td><code>5.55</code></td>
+            <td><code>124.1</code></td>
+          </tr>
+          <tr>
+            <td><code>claude-fable-5-2</code></td>
+            <td>Anthropic</td>
+            <td>Глубокая верификация и аудит</td>
+            <td><strong><code>99.63%</code></strong> (wk)</td>
+            <td><code>1.88</code></td>
+            <td><code>5.07</code></td>
+            <td><code>131.3</code></td>
+          </tr>
+          <tr>
+            <td><code>gemini-4-neon</code></td>
+            <td>Google</td>
+            <td>Интерактивный мультимодальный контекст 1M</td>
+            <td><code>96.02%</code> (wk)</td>
+            <td><code>6.55</code></td>
+            <td><code>25.88</code></td>
+            <td><code>114.5</code></td>
+          </tr>
+          <tr>
+            <td><code>grok-4.7</code></td>
+            <td>xAI</td>
+            <td>Быстрый анализ и классификация</td>
+            <td><code>98.65%</code> (7d) / <code>98.87%</code> (wk)</td>
+            <td><code>2.78</code></td>
+            <td><code>12.37</code></td>
+            <td><code>64.7</code></td>
+          </tr>
+          <tr>
+            <td><code>deepseek-v4.1-flash</code></td>
+            <td>DeepSeek</td>
+            <td>Массовый потоковый инференс</td>
+            <td><code>98.65%</code> (7d) / <code>96.36%</code> (wk)</td>
+            <td><strong><code>2.10</code></strong></td>
+            <td><code>5.66</code></td>
+            <td><strong><code>211.0</code></strong></td>
+          </tr>
+          <tr>
+            <td><code>gpt-image-2.6</code></td>
+            <td>OpenAI</td>
+            <td>Генерация 1K/2K/4K графики (<code>$0.009</code>)</td>
+            <td><code>97.04%</code> (7d) / <strong><code>99.89%</code></strong> (wk)</td>
+            <td><code>0.53</code> (ack)</td>
+            <td><code>27.0</code> (<code>lat p50</code>)</td>
+            <td>Фиксированно <code>$0.009</code>/кадр</td>
+          </tr>
+          <tr>
+            <td><code>gemini-3.1-flash-image-ultra</code></td>
+            <td>Google</td>
+            <td>Быстрая 1K/2K/4K графика (<code>$0.007</code>)</td>
+            <td><code>81.80%</code> (wk)</td>
+            <td>—</td>
+            <td><code>29.0</code> (<code>lat p50</code>)</td>
+            <td>Фиксированно <code>$0.007</code>/кадр</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="economics">4. Экономика кэша <code>0.05x</code> против наценки <code>+30%–80%</code> рублёвых посредников</h2>
+    <p>
+      В длинной сессии <strong>Codex CLI</strong> или <strong>Cursor</strong> на монорепозитории (`100 000` токенов неизменного системного контекста и дерева файлов + `20 000` новых токенов диффа на шаг, `20` шагов подряд):
+    </p>
+    <ul>
+      <li><strong>Локальный RUB-агрегатор со средней наценкой <code>+45%</code> и сброшенным кэшем префикса:</strong> каждый шаг оплачивается по полной ставке <code>1.0x × 1.45</code> &rarr; эквивалент <strong><code>3 480 000</code></strong> базовых входных единиц.</li>
+      <li><strong>Прямой маршрут <code>ru.byesu.com/v1</code> на <code>gpt-6.3-astra</code> с автоматическим чтением кэша <code>0.05x</code>:</strong> шаг 1 читает `120 000` базовых единиц, а шаги 2–20 тарифицируют статические `100 000` токенов по <strong><code>0.05x</code></strong> (`5 000` ед.) + `20 000` новых токенов по `1.0x` = `25 000` ед./шаг &rarr; суммарно <strong><code>595 000</code></strong> базовых единиц за 20 шагов (экономия входного бюджета свыше <strong><code>80%</code></strong> относительно локального реселлера без кэша).</li>
+      <li><strong>Честная инженерная граница:</strong> автоматический кэш префикса срабатывает только тогда, когда первые <code>1 024+</code> токенов запроса полностью идентичны побайтово. Не вставляйте текущее время (<code>datetime.now()</code>) или случайный <code>UUID</code> в начало системного промпта — переносите динамические метаданные в конец последнего сообщения <code>user</code>.</li>
+    </ul>
+
+    <h2 id="faq">5. Часто задаваемые вопросы (FAQ)</h2>
+    <h3>Какой точный ID модели указывать в API и почему не нужен VPN?</h3>
+    <p>
+      Передавайте <code>"model": "gpt-6.3-astra"</code> на базовый адрес <code>https://ru.byesu.com/v1</code>. Узел <code>ru.byesu.com</code> использует L4 TCP/TLS SNI-маршрутизацию (<code>ngx_stream_ssl_preread_module</code>) через Хельсинки: он не расшифровывает ваш трафик, сохраняет End-to-End TLS 1.3 до основного ядра и исключает обрывы длинных SSE-потоков на фильтрах ТСПУ.
+    </p>
+    <h3>Как пополнить единый баланс в рублях или USDT с комиссией <code>0%</code>?</h3>
+    <p>
+      Зарегистрируйтесь в русскоязычной консоли <a href="https://byesu.com/register?aff=RULP&amp;lang=ru"><code>byesu.com/register</code></a>. Пополнение от <strong><code>$1</code></strong> доступно по QR-коду <strong>СБП</strong> (<code>byesu.ru/topup</code>) либо напрямую ончейн в <strong>USDT</strong> с комиссией шлюза <strong><code>0%</code></strong> (<code>1 USDT = $1.00</code>) через сеть <code>TON</code> (~<code>15 с</code>), постоянный персональный <code>0x</code>-адрес в сетях <code>Arbitrum</code> / <code>BSC</code> (<code>15–60 с</code> без создания заявок) или <code>TRC-20</code>.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Инженерные спецификации команды byesu: <a href="https://byesu.com/ru?aff=RULP&amp;lang=ru">Консоль RU (byesu.com/ru)</a> &middot; <a href="https://ru.byesu.com/?aff=RULP&amp;lang=ru">Прямой шлюз РФ (ru.byesu.com)</a> &middot; <a href="https://byesu.com/benchmarks/ru?aff=RULP&amp;lang=ru">Живая телеметрия (benchmarks/ru)</a> &middot; <a href="https://docs.byesu.com/ru/?aff=RULP&amp;lang=ru">Документация RU</a>.</p>
+      <p><a href="/ru/">&larr; Все спецификации RU</a> &middot; <a href="/ru/ai-api-gateways-russia-comparison-2026.html">Сравнение шлюзов РФ 2026</a> &middot; <a href="/ru/telegram-bot-b2b-llm-upstream.html">Оптовый B2B-апстрим для Telegram-ботов</a> &middot; <a href="/fa/gpt-6-3-astra-iran-api.html" dir="rtl">نسخه فارسی (FA)</a></p>
+    </div>
+  </footer>
+</body>
+</html>
